@@ -25,7 +25,7 @@
 - **Many at once**: when three or more go live together you get one card with their pictures side by side.
 - **In the notch**: a row of pictures you scroll sideways, or a list with category, uptime and viewers. Next to another widget, such as the music player, the header stays short so nothing gets cut off.
 - **Command Center tile**: the live count under Droppy's menu bar icon, with the list one click away.
-- **Quiet hours**: no cards at night (11 PM to 8 AM by default, shown in your Mac's time format). The notch still shows who is live.
+- **Quiet hours**: optionally no cards at night, for example 11 PM to 8 AM in your Mac's time format. The notch still shows who is live.
 - **Game changes**: optionally get another card when a channel switches game, or only get cards for the games you list.
 - **Light on battery**: one request per check. No checks while your screens sleep or when nothing needs them, and longer waits in Low Power Mode.
 
@@ -65,7 +65,7 @@ Stream Notify only asks for `user:read:follows`. Your sign-in is kept in your Ma
 | **Watch opens** | the browser (default) or the Twitch app, shown only when the app is installed |
 | **Alert when the game changes** | another card when a live channel switches game, for example from Fortnite to Just Chatting (off by default) |
 | **Only alert for certain games** | a comma-separated list, part of a name is enough (off by default) |
-| **Quiet hours** | pause alerts at night, from and until in your Mac's time format (on by default) |
+| **Quiet hours** | pause alerts at night, from and until in your Mac's time format (off by default) |
 
 You can also drop a `twitch.tv` link on the widget to turn on that channel's bell.
 

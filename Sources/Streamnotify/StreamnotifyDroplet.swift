@@ -206,7 +206,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     }
 
     /// No cards between `quietFrom` and `quietTo` (minutes after midnight).
-    @Published var quietHoursOn = true {
+    @Published var quietHoursOn = false {
         didSet { host?.preferences.setValue(quietHoursOn, forKey: Keys.quietHoursOn) }
     }
 
@@ -299,7 +299,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         categoryFilterOn = host.preferences.value(forKey: Keys.categoryFilterOn, default: false)
         gameChangeAlerts = host.preferences.value(forKey: Keys.gameChangeAlerts, default: false)
         categories = host.preferences.value(forKey: Keys.categories, default: "")
-        quietHoursOn = host.preferences.value(forKey: Keys.quietHoursOn, default: true)
+        quietHoursOn = host.preferences.value(forKey: Keys.quietHoursOn, default: false)
         quietFrom = host.preferences.value(forKey: Keys.quietFrom, default: 23 * 60)
         quietTo = host.preferences.value(forKey: Keys.quietTo, default: 8 * 60)
         watchTarget = WatchTarget(rawValue: host.preferences.value(forKey: Keys.watchTarget, default: WatchTarget.browser.rawValue)) ?? .browser

@@ -3,7 +3,7 @@
 ## [2.2.0] - 2026-12-16
 
 - Showed one card for three or more channels that go live together, with their pictures side by side, instead of one card after another over minutes.
-- Added quiet hours in their own section (on by default, 11 PM to 8 AM in your Mac's time format): no cards then, the notch still shows who is live.
+- Added quiet hours in their own section (off by default; 11 PM to 8 AM when turned on, in your Mac's time format): no cards then, the notch still shows who is live.
 - Added "Alert when the game changes": another card when a live channel switches game (off by default).
 - Added "Only alert for certain games": a card only when the stream is in one of the games you list (off by default).
 - Added a live count tile in Droppy's Command Center that opens the list of who is live (on by default).
