@@ -1441,22 +1441,23 @@ struct AvatarStack: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let side = proxy.size.height * (images.count > 1 ? 0.72 : 1)
-            ZStack(alignment: .topLeading) {
-                ForEach(Array(images.enumerated()), id: \.offset) { index, image in
+            let size = proxy.size.width
+            // Two or three pictures overlap in a row, the first on top.
+            let side = images.count > 1 ? size * 0.62 : size
+            let step = images.count > 1 ? (size - side) / CGFloat(images.count - 1) : 0
+            ZStack(alignment: .leading) {
+                ForEach(Array(images.enumerated()).reversed(), id: \.offset) { index, image in
                     Image(nsImage: image)
                         .resizable()
                         .interpolation(.high)
                         .scaledToFill()
                         .frame(width: side, height: side)
                         .clipShape(Circle())
-                        .overlay { Circle().strokeBorder(.black, lineWidth: 2) }
-                        .offset(
-                            x: CGFloat(index) * (proxy.size.width - side) / CGFloat(max(images.count - 1, 1)),
-                            y: CGFloat(index) * (proxy.size.height - side) / CGFloat(max(images.count - 1, 1))
-                        )
+                        .overlay { Circle().strokeBorder(.black.opacity(0.85), lineWidth: 1.5) }
+                        .offset(x: CGFloat(index) * step)
                 }
             }
+            .frame(width: size, height: proxy.size.height)
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityHidden(true)
