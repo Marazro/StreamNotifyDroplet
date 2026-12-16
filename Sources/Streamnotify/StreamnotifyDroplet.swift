@@ -863,7 +863,15 @@ private struct StreamnotifyWidget: View {
         .onDrop(of: [.url, .plainText], isTargeted: $isDropTargeted) { providers in
             accept(providers)
         }
-        .droppyWidgetDropTarget(isTargeted: isDropTargeted)
+        // Droppy's drop outline shows all the time, which looks like a
+        // frame around the list; show it only while a link is dragged over.
+        .overlay {
+            if isDropTargeted {
+                RoundedRectangle(cornerRadius: DroppyRadius.medium, style: .continuous)
+                    .strokeBorder(Color.white.opacity(0.6), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                    .allowsHitTesting(false)
+            }
+        }
     }
 
     @ViewBuilder
@@ -900,7 +908,7 @@ private struct StreamnotifyWidget: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         } else {
             ScrollView(.vertical) {
-                LazyVStack(alignment: .leading, spacing: 6) {
+                LazyVStack(alignment: .leading, spacing: 4) {
                     ForEach(rows) { row in
                         ChannelRow(row: row) {
                             droplet.open(row.channel)
@@ -909,7 +917,7 @@ private struct StreamnotifyWidget: View {
                         }
                     }
                 }
-                .padding(.vertical, 2)
+                .padding(.bottom, 4)
             }
             .scrollIndicators(.never)
             .defaultScrollAnchor(.top)
@@ -963,11 +971,9 @@ private struct ChannelRow: View {
                         Text(verbatim: row.channel.displayName)
                             .droppyWidgetText(.body)
                             .lineLimit(1)
-                        if let stream = row.stream {
-                            Text(verbatim: stream.category ?? row.channel.platform.displayName)
-                                .droppyWidgetText(.secondary)
-                                .lineLimit(1)
-                        }
+                        Text(verbatim: row.stream.map { $0.category ?? row.channel.platform.displayName } ?? L("Offline"))
+                            .droppyWidgetText(.secondary)
+                            .lineLimit(1)
                     }
                     Spacer(minLength: DroppySpacing.xsm)
                     if let viewers = row.stream?.viewerCount {
@@ -978,22 +984,22 @@ private struct ChannelRow: View {
                     }
                 }
                 .contentShape(Rectangle())
+                .opacity(row.isLive ? 1 : 0.5)
             }
             .buttonStyle(.plain)
             .help(row.stream?.title ?? row.channel.displayName)
 
             Button(action: toggleBell) {
-                Image(systemName: row.alertsOn ? "bell.fill" : "bell")
+                Image(systemName: row.alertsOn ? "bell.fill" : "bell.slash")
                     .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(row.alertsOn ? Color.primary : Color.secondary)
-                    .frame(width: 22, height: 22)
+                    .foregroundStyle(row.alertsOn ? ChannelAvatar.bellYellow : Color.white.opacity(0.3))
+                    .frame(width: 24, height: 24)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .help(row.alertsOn ? L("Alerts on") : L("Alerts off"))
             .accessibilityLabel(row.alertsOn ? L("Alerts on") : L("Alerts off"))
         }
-        .opacity(row.isLive ? 1 : 0.5)
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .contain)
     }
@@ -1015,9 +1021,9 @@ private struct ChannelTile: View {
             .buttonStyle(.plain)
             .overlay(alignment: .topTrailing) {
                 Button(action: toggleBell) {
-                    Image(systemName: row.alertsOn ? "bell.fill" : "bell")
+                    Image(systemName: row.alertsOn ? "bell.fill" : "bell.slash")
                         .font(.system(size: 8, weight: .bold))
-                        .foregroundStyle(row.alertsOn ? Color.white : Color.secondary)
+                        .foregroundStyle(row.alertsOn ? ChannelAvatar.bellYellow : Color.white.opacity(0.45))
                         .frame(width: 17, height: 17)
                         .background(Circle().fill(.black))
                         .contentShape(Circle())
@@ -1059,6 +1065,7 @@ struct ChannelAvatar: View {
     let size: CGFloat
 
     static let liveRed = Color(red: 1, green: 0.23, blue: 0.27)
+    static let bellYellow = Color(red: 1, green: 0.8, blue: 0.2)
 
     var body: some View {
         ZStack {
