@@ -333,6 +333,172 @@
         }
       }
     },
+    "%@ switched to %@": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ het oorgeskakel na %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتقل %@ إلى %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ přešel na %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ skiftede til %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ spielt jetzt %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο/Η %@ άλλαξε σε %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ cambió a %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vaihtoi peliin %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est passé à %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ने %@ पर स्विच किया"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ átváltott erre: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ beralih ke %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ è passato a %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ が %@ に切り替えました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 님이 %@(으)로 전환했습니다"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ byttet til %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is overgestapt op %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ przełączył się na %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ mudou para %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ a trecut la %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ переключился на %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bytte till %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ şimdi %@ oynuyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ перейшов на %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ đã chuyển sang %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 切换到了 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 切換到了 %@"
+          }
+        }
+      }
+    },
     "%@ watching": {
       "localizations": {
         "af": {
@@ -1827,168 +1993,168 @@
         }
       }
     },
-    "Alerts": {
+    "Alert when the game changes": {
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kennisgewings"
+            "value": "Laat weet wanneer die speletjie verander"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "التنبيهات"
+            "value": "تنبيه عند تغيير اللعبة"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upozornění"
+            "value": "Upozornit při změně hry"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notifikationer"
+            "value": "Giv besked, når spillet skifter"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Benachrichtigungen"
+            "value": "Melden, wenn das Spiel wechselt"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ειδοποιήσεις"
+            "value": "Ειδοποίηση όταν αλλάζει το παιχνίδι"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avisos"
+            "value": "Avisar cuando cambia el juego"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ilmoitukset"
+            "value": "Ilmoita, kun peli vaihtuu"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alertes"
+            "value": "Alerter quand le jeu change"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सूचनाएँ"
+            "value": "गेम बदलने पर सूचना दें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Értesítések"
+            "value": "Értesítés játékváltáskor"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Peringatan"
+            "value": "Beri tahu saat game berganti"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avvisi"
+            "value": "Avvisa quando cambia gioco"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "通知"
+            "value": "ゲームが変わったら通知"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "알림"
+            "value": "게임이 바뀌면 알림"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Varsler"
+            "value": "Varsle når spillet endres"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Meldingen"
+            "value": "Melden als de game verandert"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Powiadomienia"
+            "value": "Powiadamiaj o zmianie gry"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alertas"
+            "value": "Avisar quando o jogo mudar"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alerte"
+            "value": "Anunță când se schimbă jocul"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Уведомления"
+            "value": "Сообщать о смене игры"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aviseringar"
+            "value": "Meddela när spelet byts"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bildirimler"
+            "value": "Oyun değişince bildir"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сповіщення"
+            "value": "Повідомляти про зміну гри"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thông báo"
+            "value": "Báo khi đổi trò chơi"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "提醒"
+            "value": "游戏变化时提醒"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "提醒"
+            "value": "遊戲變更時提醒"
           }
         }
       }
@@ -6312,168 +6478,334 @@
         }
       }
     },
-    "Games or categories": {
+    "Games": {
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Speletjies of kategorieë"
+            "value": "Speletjies"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ألعاب أو فئات"
+            "value": "الألعاب"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hry nebo kategorie"
+            "value": "Hry"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spil eller kategorier"
+            "value": "Spil"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spiele oder Kategorien"
+            "value": "Spiele"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Παιχνίδια ή κατηγορίες"
+            "value": "Παιχνίδια"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Juegos o categorías"
+            "value": "Juegos"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pelit tai kategoriat"
+            "value": "Pelit"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jeux ou catégories"
+            "value": "Jeux"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "गेम या श्रेणियाँ"
+            "value": "गेम"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Játékok vagy kategóriák"
+            "value": "Játékok"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Game atau kategori"
+            "value": "Game"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Giochi o categorie"
+            "value": "Giochi"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ゲームまたはカテゴリ"
+            "value": "ゲーム"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "게임 또는 카테고리"
+            "value": "게임"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spill eller kategorier"
+            "value": "Spill"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Games of categorieën"
+            "value": "Games"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gry lub kategorie"
+            "value": "Gry"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jogos ou categorias"
+            "value": "Jogos"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jocuri sau categorii"
+            "value": "Jocuri"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Игры или категории"
+            "value": "Игры"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spel eller kategorier"
+            "value": "Spel"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oyunlar veya kategoriler"
+            "value": "Oyunlar"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ігри або категорії"
+            "value": "Ігри"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trò chơi hoặc danh mục"
+            "value": "Trò chơi"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "游戏或分类"
+            "value": "游戏"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "遊戲或分類"
+            "value": "遊戲"
+          }
+        }
+      }
+    },
+    "Get another card when a live channel switches to a different game, for example from Fortnite to Just Chatting.": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog ’n kaart wanneer ’n regstreekse kanaal na ’n ander speletjie oorskakel, byvoorbeeld van Fortnite na Just Chatting."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بطاقة أخرى عندما تنتقل قناة مباشرة إلى لعبة أخرى، مثلًا من Fortnite إلى Just Chatting."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Další karta, když živý kanál přejde na jinou hru, například z Fortnite na Just Chatting."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endnu et kort, når en livekanal skifter til et andet spil, for eksempel fra Fortnite til Just Chatting."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine weitere Karte, wenn ein Live-Kanal zu einem anderen Spiel wechselt, zum Beispiel von Fortnite zu Just Chatting."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Άλλη μία κάρτα όταν ένα live κανάλι αλλάζει παιχνίδι, για παράδειγμα από Fortnite σε Just Chatting."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otra tarjeta cuando un canal en directo cambia a otro juego, por ejemplo de Fortnite a Just Chatting."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uusi kortti, kun livekanava vaihtaa toiseen peliin, esimerkiksi Fortnitesta Just Chattingiin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une autre carte quand une chaîne en direct passe à un autre jeu, par exemple de Fortnite à Just Chatting."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जब कोई लाइव चैनल दूसरे गेम पर जाए, जैसे Fortnite से Just Chatting, तो एक और कार्ड।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Újabb kártya, ha egy élő csatorna másik játékra vált, például Fortnite-ról Just Chattingre."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartu lagi saat kanal live beralih ke game lain, misalnya dari Fortnite ke Just Chatting."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un’altra scheda quando un canale in diretta passa a un altro gioco, per esempio da Fortnite a Just Chatting."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配信中のチャンネルが別のゲームに切り替えたとき（例：Fortnite から Just Chatting）にもう一度カードを表示します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "방송 중인 채널이 다른 게임으로 바꾸면(예: Fortnite에서 Just Chatting으로) 카드를 한 번 더 받습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Et nytt kort når en livekanal bytter til et annet spill, for eksempel fra Fortnite til Just Chatting."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog een kaart als een live kanaal naar een andere game overstapt, bijvoorbeeld van Fortnite naar Just Chatting."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolejna karta, gdy kanał na żywo przełączy się na inną grę, na przykład z Fortnite na Just Chatting."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outro cartão quando um canal ao vivo muda para outro jogo, por exemplo de Fortnite para Just Chatting."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încă un card când un canal live trece la alt joc, de exemplu de la Fortnite la Just Chatting."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ещё одна карточка, когда канал в эфире переходит на другую игру, например с Fortnite на Just Chatting."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ett till kort när en livekanal byter till ett annat spel, till exempel från Fortnite till Just Chatting."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı bir kanal başka bir oyuna geçtiğinde, örneğin Fortnite'tan Just Chatting'e, bir kart daha."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ще одна картка, коли канал в ефірі переходить на іншу гру, наприклад з Fortnite на Just Chatting."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm một thẻ khi kênh đang live chuyển sang trò chơi khác, ví dụ từ Fortnite sang Just Chatting."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直播中的频道切换到其他游戏时（例如从 Fortnite 到 Just Chatting）再显示一张卡片。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直播中的頻道切換到其他遊戲時（例如從 Fortnite 到 Just Chatting）再顯示一張卡片。"
           }
         }
       }
@@ -7470,6 +7802,172 @@
           "stringUnit": {
             "state": "translated",
             "value": "直播中 (%lld)"
+          }
+        }
+      }
+    },
+    "Live alerts": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regstreekse kennisgewings"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنبيهات البث المباشر"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Živá upozornění"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livebeskeder"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-Meldungen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ειδοποιήσεις live"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisos en directo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-ilmoitukset"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alertes en direct"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लाइव सूचनाएँ"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Élő értesítések"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifikasi live"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvisi in diretta"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ライブ通知"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "라이브 알림"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livevarsler"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-meldingen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiadomienia na żywo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alertas ao vivo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alerte live"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уведомления об эфире"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Livemeddelanden"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canlı bildirimler"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сповіщення про ефір"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thông báo live"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直播提醒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "直播提醒"
           }
         }
       }
@@ -9134,334 +9632,168 @@
         }
       }
     },
-    "Only certain games": {
+    "Only alert for certain games": {
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Slegs sekere speletjies"
+            "value": "Laat net weet vir sekere speletjies"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ألعاب محددة فقط"
+            "value": "تنبيه لألعاب محددة فقط"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jen určité hry"
+            "value": "Upozorňovat jen na určité hry"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kun bestemte spil"
+            "value": "Giv kun besked for bestemte spil"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nur bestimmte Spiele"
+            "value": "Nur bei bestimmten Spielen melden"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Μόνο ορισμένα παιχνίδια"
+            "value": "Ειδοποίηση μόνο για ορισμένα παιχνίδια"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo ciertos juegos"
+            "value": "Avisar solo de ciertos juegos"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vain tietyt pelit"
+            "value": "Ilmoita vain tietyistä peleistä"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seulement certains jeux"
+            "value": "Alerter seulement pour certains jeux"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "केवल कुछ गेम"
+            "value": "केवल कुछ गेम के लिए सूचना दें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Csak bizonyos játékok"
+            "value": "Csak bizonyos játékoknál értesítsen"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hanya game tertentu"
+            "value": "Beri tahu hanya untuk game tertentu"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Solo alcuni giochi"
+            "value": "Avvisa solo per certi giochi"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "特定のゲームのみ"
+            "value": "特定のゲームだけ通知"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "특정 게임만"
+            "value": "특정 게임만 알림"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bare visse spill"
+            "value": "Varsle bare for visse spill"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alleen bepaalde games"
+            "value": "Alleen melden voor bepaalde games"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tylko wybrane gry"
+            "value": "Powiadamiaj tylko o wybranych grach"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Só certos jogos"
+            "value": "Avisar só de certos jogos"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Doar anumite jocuri"
+            "value": "Anunță doar pentru anumite jocuri"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Только определённые игры"
+            "value": "Сообщать только о некоторых играх"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bara vissa spel"
+            "value": "Meddela bara för vissa spel"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yalnızca belirli oyunlar"
+            "value": "Yalnızca belirli oyunlar için bildir"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Лише певні ігри"
+            "value": "Повідомляти лише про певні ігри"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chỉ một số trò chơi"
+            "value": "Chỉ báo với một số trò chơi"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅特定游戏"
+            "value": "仅提醒特定游戏"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "僅特定遊戲"
-          }
-        }
-      }
-    },
-    "Only get a card when the stream is in one of these categories.": {
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kry net ’n kaart as die stroom in een van hierdie kategorieë is."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بطاقة فقط عندما يكون البث في إحدى هذه الفئات."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kartu jen tehdy, když je stream v jedné z těchto kategorií."
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Få kun et kort, når streamen er i en af disse kategorier."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nur eine Karte, wenn der Stream in einer dieser Kategorien ist."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Κάρτα μόνο όταν η μετάδοση είναι σε μία από αυτές τις κατηγορίες."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo recibe una tarjeta cuando el stream está en una de estas categorías."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saat kortin vain, kun lähetys on jossakin näistä kategorioista."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une carte uniquement si le stream est dans l’une de ces catégories."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कार्ड तभी मिलेगा जब स्ट्रीम इनमें से किसी श्रेणी में हो।"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Csak akkor kapsz kártyát, ha a stream ezen kategóriák egyikében van."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dapatkan kartu hanya jika stream ada di salah satu kategori ini."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ricevi una scheda solo se lo stream è in una di queste categorie."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "配信がこれらのカテゴリのときだけカードを表示します。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "방송이 이 카테고리 중 하나일 때만 카드를 받습니다."
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Få bare et kort når strømmen er i en av disse kategoriene."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alleen een kaart als de stream in een van deze categorieën is."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Karta tylko wtedy, gdy stream jest w jednej z tych kategorii."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Receba um cartão só quando a live estiver em uma destas categorias."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Primești un card doar când streamul e într-una din aceste categorii."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Карточка, только если стрим в одной из этих категорий."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Få bara ett kort när streamen är i någon av dessa kategorier."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yalnızca yayın bu kategorilerden birindeyse kart al."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Картка, лише якщо стрим в одній із цих категорій."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chỉ nhận thẻ khi stream thuộc một trong các danh mục này."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅当直播属于这些分类之一时才显示卡片。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "僅當直播屬於這些分類之一時才顯示卡片。"
+            "value": "僅提醒特定遊戲"
           }
         }
       }
@@ -9960,6 +10292,172 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 Twitch 上打開"
+          }
+        }
+      }
+    },
+    "Pause alerts at night": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pouseer kennisgewings snags"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف التنبيهات ليلًا"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozastavit upozornění v noci"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sæt beskeder på pause om natten"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachts keine Meldungen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Παύση ειδοποιήσεων τη νύχτα"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar avisos por la noche"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tauota ilmoitukset yöllä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause des alertes la nuit"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रात में सूचनाएँ रोकें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Értesítések szüneteltetése éjjel"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeda notifikasi di malam hari"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa avvisi di notte"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜間は通知を停止"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "밤에는 알림 일시 중지"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sett varsler på pause om natten"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen ’s nachts pauzeren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wstrzymaj powiadomienia w nocy"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar alertas à noite"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pune alertele pe pauză noaptea"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пауза уведомлений ночью"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa meddelanden på natten"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geceleri bildirimleri duraklat"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пауза сповіщень уночі"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tạm dừng thông báo ban đêm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜间暂停提醒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜間暫停提醒"
           }
         }
       }
@@ -11122,6 +11620,172 @@
           "stringUnit": {
             "state": "translated",
             "value": "顯示離線頻道"
+          }
+        }
+      }
+    },
+    "Skip streams in any other game. The notch still shows everyone who is live.": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slaan strome in ander speletjies oor. Die kerf wys steeds almal wat regstreeks is."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتخطى البث في الألعاب الأخرى. تظل النوتش تعرض كل من يبث مباشرة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přeskočí streamy v jiných hrách. Výřez stále ukazuje všechny, kdo jsou živě."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Springer streams i andre spil over. Notchen viser stadig alle, der er live."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streams in anderen Spielen werden übersprungen. Die Notch zeigt trotzdem alle, die live sind."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Παραλείπει μεταδόσεις σε άλλα παιχνίδια. Η εγκοπή δείχνει ακόμα όλους όσους είναι live."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Omite streams de otros juegos. El notch sigue mostrando a todos los que están en directo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohittaa muiden pelien lähetykset. Lovi näyttää silti kaikki livenä olevat."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignore les streams des autres jeux. L’encoche montre toujours tous ceux qui sont en direct."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरे गेम की स्ट्रीम छोड़ दी जाती हैं। नॉच फिर भी सभी लाइव लोगों को दिखाता है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kihagyja a más játékokban futó streameket. A notch továbbra is mutat mindenkit, aki élő."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lewati stream di game lain. Notch tetap menunjukkan semua yang live."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salta gli stream di altri giochi. Il notch mostra comunque tutti quelli in diretta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ほかのゲームの配信はスキップします。ノッチには配信中の全員が表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 게임 방송은 건너뜁니다. 노치에는 여전히 방송 중인 모두가 표시됩니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hopper over strømmer i andre spill. Notchen viser fortsatt alle som er live."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Streams in andere games worden overgeslagen. De notch toont nog steeds iedereen die live is."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomija streamy z innych gier. Notch nadal pokazuje wszystkich na żywo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignora lives de outros jogos. O notch ainda mostra todos que estão ao vivo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sare peste streamurile din alte jocuri. Notch-ul arată în continuare pe toți cei live."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стримы в других играх пропускаются. Вырез всё равно показывает всех в эфире."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoppar över streams i andra spel. Notchen visar ändå alla som är live."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer oyunlardaki yayınları atlar. Çentik yine de canlı olan herkesi gösterir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стріми в інших іграх пропускаються. Виріз однаково показує всіх в ефірі."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ qua stream ở trò chơi khác. Notch vẫn hiển thị mọi người đang live."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳过其他游戏的直播。刘海仍会显示所有正在直播的人。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "略過其他遊戲的直播。瀏海仍會顯示所有正在直播的人。"
           }
         }
       }

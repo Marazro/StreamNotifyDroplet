@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/icon.png" width="128" alt="Stream Notify icon">
+  <img src="Assets/Creator.png" width="128" alt="Stream Notify icon">
 </p>
 
 <h1 align="center">Stream Notify</h1>
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/screenshot-1.jpg" width="720" alt="A live card in the notch with the streamer's picture, category, title and a Watch button">
+  <img src="Assets/screenshot-1.png" width="720" alt="A live card in the notch with the streamer's picture, category, title and a Watch button">
 </p>
 
 ## Features
@@ -26,15 +26,15 @@
 - **In the notch**: a row of pictures you scroll sideways, or a list with category, uptime and viewers. Next to another widget, such as the music player, the header stays short so nothing gets cut off.
 - **Command Center tile**: the live count under Droppy's menu bar icon, with the list one click away.
 - **Quiet hours**: no cards at night (11 PM to 8 AM by default, shown in your Mac's time format). The notch still shows who is live.
-- **Only certain games**: get a card only when a stream is in a game you list.
+- **Game changes**: optionally get another card when a channel switches game, or only get cards for the games you list.
 - **Light on battery**: one request per check. No checks while your screens sleep or when nothing needs them, and longer waits in Low Power Mode.
 
 <p align="center">
-  <img src="docs/images/screenshot-2.jpg" width="720" alt="Everyone you follow as a row of pictures in the notch, live ones with a red ring">
+  <img src="Assets/screenshot-2.png" width="720" alt="Everyone you follow as a row of pictures in the notch, live ones with a red ring">
 </p>
 
 <p align="center">
-  <img src="docs/images/screenshot-3.jpg" width="720" alt="The notch list with category, uptime and viewers">
+  <img src="Assets/screenshot-3.png" width="720" alt="The notch list with category, uptime and viewers">
 </p>
 
 ## Install
@@ -49,7 +49,7 @@ Stream Notify only asks for `user:read:follows`. Your sign-in is kept in your Ma
 ## Settings
 
 <p align="center">
-  <img src="docs/images/screenshot-4.jpg" width="720" alt="Stream Notify settings with the account, the follow list and the bells">
+  <img src="Assets/screenshot-4.png" width="720" alt="Stream Notify settings with the account, the follow list and the bells">
 </p>
 
 | | |
@@ -63,8 +63,9 @@ Stream Notify only asks for `user:read:follows`. Your sign-in is kept in your Ma
 | **Notify about streams already live** | also announce streams that were on before Droppy started |
 | **Check every** | 30 seconds to 15 minutes (1 minute by default) |
 | **Watch opens** | the browser (default) or the Twitch app, shown only when the app is installed |
-| **Only certain games** | a comma-separated list, part of a name is enough (off by default) |
-| **Quiet hours** | from and until, in your Mac's time format (on by default) |
+| **Alert when the game changes** | another card when a live channel switches game, for example from Fortnite to Just Chatting (off by default) |
+| **Only alert for certain games** | a comma-separated list, part of a name is enough (off by default) |
+| **Quiet hours** | pause alerts at night, from and until in your Mac's time format (on by default) |
 
 You can also drop a `twitch.tv` link on the widget to turn on that channel's bell.
 

@@ -105,6 +105,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         static let showsOffline = "showsOffline"
         static let newFollowsRing = "newFollowsRing"
         static let categoryFilterOn = "categoryFilterOn"
+        static let gameChangeAlerts = "gameChangeAlerts"
         static let categories = "categories"
         static let quietHoursOn = "quietHoursOn"
         static let quietFrom = "quietFromMinutes"
@@ -130,6 +131,9 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
 
     /// Notification id to the page it opens.
     private var notificationURLs: [String: URL] = [:]
+    /// A card's own title, by notification id, in place of "%@ is live"
+    /// (a channel that switched game).
+    private var cardTitles: [String: String] = [:]
     /// Notification id to the channel it opens.
     private var notificationLogins: [String: String] = [:]
     /// Whether the first answer since activation came in. That one only
@@ -184,6 +188,11 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     /// New follows start with their bell on.
     @Published var newFollowsRing = false {
         didSet { host?.preferences.setValue(newFollowsRing, forKey: Keys.newFollowsRing) }
+    }
+
+    /// Another card when a live channel with its bell on switches game.
+    @Published var gameChangeAlerts = false {
+        didSet { host?.preferences.setValue(gameChangeAlerts, forKey: Keys.gameChangeAlerts) }
     }
 
     /// Only announce streams in one of `categories`.
@@ -288,6 +297,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         showsOffline = host.preferences.value(forKey: Keys.showsOffline, default: true)
         newFollowsRing = host.preferences.value(forKey: Keys.newFollowsRing, default: false)
         categoryFilterOn = host.preferences.value(forKey: Keys.categoryFilterOn, default: false)
+        gameChangeAlerts = host.preferences.value(forKey: Keys.gameChangeAlerts, default: false)
         categories = host.preferences.value(forKey: Keys.categories, default: "")
         quietHoursOn = host.preferences.value(forKey: Keys.quietHoursOn, default: true)
         quietFrom = host.preferences.value(forKey: Keys.quietFrom, default: 23 * 60)
@@ -330,6 +340,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         signInTask = nil
         signIn = nil
         cancelPendingCards()
+        cardTitles = [:]
         visibleWidgets = 0
         notificationLogins = [:]
         subscriptions = []
@@ -633,11 +644,22 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         if !firstAnswer || notifyAlreadyLive {
             announce(streams.filter { !previousIDs.contains($0.id) && alerts.contains($0.id) })
         }
+        if !firstAnswer, gameChangeAlerts, !isQuietNow() {
+            let before = Dictionary(live.map { ($0.id, $0.category) }, uniquingKeysWith: { first, _ in first })
+            for stream in streams where alerts.contains(stream.id) && matchesCategories(stream) {
+                guard let old = before[stream.id] ?? nil, let new = stream.category,
+                      !old.isEmpty, !new.isEmpty, old != new else { continue }
+                let id = notificationID(for: stream.login)
+                cardTitles[id] = String(format: String(dropletLocalized: "%@ switched to %@"), stream.displayName, new)
+                notify(stream)
+            }
+        }
         for stream in live where !currentIDs.contains(stream.id) {
             let id = notificationID(for: stream.login)
             host?.notifications.withdraw(id: id)
             host?.hud.dismiss(id: id)
             notificationURLs[id] = nil
+            cardTitles[id] = nil
         }
         if streams != live { live = streams }
     }
@@ -919,7 +941,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     /// and title under the name, and a Watch button.
     private func presentCard(for stream: LiveStream, id: String) -> Bool {
         guard let host else { return false }
-        let title = String(format: String(dropletLocalized: "%@ is live"), stream.displayName)
+        let title = cardTitles[id] ?? String(format: String(dropletLocalized: "%@ is live"), stream.displayName)
         let message = cardMessage(for: stream)
         let avatar = avatars[stream.id]
         let card = DropletHUDCard(
@@ -957,7 +979,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     }
 
     private func postBanner(for stream: LiveStream, id: String) {
-        let title = String(format: String(dropletLocalized: "%@ is live"), stream.displayName)
+        let title = cardTitles[id] ?? String(format: String(dropletLocalized: "%@ is live"), stream.displayName)
         let posted = host?.notifications.post(DropletNotification(
             id: id,
             title: title,

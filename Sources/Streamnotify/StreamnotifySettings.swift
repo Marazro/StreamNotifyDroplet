@@ -22,7 +22,9 @@ extension StreamnotifyDroplet: SettingsPaneProviding {
             SettingsSearchEntry(title: "Twitch account", keywords: ["twitch", "login", "sign in", "connect", "follow"]),
             SettingsSearchEntry(title: "Following", keywords: ["streamer", "channel", "bell", "live", "alert"]),
             SettingsSearchEntry(title: "In the notch", keywords: ["scroll", "horizontal", "vertical", "offline", "widget"]),
-            SettingsSearchEntry(title: "Alerts", keywords: ["card", "notification", "interval", "check", "quiet", "game", "category", "watch"]),
+            SettingsSearchEntry(title: "Live alerts", keywords: ["card", "notification", "interval", "check", "watch"]),
+            SettingsSearchEntry(title: "Games", keywords: ["game", "category", "switch", "change"]),
+            SettingsSearchEntry(title: "Quiet hours", keywords: ["night", "sleep", "focus", "quiet"]),
         ]
     }
 }
@@ -38,6 +40,8 @@ private struct StreamnotifySettings: View {
             }
             notchSection
             alertsSection
+            gamesSection
+            quietHoursSection
         }
     }
 
@@ -89,7 +93,7 @@ private struct StreamnotifySettings: View {
 
     private var alertsSection: some View {
         DropletSettingsSection {
-            settingsSectionHeader(LocalizedStringKey(L("Alerts")))
+            settingsSectionHeader(LocalizedStringKey(L("Live alerts")))
         } content: {
             DropletSettingsCard {
                 settingsUnifiedPickerRow(
@@ -107,6 +111,13 @@ private struct StreamnotifySettings: View {
                         isEnabled: enabled
                     )
                 }
+                DropletSliderRow(
+                    title: L("Check every"),
+                    value: intervalText,
+                    binding: $droplet.checkIntervalMinutes,
+                    range: 0.5...15,
+                    step: 0.5
+                )
                 DropletToggleRow(
                     title: L("Bell on for new follows"),
                     subtitle: L("Channels you follow from now on get alerts right away."),
@@ -117,21 +128,30 @@ private struct StreamnotifySettings: View {
                     subtitle: L("Also notify for streams that were live before Droppy started."),
                     isOn: $droplet.notifyAlreadyLive
                 )
-                DropletSliderRow(
-                    title: L("Check every"),
-                    value: intervalText,
-                    binding: $droplet.checkIntervalMinutes,
-                    range: 0.5...15,
-                    step: 0.5
-                )
                 watchPicker
+            }
+        }
+    }
+
+    // MARK: Games
+
+    private var gamesSection: some View {
+        DropletSettingsSection {
+            settingsSectionHeader(LocalizedStringKey(L("Games")))
+        } content: {
+            DropletSettingsCard {
                 DropletToggleRow(
-                    title: L("Only certain games"),
-                    subtitle: L("Only get a card when the stream is in one of these categories."),
+                    title: L("Alert when the game changes"),
+                    subtitle: L("Get another card when a live channel switches to a different game, for example from Fortnite to Just Chatting."),
+                    isOn: $droplet.gameChangeAlerts
+                )
+                DropletToggleRow(
+                    title: L("Only alert for certain games"),
+                    subtitle: L("Skip streams in any other game. The notch still shows everyone who is live."),
                     isOn: $droplet.categoryFilterOn
                 )
                 if droplet.categoryFilterOn {
-                    DropletStackedRow(title: L("Games or categories")) {
+                    DropletStackedRow(title: L("Games")) {
                         VStack(alignment: .leading, spacing: 6) {
                             TextField("", text: $droplet.categories, prompt: Text(verbatim: L("Fortnite, Just Chatting, Minecraft")))
                                 .labelsHidden()
@@ -145,8 +165,19 @@ private struct StreamnotifySettings: View {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    // MARK: Quiet hours
+
+    private var quietHoursSection: some View {
+        DropletSettingsSection {
+            settingsSectionHeader(LocalizedStringKey(L("Quiet hours")))
+        } content: {
+            DropletSettingsCard {
                 DropletToggleRow(
-                    title: L("Quiet hours"),
+                    title: L("Pause alerts at night"),
                     subtitle: L("No cards during these hours. The notch still shows who is live."),
                     isOn: $droplet.quietHoursOn
                 )
