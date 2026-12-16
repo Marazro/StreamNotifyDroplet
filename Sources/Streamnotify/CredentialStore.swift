@@ -33,6 +33,23 @@ enum CredentialStore {
         delete("\(platform.rawValue).clientSecret")
     }
 
+    // MARK: Twitch account
+
+    static func twitchSession() -> TwitchSession? {
+        guard let text = read("twitch.session") else { return nil }
+        return try? JSONDecoder().decode(TwitchSession.self, from: Data(text.utf8))
+    }
+
+    @discardableResult
+    static func saveTwitchSession(_ session: TwitchSession) -> Bool {
+        guard let data = try? JSONEncoder().encode(session) else { return false }
+        return save(String(decoding: data, as: UTF8.self), for: "twitch.session")
+    }
+
+    static func removeTwitchSession() {
+        delete("twitch.session")
+    }
+
     // MARK: Keychain
 
     private static func save(_ value: String, for account: String) -> Bool {

@@ -2,8 +2,9 @@
 //  StreamnotifySettings.swift
 //  Streamnotify
 //
-//  The droplet's page in Droppy's Settings: the streamers to watch, how
-//  often to check, and each platform's developer app credentials.
+//  The droplet's page in Droppy's Settings: the Twitch account, every
+//  followed channel with its bell, the Kick channels and Kick's developer
+//  app, and how often to check.
 //
 
 import DroppyKit
@@ -19,9 +20,10 @@ extension StreamnotifyDroplet: SettingsPaneProviding {
 
     public var settingsSearchEntries: [SettingsSearchEntry] {
         [
-            SettingsSearchEntry(title: "Streamers", keywords: ["twitch", "kick", "channel", "live", "stream"]),
+            SettingsSearchEntry(title: "Twitch account", keywords: ["twitch", "login", "sign in", "connect", "follow"]),
+            SettingsSearchEntry(title: "Following", keywords: ["streamer", "channel", "bell", "live", "alert"]),
+            SettingsSearchEntry(title: "Kick", keywords: ["kick", "channel", "client id", "secret", "api"]),
             SettingsSearchEntry(title: "Check every", keywords: ["interval", "refresh"]),
-            SettingsSearchEntry(title: "Client ID", keywords: ["api", "key", "secret", "twitch", "kick"]),
         ]
     }
 }
@@ -29,105 +31,69 @@ extension StreamnotifyDroplet: SettingsPaneProviding {
 private struct StreamnotifySettings: View {
     @ObservedObject var droplet: StreamnotifyDroplet
 
-    @State private var newPlatform: StreamPlatform = .twitch
-    @State private var newName = ""
-    @State private var addFailed = false
+    @State private var filter = ""
 
     var body: some View {
         DropletSettingsPane {
-            streamersSection
-            notificationsSection
-            ForEach(StreamPlatform.allCases) { platform in
-                CredentialsSection(droplet: droplet, platform: platform)
-            }
+            TwitchAccountSection(droplet: droplet)
+            followingSection
+            KickSection(droplet: droplet)
+            checkingSection
         }
     }
 
-    // MARK: Streamers
+    // MARK: Following
 
-    private var streamersSection: some View {
+    private var filteredRows: [StreamnotifyDroplet.Row] {
+        let rows = droplet.rows
+        let query = filter.trimmingCharacters(in: .whitespaces)
+        guard !query.isEmpty else { return rows }
+        return rows.filter {
+            $0.channel.displayName.localizedCaseInsensitiveContains(query)
+                || $0.channel.login.localizedCaseInsensitiveContains(query)
+        }
+    }
+
+    private var followingSection: some View {
         DropletSettingsSection {
             VStack(alignment: .leading, spacing: 2) {
-                settingsSectionHeader(LocalizedStringKey(L("Streamers")))
-                Text(verbatim: L("You get a notification when one of them goes live."))
+                settingsSectionHeader(LocalizedStringKey(L("Following")))
+                Text(verbatim: L("Turn on the bell for a channel to get a card in the notch the moment it goes live."))
                     .font(.body)
                     .foregroundStyle(.secondary)
             }
         } content: {
             DropletSettingsCard {
-                settingsUnifiedPickerRow(
-                    title: L("Platform"),
-                    subtitle: L("Where the channel streams."),
-                    options: StreamPlatform.allCases,
-                    groupPosition: .only,
-                    isSelected: { $0 == newPlatform },
-                    action: { newPlatform = $0 }
-                ) { platform, selected, enabled in
-                    settingsUnifiedSegmentLabel(
-                        icon: platform == .twitch ? "play.tv" : "play.rectangle",
-                        title: platform.displayName,
-                        isSelected: selected,
-                        isEnabled: enabled
-                    )
-                }
-                DropletStackedRow(title: L("Add a channel")) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        DropletActionTextField(
-                            L("Channel name or link"),
-                            text: $newName,
-                            actionIcon: "plus",
-                            actionHelp: L("Add"),
-                            canSubmit: !newName.trimmingCharacters(in: .whitespaces).isEmpty
-                        ) {
-                            add()
-                        }
-                        if addFailed {
-                            Text(verbatim: L("That is not a channel name, or it is already on the list."))
-                                .font(.callout)
-                                .foregroundStyle(.secondary)
+                if droplet.rows.isEmpty {
+                    DropletControlRow(title: droplet.hasAnySource ? L("Nobody here yet") : L("Connect Twitch to see everyone you follow.")) {
+                        EmptyView()
+                    }
+                } else {
+                    DropletStackedRow(title: L("Search")) {
+                        TextField("", text: $filter, prompt: Text(verbatim: L("Channel name")))
+                            .labelsHidden()
+                            .textFieldStyle(.plain)
+                            .autocorrectionDisabled()
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .dropletGlassTextField()
+                    }
+                    DropletControlRow(title: L("All bells")) {
+                        HStack(spacing: 8) {
+                            Button(L("All on")) { droplet.setAllAlerts(true) }
+                            Button(L("All off")) { droplet.setAllAlerts(false) }
                         }
                     }
-                }
-                if droplet.streamers.isEmpty {
-                    DropletControlRow(title: L("No streamers yet")) { EmptyView() }
-                } else {
-                    ForEach(droplet.streamers) { streamer in
-                        DropletControlRow(title: streamer.login) {
-                            HStack(spacing: 8) {
-                                DropletValuePill(text: pillText(for: streamer))
-                                Button {
-                                    droplet.removeStreamer(streamer)
-                                } label: {
-                                    Image(systemName: "minus.circle")
-                                }
-                                .buttonStyle(.borderless)
-                                .help(L("Remove"))
-                                .accessibilityLabel(L("Remove"))
-                            }
-                        }
+                    ForEach(filteredRows) { row in
+                        FollowingRow(droplet: droplet, row: row)
                     }
                 }
             }
         }
     }
 
-    private func pillText(for streamer: Streamer) -> String {
-        let state = droplet.isLive(streamer) ? L("Live") : L("Offline")
-        return "\(streamer.platform.displayName) · \(state)"
-    }
+    // MARK: Checking
 
-    private func add() {
-        if droplet.addStreamer(newName, on: newPlatform) {
-            newName = ""
-            addFailed = false
-        } else {
-            addFailed = true
-        }
-    }
-
-    // MARK: Notifications
-
-    private var notificationsSection: some View {
+    private var checkingSection: some View {
         DropletSettingsSection {
             settingsSectionHeader(LocalizedStringKey(L("Checking")))
         } content: {
@@ -167,35 +133,182 @@ private struct StreamnotifySettings: View {
     }
 }
 
-/// One platform's developer app: client ID and secret, kept in the Keychain.
-private struct CredentialsSection: View {
+/// One followed channel: avatar, name, live state, bell; Kick ones can be
+/// removed.
+private struct FollowingRow: View {
     @ObservedObject var droplet: StreamnotifyDroplet
-    let platform: StreamPlatform
+    let row: StreamnotifyDroplet.Row
 
+    var body: some View {
+        HStack(spacing: 10) {
+            ChannelAvatar(channel: row.channel, isLive: row.isLive, size: 26)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(verbatim: row.channel.displayName)
+                    .lineLimit(1)
+                Text(verbatim: subtitle)
+                    .font(.callout)
+                    .foregroundStyle(row.isLive ? ChannelAvatar.liveRed : .secondary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 8)
+            if row.channel.platform == .kick {
+                Button {
+                    droplet.removeKickChannel(row.channel)
+                } label: {
+                    Image(systemName: "minus.circle")
+                }
+                .buttonStyle(.borderless)
+                .help(L("Remove"))
+                .accessibilityLabel(L("Remove"))
+            }
+            Button {
+                droplet.setAlerts(!row.alertsOn, for: row.channel)
+            } label: {
+                Image(systemName: row.alertsOn ? "bell.fill" : "bell.slash")
+                    .foregroundStyle(row.alertsOn ? Color.accentColor : Color.secondary)
+                    .frame(width: 24, height: 24)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .help(row.alertsOn ? L("Alerts on") : L("Alerts off"))
+            .accessibilityLabel(row.alertsOn ? L("Alerts on") : L("Alerts off"))
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 6)
+        .opacity(row.isLive ? 1 : 0.7)
+    }
+
+    private var subtitle: String {
+        let platform = row.channel.platform.displayName
+        guard let stream = row.stream else { return "\(platform) · \(L("Offline"))" }
+        var parts = ["\(L("Live")) · \(platform)"]
+        if let category = stream.category { parts.append(category) }
+        if let viewers = stream.viewerCount {
+            parts.append(String(format: L("%@ watching"), viewers.formatted(.number.notation(.compactName))))
+        }
+        return parts.joined(separator: " · ")
+    }
+}
+
+/// Sign in with Twitch: a code to confirm on twitch.tv/activate.
+private struct TwitchAccountSection: View {
+    @ObservedObject var droplet: StreamnotifyDroplet
+
+    var body: some View {
+        DropletSettingsSection {
+            VStack(alignment: .leading, spacing: 2) {
+                settingsSectionHeader(LocalizedStringKey(L("Twitch account")))
+                Text(verbatim: L("Connect once and every channel you follow shows up here and in the notch."))
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+        } content: {
+            DropletSettingsCard {
+                if let session = droplet.twitchSession {
+                    DropletControlRow(title: session.displayName) {
+                        HStack(spacing: 8) {
+                            DropletValuePill(text: statusText)
+                            Button(L("Disconnect"), role: .destructive) { droplet.disconnectTwitch() }
+                        }
+                    }
+                } else {
+                    switch droplet.signIn {
+                    case .none:
+                        DropletControlRow(title: L("Not connected")) {
+                            Button(L("Connect Twitch")) { droplet.connectTwitch() }
+                        }
+                    case .starting:
+                        DropletControlRow(title: L("Asking Twitch for a code…")) {
+                            ProgressView().controlSize(.small)
+                        }
+                    case .waiting(let code):
+                        DropletStackedRow(title: L("Enter this code on twitch.tv/activate")) {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(verbatim: code.userCode)
+                                    .font(.system(size: 26, weight: .bold, design: .monospaced))
+                                    .textSelection(.enabled)
+                                Text(verbatim: L("Waiting for you to confirm on Twitch…"))
+                                    .font(.callout)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        DropletControlRow(title: L("Twitch")) {
+                            HStack(spacing: 8) {
+                                Button(L("Cancel")) { droplet.cancelTwitchSignIn() }
+                                Button(L("Copy code")) { droplet.copyActivationCode() }
+                                Button(L("Open Twitch")) { droplet.openActivationPage() }
+                            }
+                        }
+                    case .failed(let message):
+                        DropletControlRow(title: message) {
+                            Button(L("Try again")) { droplet.connectTwitch() }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private var statusText: String {
+        statusDescription(droplet.status[.twitch] ?? .notConfigured)
+    }
+}
+
+/// Kick: channels by name or link, and the user's own developer app.
+private struct KickSection: View {
+    @ObservedObject var droplet: StreamnotifyDroplet
+
+    @State private var newName = ""
+    @State private var addFailed = false
     @State private var clientID = ""
     @State private var clientSecret = ""
     @State private var saveFailed = false
     @State private var loaded = false
     @FocusState private var focus: CredentialField.Field?
 
-    private var saved: ClientCredentials? { droplet.credentials[platform] }
+    private var saved: ClientCredentials? { droplet.kickCredentials }
 
     var body: some View {
         DropletSettingsSection {
             VStack(alignment: .leading, spacing: 2) {
-                settingsSectionHeader(LocalizedStringKey(String(format: L("%@ access"), platform.displayName)))
-                Text(verbatim: String(format: L("Create a free app in the %@ developer console and paste its client ID and secret."), platform.displayName))
+                settingsSectionHeader(LocalizedStringKey(L("Kick")))
+                Text(verbatim: L("Kick does not share who you follow, so add Kick channels here, or drop a kick.com link on the widget."))
                     .font(.body)
                     .foregroundStyle(.secondary)
             }
         } content: {
             DropletSettingsCard {
+                DropletStackedRow(title: L("Add a Kick channel")) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        DropletActionTextField(
+                            L("Channel name or link"),
+                            text: $newName,
+                            actionIcon: "plus",
+                            actionHelp: L("Add"),
+                            canSubmit: !newName.trimmingCharacters(in: .whitespaces).isEmpty
+                        ) {
+                            add()
+                        }
+                        if addFailed {
+                            Text(verbatim: L("That is not a channel name, or it is already on the list."))
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
                 DropletControlRow(title: L("Status")) {
-                    DropletValuePill(text: statusText)
+                    DropletValuePill(text: statusDescription(droplet.status[.kick] ?? .notConfigured))
                 }
                 DropletStackedRow(title: L("Client ID")) {
-                    CredentialField(placeholder: L("Client ID"), text: $clientID, focus: $focus, field: .clientID) {
-                        if canSave { save() }
+                    VStack(alignment: .leading, spacing: 4) {
+                        CredentialField(placeholder: L("Client ID"), text: $clientID, focus: $focus, field: .clientID) {
+                            if canSave { save() }
+                        }
+                        if idLooksWrong {
+                            Text(verbatim: L("This does not look like a Kick client ID. It has 26 capital letters and digits, for example 01ABC…"))
+                                .font(.callout)
+                                .foregroundStyle(.orange)
+                        }
                     }
                 }
                 DropletStackedRow(title: L("Client secret")) {
@@ -208,12 +321,12 @@ private struct CredentialsSection: View {
                         if canSave { save() }
                     }
                 }
-                DropletControlRow(title: L("Developer console")) {
+                DropletControlRow(title: L("Kick developer app")) {
                     HStack(spacing: 8) {
-                        Button(L("Open")) { droplet.openDeveloperConsole(for: platform) }
+                        Button(L("Open")) { droplet.openKickDeveloperConsole() }
                         if saved != nil {
                             Button(L("Remove"), role: .destructive) {
-                                droplet.removeCredentials(for: platform)
+                                droplet.removeKickCredentials()
                                 clientID = ""
                                 clientSecret = ""
                             }
@@ -234,36 +347,50 @@ private struct CredentialsSection: View {
         }
     }
 
+    private var idLooksWrong: Bool {
+        let id = clientID.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !id.isEmpty && !ClientCredentials.looksLikeKickClientID(id)
+    }
+
     private var canSave: Bool {
-        let id = clientID.trimmingCharacters(in: .whitespaces)
+        let id = clientID.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !id.isEmpty else { return false }
         // A new secret, or a new ID for the secret already saved.
         return !clientSecret.isEmpty || (saved != nil && id != saved?.clientID)
     }
 
+    private func add() {
+        if droplet.addKickChannel(newName) {
+            newName = ""
+            addFailed = false
+        } else {
+            addFailed = true
+        }
+    }
+
     private func save() {
         let secret = clientSecret.isEmpty ? (saved?.clientSecret ?? "") : clientSecret
-        saveFailed = !droplet.saveCredentials(ClientCredentials(clientID: clientID, clientSecret: secret), for: platform)
+        saveFailed = !droplet.saveKickCredentials(ClientCredentials(clientID: clientID, clientSecret: secret))
         if !saveFailed {
             clientSecret = ""
             clientID = saved?.clientID ?? clientID
             focus = nil
         }
     }
+}
 
-    private var statusText: String {
-        switch droplet.status[platform] ?? .notConfigured {
-        case .notConfigured:
-            return L("Not set up")
-        case .idle:
-            return L("Waiting for the first check")
-        case .connected:
-            return L("Connected. Add a channel to start checking.")
-        case .ok(let date):
-            return String(format: L("Checked at %@"), date.formatted(date: .omitted, time: .shortened))
-        case .failed(let message):
-            return message
-        }
+private func statusDescription(_ status: StreamnotifyDroplet.PlatformStatus) -> String {
+    switch status {
+    case .notConfigured:
+        return L("Not set up")
+    case .idle:
+        return L("Checking…")
+    case .connected:
+        return L("Connected. Add a channel to start checking.")
+    case .ok(let date):
+        return String(format: L("Checked at %@"), date.formatted(date: .omitted, time: .shortened))
+    case .failed(let message):
+        return message
     }
 }
 

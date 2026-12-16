@@ -167,172 +167,6 @@
         }
       }
     },
-    "%@ access": {
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@-toegang"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الوصول إلى %@"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Přístup k %@"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adgang til %@"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@-Zugang"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Πρόσβαση στο %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acceso a %@"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@-käyttöoikeus"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accès à %@"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ एक्सेस"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@-hozzáférés"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Akses %@"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Accesso a %@"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ へのアクセス"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 접근"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tilgang til %@"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toegang tot %@"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dostęp do %@"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acesso à %@"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Acces %@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Доступ к %@"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Åtkomst till %@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ erişimi"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Доступ до %@"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quyền truy cập %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 访问"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 存取"
-          }
-        }
-      }
-    },
     "%@ is live": {
       "localizations": {
         "af": {
@@ -495,6 +329,172 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 正在直播"
+          }
+        }
+      }
+    },
+    "%@ watching": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kyk"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ يشاهدون"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sleduje"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ser med"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ schauen zu"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ παρακολουθούν"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ viendo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ katsoo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ spectateurs"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ देख रहे हैं"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ néző"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ menonton"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ spettatori"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 人が視聴中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@명 시청 중"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ser på"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kijken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ogląda"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ assistindo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ urmăresc"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ смотрят"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tittar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ izliyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ дивляться"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ đang xem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 人正在观看"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 人正在觀看"
           }
         }
       }
@@ -831,334 +831,168 @@
         }
       }
     },
-    "Add a channel": {
+    "Add a Kick channel": {
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Voeg 'n kanaal by"
+            "value": "Voeg 'n Kick-kanaal by"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إضافة قناة"
+            "value": "أضف قناة Kick"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Přidat kanál"
+            "value": "Přidat kanál Kick"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tilføj en kanal"
+            "value": "Tilføj en Kick-kanal"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kanal hinzufügen"
+            "value": "Kick-Kanal hinzufügen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Προσθήκη καναλιού"
+            "value": "Προσθήκη καναλιού Kick"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Añadir un canal"
+            "value": "Añadir un canal de Kick"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lisää kanava"
+            "value": "Lisää Kick-kanava"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ajouter une chaîne"
+            "value": "Ajouter une chaîne Kick"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "चैनल जोड़ें"
+            "value": "Kick चैनल जोड़ें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Csatorna hozzáadása"
+            "value": "Kick-csatorna hozzáadása"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tambah kanal"
+            "value": "Tambahkan kanal Kick"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aggiungi un canale"
+            "value": "Aggiungi un canale Kick"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "チャンネルを追加"
+            "value": "Kick のチャンネルを追加"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "채널 추가"
+            "value": "Kick 채널 추가"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Legg til en kanal"
+            "value": "Legg til en Kick-kanal"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kanaal toevoegen"
+            "value": "Kick-kanaal toevoegen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dodaj kanał"
+            "value": "Dodaj kanał Kick"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adicionar um canal"
+            "value": "Adicionar um canal do Kick"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adaugă un canal"
+            "value": "Adaugă un canal Kick"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Добавить канал"
+            "value": "Добавить канал Kick"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lägg till en kanal"
+            "value": "Lägg till en Kick-kanal"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kanal ekle"
+            "value": "Kick kanalı ekle"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Додати канал"
+            "value": "Додати канал Kick"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thêm kênh"
+            "value": "Thêm kênh Kick"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "添加频道"
+            "value": "添加 Kick 频道"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "加入頻道"
-          }
-        }
-      }
-    },
-    "Add your streamers and API keys in Settings.": {
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voeg jou stromers en API-sleutels in Instellings by."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف صنّاع البث ومفاتيح API في الإعدادات."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Přidejte streamery a klíče API v Nastavení."
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tilføj dine streamere og API-nøgler i Indstillinger."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Füge in den Einstellungen deine Streamer und API-Schlüssel hinzu."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Προσθέστε streamers και κλειδιά API στις Ρυθμίσεις."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Añade tus streamers y claves de API en Ajustes."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lisää striimaajat ja API-avaimet asetuksissa."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajoutez vos streamers et clés d'API dans les réglages."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सेटिंग्स में अपने स्ट्रीमर और API कुंजियाँ जोड़ें।"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add hozzá a streamereket és az API-kulcsokat a Beállításokban."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tambahkan streamer dan kunci API di Pengaturan."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aggiungi i tuoi streamer e le chiavi API nelle Impostazioni."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "設定で配信者と API キーを追加してください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "설정에서 스트리머와 API 키를 추가하세요."
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Legg til strømmere og API-nøkler i Innstillinger."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voeg je streamers en API-sleutels toe in Instellingen."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dodaj streamerów i klucze API w Ustawieniach."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicione seus streamers e chaves de API nos Ajustes."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adaugă streamerii și cheile API în Setări."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Добавьте стримеров и ключи API в настройках."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lägg till dina streamers och API-nycklar i Inställningar."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yayıncılarını ve API anahtarlarını Ayarlar'dan ekle."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Додайте стримерів і ключі API в налаштуваннях."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thêm streamer và khóa API trong Cài đặt."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在设置中添加主播和 API 密钥。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在設定中加入實況主與 API 金鑰。"
+            "value": "新增 Kick 頻道"
           }
         }
       }
@@ -1329,6 +1163,836 @@
         }
       }
     },
+    "Alerts off": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kennisgewings af"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التنبيهات متوقفة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upozornění vypnuta"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifikationer fra"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benachrichtigungen aus"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ειδοποιήσεις ανενεργές"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisos desactivados"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilmoitukset pois"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alertes désactivées"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सूचनाएँ बंद"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Értesítések ki"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan mati"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvisi disattivati"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知オフ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알림 끔"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsler av"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen uit"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiadomienia wyłączone"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alertas desativados"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alerte dezactivate"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уведомления выкл."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aviseringar av"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimler kapalı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сповіщення вимк."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tắt thông báo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒已关闭"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒已關閉"
+          }
+        }
+      }
+    },
+    "Alerts on": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kennisgewings aan"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التنبيهات مفعّلة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upozornění zapnuta"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifikationer til"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benachrichtigungen an"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ειδοποιήσεις ενεργές"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisos activados"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilmoitukset päällä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alertes activées"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सूचनाएँ चालू"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Értesítések be"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan aktif"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvisi attivi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知オン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알림 켬"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Varsler på"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen aan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiadomienia włączone"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alertas ativados"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alerte activate"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уведомления вкл."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aviseringar på"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimler açık"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сповіщення увімк."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bật thông báo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒已开启"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒已開啟"
+          }
+        }
+      }
+    },
+    "All bells": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle klokkies"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل الأجراس"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Všechny zvonky"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle klokker"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Glocken"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Όλα τα καμπανάκια"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las campanas"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaikki kellot"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les cloches"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी घंटियाँ"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Összes csengő"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Semua lonceng"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutte le campanelle"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてのベル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 종"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle bjeller"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle bellen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie dzwonki"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos os sinos"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toate clopoțelele"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все колокольчики"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alla klockor"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm zil simgeleri"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Усі дзвіночки"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tất cả chuông"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部铃铛"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部鈴鐺"
+          }
+        }
+      }
+    },
+    "All off": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almal af"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف الكل"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vše vypnout"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle fra"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle aus"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Όλα ανενεργά"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas desactivadas"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaikki pois"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout désactiver"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी बंद"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mind ki"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matikan semua"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutte disattivate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてオフ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모두 끔"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle av"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles uit"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyłącz wszystkie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desativar todos"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toate oprite"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выключить все"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alla av"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümünü kapat"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вимкнути всі"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tắt tất cả"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部关闭"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部關閉"
+          }
+        }
+      }
+    },
+    "All on": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almal aan"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تشغيل الكل"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vše zapnout"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle til"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle an"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Όλα ενεργά"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas activadas"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaikki päälle"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout activer"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सभी चालू"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mind be"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktifkan semua"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutte attive"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてオン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모두 켬"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle på"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles aan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz wszystkie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ativar todos"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toate pornite"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включить все"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alla på"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümünü aç"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увімкнути всі"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bật tất cả"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部开启"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部開啟"
+          }
+        }
+      }
+    },
     "Also notify for streams that were live before Droppy started.": {
       "localizations": {
         "af": {
@@ -1495,6 +2159,338 @@
         }
       }
     },
+    "Asking Twitch for a code…": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vra Twitch vir 'n kode…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ طلب رمز من Twitch…"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Žádám Twitch o kód…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beder Twitch om en kode…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code wird bei Twitch angefragt…"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ζητείται κωδικός από το Twitch…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pidiendo un código a Twitch…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pyydetään koodia Twitchiltä…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demande d’un code à Twitch…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch से कोड माँगा जा रहा है…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kód kérése a Twitchtől…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meminta kode dari Twitch…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richiesta di un codice a Twitch…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch にコードを要求中…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch에 코드 요청 중…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ber Twitch om en kode…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code opvragen bij Twitch…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pobieranie kodu z Twitcha…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pedindo um código à Twitch…"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se cere un cod de la Twitch…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запрашиваем код у Twitch…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ber Twitch om en kod…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch'ten kod isteniyor…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запитуємо код у Twitch…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang xin mã từ Twitch…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在向 Twitch 请求代码…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在向 Twitch 要求代碼…"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanselleer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrušit"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuller"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ακύρωση"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kumoa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रद्द करें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mégse"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulla"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "취소"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryt"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuleren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluj"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulează"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмена"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryt"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скасувати"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hủy"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
+        }
+      }
+    },
     "Category: %@": {
       "localizations": {
         "af": {
@@ -1657,6 +2653,172 @@
           "stringUnit": {
             "state": "translated",
             "value": "分類：%@"
+          }
+        }
+      }
+    },
+    "Channel name": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanaalnaam"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسم القناة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Název kanálu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanalnavn"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanalname"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Όνομα καναλιού"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre del canal"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanavan nimi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom de la chaîne"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चैनल का नाम"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Csatorna neve"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama kanal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome del canale"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャンネル名"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "채널 이름"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanalnavn"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanaalnaam"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa kanału"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome do canal"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numele canalului"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Название канала"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanalnamn"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanal adı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Назва каналу"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tên kênh"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "频道名称"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "頻道名稱"
           }
         }
       }
@@ -2657,6 +3819,172 @@
         }
       }
     },
+    "Checking…": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontroleer…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ التحقق…"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontroluji…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tjekker…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geprüft…"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έλεγχος…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobando…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarkistetaan…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जाँच हो रही है…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ellenőrzés…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memeriksa…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controllo…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認中…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인 중…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sjekker…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleren…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdzanie…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificando…"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se verifică…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrollerar…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol ediliyor…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірка…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang kiểm tra…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在檢查…"
+          }
+        }
+      }
+    },
     "Client ID": {
       "localizations": {
         "af": {
@@ -3487,6 +4815,504 @@
         }
       }
     },
+    "Connect Twitch": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppel Twitch"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ربط Twitch"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připojit Twitch"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind Twitch"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch verbinden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σύνδεση Twitch"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar Twitch"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhdistä Twitch"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecter Twitch"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch कनेक्ट करें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch csatlakoztatása"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubungkan Twitch"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collega Twitch"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch に接続"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch 연결"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koble til Twitch"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch koppelen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Połącz z Twitchem"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar a Twitch"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectează Twitch"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключить Twitch"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anslut Twitch"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch'i bağla"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключити Twitch"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối Twitch"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接 Twitch"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連接 Twitch"
+          }
+        }
+      }
+    },
+    "Connect Twitch to see everyone you follow.": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppel Twitch om almal te sien wat jy volg."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اربط Twitch لترى كل من تتابعهم."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připojte Twitch a uvidíte všechny, které sledujete."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind Twitch for at se alle, du følger."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinde Twitch, um alle zu sehen, denen du folgst."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συνδέστε το Twitch για να δείτε όλους όσους ακολουθείτε."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta Twitch para ver a todos los que sigues."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhdistä Twitch nähdäksesi kaikki, joita seuraat."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez Twitch pour voir toutes les chaînes que vous suivez."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जिन्हें आप फ़ॉलो करते हैं, उन्हें देखने के लिए Twitch कनेक्ट करें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Csatlakoztasd a Twitchet, hogy lásd, kiket követsz."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubungkan Twitch untuk melihat semua yang kamu ikuti."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collega Twitch per vedere tutti i canali che segui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch に接続すると、フォロー中のチャンネルがすべて表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch를 연결하면 팔로우한 모든 채널이 보입니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koble til Twitch for å se alle du følger."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppel Twitch om iedereen te zien die je volgt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Połącz Twitcha, aby zobaczyć wszystkich obserwowanych."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecte a Twitch para ver todos que você segue."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectează Twitch ca să vezi pe toți pe care îi urmărești."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключите Twitch, чтобы видеть всех, на кого вы подписаны."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anslut Twitch för att se alla du följer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takip ettiğin herkesi görmek için Twitch'i bağla."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключіть Twitch, щоб бачити всіх, на кого ви підписані."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối Twitch để xem mọi kênh bạn theo dõi."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接 Twitch 即可看到你关注的所有频道。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連接 Twitch 即可看到你追隨的所有頻道。"
+          }
+        }
+      }
+    },
+    "Connect once and every channel you follow shows up here and in the notch.": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppel een keer en elke kanaal wat jy volg, verskyn hier en in die notch."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اربط مرة واحدة وستظهر كل القنوات التي تتابعها هنا وفي الـ Notch."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připojte se jednou a všechny sledované kanály se objeví tady i v notchi."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forbind én gang, så vises alle kanaler, du følger, her og i notchen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal verbinden, und jeder Kanal, dem du folgst, erscheint hier und in der Notch."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συνδεθείτε μία φορά και κάθε κανάλι που ακολουθείτε εμφανίζεται εδώ και στο notch."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conéctate una vez y cada canal que sigues aparecerá aquí y en el notch."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yhdistä kerran, niin jokainen seuraamasi kanava näkyy täällä ja lovessa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connectez-vous une fois et chaque chaîne suivie apparaît ici et dans l’encoche."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक बार कनेक्ट करें और आपके फ़ॉलो किए सभी चैनल यहाँ और नॉच में दिखेंगे।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Csatlakozz egyszer, és minden követett csatorna megjelenik itt és a notchban."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hubungkan sekali dan semua kanal yang kamu ikuti muncul di sini dan di notch."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collegati una volta e ogni canale che segui appare qui e nel notch."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一度接続すると、フォロー中のチャンネルがこことノッチに表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 번 연결하면 팔로우한 모든 채널이 여기와 노치에 표시됩니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koble til én gang, så vises alle kanaler du følger her og i notchen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén keer koppelen en elk kanaal dat je volgt verschijnt hier en in de notch."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Połącz raz, a każdy obserwowany kanał pojawi się tutaj i w notchu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecte uma vez e todo canal que você segue aparece aqui e no notch."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectează-te o dată și fiecare canal urmărit apare aici și în notch."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подключитесь один раз, и все ваши подписки появятся здесь и в «чёлке»."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anslut en gång så visas alla kanaler du följer här och i notchen."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir kez bağlan, takip ettiğin her kanal burada ve çentikte görünsün."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підключіться один раз, і всі ваші підписки з’являться тут і в «чубчику»."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kết nối một lần, mọi kênh bạn theo dõi sẽ hiện ở đây và trong notch."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接一次，你关注的每个频道都会显示在这里和刘海中。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連接一次，你追隨的每個頻道都會顯示在這裡和瀏海中。"
+          }
+        }
+      }
+    },
     "Connected. Add a channel to start checking.": {
       "localizations": {
         "af": {
@@ -3653,334 +5479,832 @@
         }
       }
     },
-    "Create a free app in the %@ developer console and paste its client ID and secret.": {
+    "Copy code": {
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skep 'n gratis app in die %@-ontwikkelaarskonsole en plak die kliënt-ID en geheim hier."
+            "value": "Kopieer kode"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "أنشئ تطبيقًا مجانيًا في وحدة مطوّري %@ والصق معرّف العميل والسر هنا."
+            "value": "نسخ الرمز"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vytvořte zdarma aplikaci ve vývojářské konzoli %@ a vložte sem její ID klienta a tajný klíč."
+            "value": "Kopírovat kód"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opret en gratis app i %@-udviklerkonsollen, og indsæt dens klient-id og hemmelighed."
+            "value": "Kopiér kode"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lege in der %@-Entwicklerkonsole eine kostenlose App an und füge hier Client-ID und Secret ein."
+            "value": "Code kopieren"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Δημιουργήστε δωρεάν εφαρμογή στην κονσόλα προγραμματιστών του %@ και επικολλήστε το Client ID και το secret."
+            "value": "Αντιγραφή κωδικού"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Crea una app gratuita en la consola de desarrolladores de %@ y pega aquí su ID de cliente y su secreto."
+            "value": "Copiar código"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Luo ilmainen sovellus %@-kehittäjäkonsolissa ja liitä sen asiakastunnus ja salaisuus tähän."
+            "value": "Kopioi koodi"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Créez une app gratuite dans la console développeur de %@ et collez ici son ID client et son secret."
+            "value": "Copier le code"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ डेवलपर कंसोल में एक मुफ़्त ऐप बनाएँ और उसका क्लाइंट ID और सीक्रेट यहाँ चिपकाएँ।"
+            "value": "कोड कॉपी करें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hozz létre egy ingyenes alkalmazást a %@ fejlesztői konzolján, és másold ide az ügyfél-azonosítót és a titkos kulcsot."
+            "value": "Kód másolása"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buat aplikasi gratis di konsol pengembang %@, lalu tempel client ID dan secret-nya di sini."
+            "value": "Salin kode"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Crea un'app gratuita nella console sviluppatori di %@ e incolla qui ID client e segreto."
+            "value": "Copia codice"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ の開発者コンソールで無料のアプリを作成し、クライアント ID とシークレットを貼り付けてください。"
+            "value": "コードをコピー"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 개발자 콘솔에서 무료 앱을 만들고 클라이언트 ID와 시크릿을 붙여 넣으세요."
+            "value": "코드 복사"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opprett en gratis app i utviklerkonsollen til %@, og lim inn klient-ID og hemmelighet."
+            "value": "Kopier kode"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Maak een gratis app in de ontwikkelaarsconsole van %@ en plak de client-ID en het geheim hier."
+            "value": "Code kopiëren"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utwórz bezpłatną aplikację w konsoli deweloperskiej %@ i wklej tu jej identyfikator klienta i sekret."
+            "value": "Kopiuj kod"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Crie um app gratuito no console de desenvolvedor da %@ e cole aqui o ID do cliente e o segredo."
+            "value": "Copiar código"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Creează o aplicație gratuită în consola pentru dezvoltatori %@ și lipește aici ID-ul clientului și secretul."
+            "value": "Copiază codul"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Создайте бесплатное приложение в консоли разработчика %@ и вставьте сюда его ID клиента и секрет."
+            "value": "Скопировать код"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skapa en gratis app i %@s utvecklarkonsol och klistra in dess klient-ID och hemlighet."
+            "value": "Kopiera kod"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ geliştirici konsolunda ücretsiz bir uygulama oluştur, istemci kimliğini ve gizli anahtarını buraya yapıştır."
+            "value": "Kodu kopyala"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Створіть безкоштовний застосунок у консолі розробника %@ і вставте сюди його ID клієнта та секрет."
+            "value": "Скопіювати код"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tạo một ứng dụng miễn phí trong bảng điều khiển nhà phát triển %@ rồi dán Client ID và secret vào đây."
+            "value": "Sao chép mã"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 %@ 开发者控制台免费创建一个应用，然后粘贴它的客户端 ID 和密钥。"
+            "value": "复制代码"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 %@ 開發者主控台免費建立一個 App，然後貼上它的用戶端 ID 與密鑰。"
+            "value": "拷貝代碼"
           }
         }
       }
     },
-    "Developer console": {
+    "Disconnect": {
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ontwikkelaarskonsole"
+            "value": "Ontkoppel"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "وحدة المطوّرين"
+            "value": "قطع الاتصال"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vývojářská konzole"
+            "value": "Odpojit"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Udviklerkonsol"
+            "value": "Afbryd"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Entwicklerkonsole"
+            "value": "Trennen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Κονσόλα προγραμματιστών"
+            "value": "Αποσύνδεση"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consola de desarrolladores"
+            "value": "Desconectar"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kehittäjäkonsoli"
+            "value": "Katkaise"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Console développeur"
+            "value": "Déconnecter"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "डेवलपर कंसोल"
+            "value": "डिस्कनेक्ट करें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fejlesztői konzol"
+            "value": "Leválasztás"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konsol pengembang"
+            "value": "Putuskan"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Console sviluppatori"
+            "value": "Disconnetti"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "開発者コンソール"
+            "value": "接続解除"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "개발자 콘솔"
+            "value": "연결 해제"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utviklerkonsoll"
+            "value": "Koble fra"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ontwikkelaarsconsole"
+            "value": "Ontkoppelen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konsola deweloperska"
+            "value": "Rozłącz"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Console de desenvolvedor"
+            "value": "Desconectar"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Consolă pentru dezvoltatori"
+            "value": "Deconectează"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Консоль разработчика"
+            "value": "Отключить"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utvecklarkonsol"
+            "value": "Koppla från"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geliştirici konsolu"
+            "value": "Bağlantıyı kes"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Консоль розробника"
+            "value": "Від’єднати"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bảng điều khiển nhà phát triển"
+            "value": "Ngắt kết nối"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "开发者控制台"
+            "value": "断开连接"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "開發者主控台"
+            "value": "中斷連接"
+          }
+        }
+      }
+    },
+    "Enter this code on twitch.tv/activate": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik hierdie kode in op twitch.tv/activate"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل هذا الرمز في twitch.tv/activate"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadejte tento kód na twitch.tv/activate"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indtast denne kode på twitch.tv/activate"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib diesen Code auf twitch.tv/activate ein"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εισαγάγετε αυτόν τον κωδικό στο twitch.tv/activate"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce este código en twitch.tv/activate"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syötä tämä koodi osoitteessa twitch.tv/activate"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez ce code sur twitch.tv/activate"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह कोड twitch.tv/activate पर डालें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Írd be ezt a kódot a twitch.tv/activate oldalon"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan kode ini di twitch.tv/activate"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci questo codice su twitch.tv/activate"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "twitch.tv/activate でこのコードを入力"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "twitch.tv/activate에서 이 코드를 입력하세요"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv inn denne koden på twitch.tv/activate"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voer deze code in op twitch.tv/activate"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisz ten kod na twitch.tv/activate"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite este código em twitch.tv/activate"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introdu acest cod pe twitch.tv/activate"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введите этот код на twitch.tv/activate"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ange koden på twitch.tv/activate"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kodu twitch.tv/activate adresine gir"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введіть цей код на twitch.tv/activate"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập mã này tại twitch.tv/activate"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 twitch.tv/activate 输入此代码"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 twitch.tv/activate 輸入此代碼"
+          }
+        }
+      }
+    },
+    "Follow channels on Twitch, or drop a Kick link here.": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volg kanale op Twitch, of los 'n Kick-skakel hier."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تابع قنوات على Twitch أو أفلت رابط Kick هنا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sledujte kanály na Twitchi nebo sem přetáhněte odkaz z Kicku."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Følg kanaler på Twitch, eller slip et Kick-link her."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folge Kanälen auf Twitch oder zieh einen Kick-Link hierher."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ακολουθήστε κανάλια στο Twitch ή αφήστε εδώ έναν σύνδεσμο Kick."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sigue canales en Twitch o suelta aquí un enlace de Kick."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuraa kanavia Twitchissä tai pudota Kick-linkki tähän."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivez des chaînes sur Twitch ou déposez ici un lien Kick."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch पर चैनल फ़ॉलो करें या यहाँ Kick लिंक छोड़ें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kövess csatornákat a Twitchen, vagy húzz ide egy Kick-linket."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ikuti kanal di Twitch, atau jatuhkan tautan Kick di sini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segui canali su Twitch o trascina qui un link di Kick."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch でフォローするか、ここに Kick のリンクをドロップ。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch에서 채널을 팔로우하거나 여기에 Kick 링크를 놓으세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Følg kanaler på Twitch, eller slipp en Kick-lenke her."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volg kanalen op Twitch of sleep hier een Kick-link heen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwuj kanały na Twitchu albo upuść tu link z Kicka."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siga canais na Twitch ou solte um link do Kick aqui."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urmărește canale pe Twitch sau trage aici un link Kick."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подпишитесь на каналы в Twitch или перетащите сюда ссылку Kick."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Följ kanaler på Twitch, eller släpp en Kick-länk här."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch'te kanal takip et ya da buraya bir Kick bağlantısı bırak."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підпишіться на канали в Twitch або перетягніть сюди посилання Kick."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theo dõi kênh trên Twitch, hoặc thả liên kết Kick vào đây."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Twitch 关注频道，或把 Kick 链接拖到这里。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Twitch 追隨頻道，或把 Kick 連結拖到這裡。"
+          }
+        }
+      }
+    },
+    "Following": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volg"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتابَعون"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sledované"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Følger"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefolgt"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ακολουθείτε"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiendo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuratut"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonnements"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ॉलो किए गए"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Követett"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diikuti"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguiti"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォロー中"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "팔로잉"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Følger"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gevolgd"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwowane"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguindo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urmăriți"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подписки"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Följer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takip edilenler"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Підписки"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang theo dõi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关注中"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追隨中"
           }
         }
       }
@@ -4151,6 +6475,341 @@
         }
       }
     },
+    "Kick": {
+      "shouldTranslate": false
+    },
+    "Kick developer app": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick-ontwikkelaarsapp"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تطبيق مطوّر Kick"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vývojářská aplikace Kick"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick-udviklerapp"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick-Entwickler-App"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εφαρμογή προγραμματιστή Kick"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App de desarrollador de Kick"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick-kehittäjäsovellus"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App développeur Kick"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick डेवलपर ऐप"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick fejlesztői alkalmazás"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikasi developer Kick"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App sviluppatore Kick"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick 開発者アプリ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick 개발자 앱"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick-utviklerapp"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick-ontwikkelaarsapp"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikacja deweloperska Kick"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App de desenvolvedor do Kick"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicație de dezvoltator Kick"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приложение разработчика Kick"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick-utvecklarapp"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick geliştirici uygulaması"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Застосунок розробника Kick"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ứng dụng nhà phát triển Kick"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick 开发者应用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick 開發者 App"
+          }
+        }
+      }
+    },
+    "Kick does not share who you follow, so add Kick channels here, or drop a kick.com link on the widget.": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick deel nie wie jy volg nie, so voeg Kick-kanale hier by, of los 'n kick.com-skakel op die widget."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يشارك Kick من تتابعهم، لذا أضف قنوات Kick هنا أو أفلت رابط kick.com على الأداة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick nesdílí, koho sledujete, proto kanály přidejte tady nebo přetáhněte odkaz kick.com na widget."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick deler ikke, hvem du følger, så tilføj Kick-kanaler her, eller slip et kick.com-link på widgetten."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick teilt nicht, wem du folgst. Füge Kick-Kanäle deshalb hier hinzu oder zieh einen kick.com-Link auf das Widget."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Kick δεν μοιράζεται ποιους ακολουθείτε, οπότε προσθέστε κανάλια εδώ ή αφήστε έναν σύνδεσμο kick.com στο widget."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick no comparte a quién sigues, así que añade canales aquí o suelta un enlace de kick.com en el widget."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick ei kerro, ketä seuraat, joten lisää Kick-kanavat tähän tai pudota kick.com-linkki widgetiin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick ne partage pas vos abonnements : ajoutez les chaînes ici ou déposez un lien kick.com sur le widget."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick यह साझा नहीं करता कि आप किसे फ़ॉलो करते हैं, इसलिए Kick चैनल यहाँ जोड़ें या विजेट पर kick.com लिंक छोड़ें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Kick nem osztja meg, kiket követsz, ezért itt add hozzá a csatornákat, vagy húzz egy kick.com-linket a widgetre."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick tidak membagikan siapa yang kamu ikuti, jadi tambahkan kanal Kick di sini atau jatuhkan tautan kick.com ke widget."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick non condivide chi segui: aggiungi qui i canali Kick o trascina un link kick.com sul widget."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick はフォロー情報を共有しないため、ここで追加するか、kick.com のリンクをウィジェットにドロップしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick은 팔로우 목록을 공유하지 않으므로 여기에서 채널을 추가하거나 kick.com 링크를 위젯에 놓으세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick deler ikke hvem du følger, så legg til Kick-kanaler her, eller slipp en kick.com-lenke på widgeten."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick deelt niet wie je volgt, dus voeg Kick-kanalen hier toe of sleep een kick.com-link op de widget."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick nie udostępnia listy obserwowanych, więc dodaj kanały tutaj albo upuść link kick.com na widżet."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Kick não compartilha quem você segue, então adicione canais aqui ou solte um link kick.com no widget."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick nu împărtășește pe cine urmărești, așa că adaugă canale aici sau trage un link kick.com pe widget."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick не сообщает, на кого вы подписаны, поэтому добавьте каналы здесь или перетащите ссылку kick.com на виджет."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick delar inte vilka du följer, så lägg till Kick-kanaler här eller släpp en kick.com-länk på widgeten."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick kimi takip ettiğini paylaşmaz; Kick kanallarını buraya ekle ya da widget'a bir kick.com bağlantısı bırak."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick не повідомляє, на кого ви підписані, тож додайте канали тут або перетягніть посилання kick.com на віджет."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick không chia sẻ danh sách theo dõi, nên hãy thêm kênh Kick ở đây hoặc thả liên kết kick.com lên widget."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick 不提供关注列表，请在这里添加 Kick 频道，或把 kick.com 链接拖到小组件上。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick 不提供追隨清單，請在這裡新增 Kick 頻道，或把 kick.com 連結拖到小工具上。"
+          }
+        }
+      }
+    },
     "Live": {
       "localizations": {
         "af": {
@@ -4317,334 +6976,334 @@
         }
       }
     },
-    "No streamers yet": {
+    "Nobody here yet": {
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nog geen stromers nie"
+            "value": "Nog niemand hier nie"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا يوجد صنّاع بث بعد"
+            "value": "لا أحد هنا بعد"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zatím žádní streameři"
+            "value": "Zatím tu nikdo není"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ingen streamere endnu"
+            "value": "Ingen her endnu"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noch keine Streamer"
+            "value": "Noch niemand hier"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Δεν υπάρχουν ακόμη streamers"
+            "value": "Κανείς εδώ ακόμα"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aún no hay streamers"
+            "value": "Aún no hay nadie"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ei vielä striimaajia"
+            "value": "Täällä ei ole vielä ketään"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucun streamer pour l'instant"
+            "value": "Personne pour l’instant"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अभी कोई स्ट्रीमर नहीं"
+            "value": "अभी यहाँ कोई नहीं"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Még nincs streamer"
+            "value": "Még senki sincs itt"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Belum ada streamer"
+            "value": "Belum ada siapa pun"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ancora nessuno streamer"
+            "value": "Ancora nessuno"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "配信者はまだいません"
+            "value": "まだ誰もいません"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "아직 스트리머가 없습니다"
+            "value": "아직 아무도 없어요"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ingen strømmere ennå"
+            "value": "Ingen her ennå"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nog geen streamers"
+            "value": "Nog niemand"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brak streamerów"
+            "value": "Jeszcze nikogo tu nie ma"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nenhum streamer ainda"
+            "value": "Ninguém aqui ainda"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niciun streamer încă"
+            "value": "Încă nu e nimeni aici"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Пока нет стримеров"
+            "value": "Пока никого нет"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inga streamers än"
+            "value": "Ingen här än"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Henüz yayıncı yok"
+            "value": "Henüz kimse yok"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ще немає стримерів"
+            "value": "Поки нікого немає"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chưa có streamer"
+            "value": "Chưa có ai"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "还没有主播"
+            "value": "这里还没有人"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "尚無實況主"
+            "value": "這裡還沒有人"
           }
         }
       }
     },
-    "Nobody is live": {
+    "Not connected": {
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niemand is regstreeks nie"
+            "value": "Nie gekoppel nie"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا أحد يبث الآن"
+            "value": "غير متصل"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nikdo nevysílá"
+            "value": "Nepřipojeno"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ingen er live"
+            "value": "Ikke forbundet"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niemand ist live"
+            "value": "Nicht verbunden"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Κανείς δεν είναι live"
+            "value": "Δεν έχει συνδεθεί"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nadie está en directo"
+            "value": "No conectado"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kukaan ei ole livenä"
+            "value": "Ei yhdistetty"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Personne n'est en direct"
+            "value": "Non connecté"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कोई लाइव नहीं है"
+            "value": "कनेक्ट नहीं है"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Senki sincs élőben"
+            "value": "Nincs csatlakoztatva"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada yang live"
+            "value": "Tidak terhubung"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessuno è in diretta"
+            "value": "Non collegato"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ライブ配信中の人はいません"
+            "value": "未接続"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "라이브 중인 사람이 없습니다"
+            "value": "연결 안 됨"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ingen er live"
+            "value": "Ikke tilkoblet"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niemand is live"
+            "value": "Niet gekoppeld"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nikt nie nadaje"
+            "value": "Nie połączono"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ninguém está ao vivo"
+            "value": "Não conectado"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nimeni nu e live"
+            "value": "Neconectat"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Никто не в эфире"
+            "value": "Не подключено"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ingen sänder live"
+            "value": "Inte ansluten"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kimse canlı değil"
+            "value": "Bağlı değil"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ніхто не в ефірі"
+            "value": "Не підключено"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Không ai đang phát trực tiếp"
+            "value": "Chưa kết nối"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "没有人在直播"
+            "value": "未连接"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "沒有人在直播"
+            "value": "未連接"
           }
         }
       }
@@ -5645,168 +8304,168 @@
         }
       }
     },
-    "Platform": {
+    "Open Twitch": {
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Platform"
+            "value": "Open Twitch"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "المنصة"
+            "value": "فتح Twitch"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Platforma"
+            "value": "Otevřít Twitch"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Platform"
+            "value": "Åbn Twitch"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plattform"
+            "value": "Twitch öffnen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Πλατφόρμα"
+            "value": "Άνοιγμα Twitch"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plataforma"
+            "value": "Abrir Twitch"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alusta"
+            "value": "Avaa Twitch"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plateforme"
+            "value": "Ouvrir Twitch"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "प्लेटफ़ॉर्म"
+            "value": "Twitch खोलें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Platform"
+            "value": "Twitch megnyitása"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Platform"
+            "value": "Buka Twitch"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Piattaforma"
+            "value": "Apri Twitch"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "プラットフォーム"
+            "value": "Twitch を開く"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "플랫폼"
+            "value": "Twitch 열기"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plattform"
+            "value": "Åpne Twitch"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Platform"
+            "value": "Twitch openen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Platforma"
+            "value": "Otwórz Twitcha"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plataforma"
+            "value": "Abrir Twitch"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Platformă"
+            "value": "Deschide Twitch"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Платформа"
+            "value": "Открыть Twitch"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plattform"
+            "value": "Öppna Twitch"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Platform"
+            "value": "Twitch'i aç"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Платформа"
+            "value": "Відкрити Twitch"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nền tảng"
+            "value": "Mở Twitch"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "平台"
+            "value": "打开 Twitch"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "平台"
+            "value": "打開 Twitch"
           }
         }
       }
@@ -6309,168 +8968,334 @@
         }
       }
     },
-    "Set up Stream Notify": {
+    "Search": {
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stel Stream Notify op"
+            "value": "Soek"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إعداد Stream Notify"
+            "value": "بحث"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nastavit Stream Notify"
+            "value": "Hledat"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konfigurer Stream Notify"
+            "value": "Søg"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stream Notify einrichten"
+            "value": "Suchen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ρύθμιση του Stream Notify"
+            "value": "Αναζήτηση"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configurar Stream Notify"
+            "value": "Buscar"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Määritä Stream Notify"
+            "value": "Haku"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configurer Stream Notify"
+            "value": "Rechercher"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stream Notify सेट अप करें"
+            "value": "खोजें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A Stream Notify beállítása"
+            "value": "Keresés"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Atur Stream Notify"
+            "value": "Cari"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configura Stream Notify"
+            "value": "Cerca"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stream Notify を設定"
+            "value": "検索"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stream Notify 설정"
+            "value": "검색"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sett opp Stream Notify"
+            "value": "Søk"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stream Notify instellen"
+            "value": "Zoeken"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skonfiguruj Stream Notify"
+            "value": "Szukaj"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configurar o Stream Notify"
+            "value": "Buscar"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Configurează Stream Notify"
+            "value": "Caută"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Настроить Stream Notify"
+            "value": "Поиск"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ställ in Stream Notify"
+            "value": "Sök"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stream Notify'ı ayarla"
+            "value": "Ara"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Налаштувати Stream Notify"
+            "value": "Пошук"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thiết lập Stream Notify"
+            "value": "Tìm kiếm"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "设置 Stream Notify"
+            "value": "搜索"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "設定 Stream Notify"
+            "value": "搜尋"
+          }
+        }
+      }
+    },
+    "See everyone you follow and who is live.": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sien almal wat jy volg en wie lewendig is."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شاهد كل من تتابعهم ومن يبث الآن."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uvidíte všechny sledované a kdo právě vysílá."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se alle, du følger, og hvem der er live."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieh alle, denen du folgst, und wer live ist."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δείτε όλους όσους ακολουθείτε και ποιος είναι live."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ve a todos los que sigues y quién está en directo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näe kaikki seuraamasi ja kuka on livenä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voyez vos abonnements et qui est en direct."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "देखें आप किसे फ़ॉलो करते हैं और कौन लाइव है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lásd, kiket követsz, és ki van élőben."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lihat semua yang kamu ikuti dan siapa yang sedang live."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vedi chi segui e chi è in diretta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォロー中の全員と配信中の人を表示。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "팔로우한 모든 채널과 방송 중인 채널을 확인하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se alle du følger og hvem som er live."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zie iedereen die je volgt en wie live is."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobacz obserwowanych i kto nadaje na żywo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veja todos que você segue e quem está ao vivo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vezi pe toți pe care îi urmărești și cine e live."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все ваши подписки и кто сейчас в эфире."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se alla du följer och vem som är live."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takip ettiğin herkesi ve kimin yayında olduğunu gör."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Усі ваші підписки і хто зараз в ефірі."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem mọi kênh bạn theo dõi và ai đang live."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看你关注的所有频道和谁在直播。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看你追隨的所有頻道和誰在直播。"
           }
         }
       }
@@ -6641,172 +9466,6 @@
         }
       }
     },
-    "Streamers": {
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stromers"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "صنّاع البث"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streameři"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streamere"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streamer"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streamers"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streamers"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Striimaajat"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streamers"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "स्ट्रीमर"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streamerek"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streamer"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streamer"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "配信者"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "스트리머"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Strømmere"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streamers"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streamerzy"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streamers"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streameri"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Стримеры"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streamers"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yayıncılar"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Стримери"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Streamer"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "主播"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "實況主"
-          }
-        }
-      }
-    },
     "That is not a channel name, or it is already on the list.": {
       "localizations": {
         "af": {
@@ -6969,6 +9628,172 @@
           "stringUnit": {
             "state": "translated",
             "value": "這不是頻道名稱，或已在列表中。"
+          }
+        }
+      }
+    },
+    "The code expired. Start again.": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die kode het verval. Begin weer."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت صلاحية الرمز. ابدأ من جديد."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platnost kódu vypršela. Začněte znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koden er udløbet. Start forfra."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Code ist abgelaufen. Starte neu."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο κωδικός έληξε. Ξεκινήστε ξανά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El código caducó. Empieza de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koodi vanheni. Aloita alusta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le code a expiré. Recommencez."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोड की समय-सीमा खत्म हो गई। फिर से शुरू करें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A kód lejárt. Kezdd újra."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kode kedaluwarsa. Mulai lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il codice è scaduto. Ricomincia."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードの有効期限が切れました。もう一度始めてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "코드가 만료되었습니다. 다시 시작하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koden har utløpt. Start på nytt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De code is verlopen. Begin opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod wygasł. Zacznij od nowa."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O código expirou. Comece de novo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codul a expirat. Începe din nou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Срок действия кода истёк. Начните заново."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koden har gått ut. Börja om."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kodun süresi doldu. Yeniden başla."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Термін дії коду минув. Почніть знову."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã đã hết hạn. Hãy bắt đầu lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代码已过期，请重新开始。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代碼已過期，請重新開始。"
           }
         }
       }
@@ -7471,168 +10296,1167 @@
         }
       }
     },
-    "Waiting for the first check": {
+    "The sign-in was declined on Twitch.": {
       "localizations": {
         "af": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wag vir die eerste kontrole"
+            "value": "Die aanmelding is op Twitch geweier."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "بانتظار التحقق الأول"
+            "value": "تم رفض تسجيل الدخول على Twitch."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Čeká na první kontrolu"
+            "value": "Přihlášení bylo na Twitchi odmítnuto."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Venter på første tjek"
+            "value": "Login blev afvist på Twitch."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wartet auf die erste Abfrage"
+            "value": "Die Anmeldung wurde auf Twitch abgelehnt."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Αναμονή για τον πρώτο έλεγχο"
+            "value": "Η σύνδεση απορρίφθηκε στο Twitch."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esperando la primera comprobación"
+            "value": "El inicio de sesión se rechazó en Twitch."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odottaa ensimmäistä tarkistusta"
+            "value": "Kirjautuminen hylättiin Twitchissä."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En attente de la première vérification"
+            "value": "La connexion a été refusée sur Twitch."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पहली जाँच की प्रतीक्षा"
+            "value": "Twitch पर साइन-इन अस्वीकार किया गया।"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Várakozás az első ellenőrzésre"
+            "value": "A bejelentkezést elutasították a Twitchen."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Menunggu pemeriksaan pertama"
+            "value": "Masuk ditolak di Twitch."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "In attesa del primo controllo"
+            "value": "L’accesso è stato rifiutato su Twitch."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "最初の確認を待っています"
+            "value": "Twitch でサインインが拒否されました。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "첫 확인 대기 중"
+            "value": "Twitch에서 로그인이 거부되었습니다."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Venter på første sjekk"
+            "value": "Påloggingen ble avvist på Twitch."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wacht op de eerste controle"
+            "value": "De aanmelding is op Twitch geweigerd."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oczekiwanie na pierwsze sprawdzenie"
+            "value": "Logowanie zostało odrzucone na Twitchu."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aguardando a primeira verificação"
+            "value": "O login foi recusado na Twitch."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se așteaptă prima verificare"
+            "value": "Conectarea a fost refuzată pe Twitch."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ожидание первой проверки"
+            "value": "Вход отклонён в Twitch."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Väntar på första kontrollen"
+            "value": "Inloggningen nekades på Twitch."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İlk denetleme bekleniyor"
+            "value": "Giriş Twitch'te reddedildi."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Очікування першої перевірки"
+            "value": "Вхід відхилено в Twitch."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đang chờ lần kiểm tra đầu tiên"
+            "value": "Đăng nhập đã bị từ chối trên Twitch."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "等待首次检查"
+            "value": "在 Twitch 上拒绝了登录。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "等待首次檢查"
+            "value": "在 Twitch 上拒絕了登入。"
+          }
+        }
+      }
+    },
+    "This does not look like a Kick client ID. It has 26 capital letters and digits, for example 01ABC…": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit lyk nie soos 'n Kick-kliënt-ID nie. Dit het 26 hoofletters en syfers, byvoorbeeld 01ABC…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يبدو هذا معرّف عميل Kick. يتكوّن من 26 حرفًا كبيرًا ورقمًا، مثل 01ABC…"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toto nevypadá jako Client ID od Kicku. Má 26 velkých písmen a číslic, např. 01ABC…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det ligner ikke et Kick-klient-ID. Det har 26 store bogstaver og tal, f.eks. 01ABC…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das sieht nicht nach einer Kick-Client-ID aus. Sie hat 26 Großbuchstaben und Ziffern, zum Beispiel 01ABC…"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν μοιάζει με client ID του Kick. Έχει 26 κεφαλαία γράμματα και ψηφία, π.χ. 01ABC…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No parece un ID de cliente de Kick. Tiene 26 mayúsculas y dígitos, por ejemplo 01ABC…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämä ei näytä Kickin asiakastunnukselta. Siinä on 26 isoa kirjainta ja numeroa, esim. 01ABC…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cela ne ressemble pas à un ID client Kick. Il compte 26 majuscules et chiffres, par exemple 01ABC…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह Kick क्लाइंट ID जैसा नहीं दिखता। इसमें 26 बड़े अक्षर और अंक होते हैं, जैसे 01ABC…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ez nem tűnik Kick kliensazonosítónak. 26 nagybetűből és számjegyből áll, pl. 01ABC…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini tidak terlihat seperti client ID Kick. Panjangnya 26 huruf kapital dan angka, misalnya 01ABC…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non sembra un ID client di Kick. Ha 26 lettere maiuscole e cifre, per esempio 01ABC…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick のクライアント ID ではないようです。26 文字の英大文字と数字です（例：01ABC…）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick 클라이언트 ID가 아닌 것 같습니다. 대문자와 숫자 26자입니다(예: 01ABC…)."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dette ser ikke ut som en Kick-klient-ID. Den har 26 store bokstaver og sifre, f.eks. 01ABC…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit lijkt geen Kick-client-ID. Die heeft 26 hoofdletters en cijfers, bijvoorbeeld 01ABC…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To nie wygląda na identyfikator klienta Kick. Ma 26 wielkich liter i cyfr, np. 01ABC…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isso não parece um ID de cliente do Kick. Ele tem 26 letras maiúsculas e dígitos, por exemplo 01ABC…"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu pare un ID de client Kick. Are 26 majuscule și cifre, de exemplu 01ABC…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это не похоже на Client ID Kick. Он состоит из 26 заглавных букв и цифр, например 01ABC…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det ser inte ut som ett Kick-klient-ID. Det har 26 versaler och siffror, t.ex. 01ABC…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bir Kick istemci kimliğine benzemiyor. 26 büyük harf ve rakamdan oluşur, örneğin 01ABC…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Це не схоже на Client ID Kick. Він має 26 великих літер і цифр, наприклад 01ABC…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đây không giống client ID của Kick. Nó gồm 26 chữ in hoa và số, ví dụ 01ABC…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这看起来不像 Kick 客户端 ID。它由 26 个大写字母和数字组成，例如 01ABC…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這看起來不像 Kick 用戶端 ID。它由 26 個大寫字母和數字組成，例如 01ABC…"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probeer weer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حاول مرة أخرى"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkusit znovu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prøv igen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δοκιμάστε ξανά"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yritä uudelleen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayer"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फिर से कोशिश करें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Újra"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coba lagi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riprova"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 시도"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prøv igjen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opnieuw"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spróbuj ponownie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentar de novo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încearcă din nou"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторить"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Försök igen"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tekrar dene"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спробувати ще"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thử lại"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重試"
+          }
+        }
+      }
+    },
+    "Turn on the bell for a channel to get a card in the notch the moment it goes live.": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skakel die klokkie vir 'n kanaal aan om 'n kaart in die notch te kry sodra dit lewendig gaan."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فعّل الجرس لقناة لتظهر بطاقة في الـ Notch لحظة بدء البث."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapněte u kanálu zvonek a v notchi se objeví karta, jakmile začne vysílat."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå klokken til for en kanal for at få et kort i notchen, så snart den går live."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schalte die Glocke für einen Kanal ein, dann erscheint eine Karte in der Notch, sobald er live geht."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ενεργοποιήστε το καμπανάκι ενός καναλιού για κάρτα στο notch μόλις ξεκινήσει live."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activa la campana de un canal para recibir una tarjeta en el notch en cuanto empiece en directo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laita kanavan kello päälle, niin saat kortin loveen heti, kun se alkaa lähettää."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez la cloche d’une chaîne pour recevoir une carte dans l’encoche dès qu’elle passe en direct."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "किसी चैनल की घंटी चालू करें, ताकि लाइव होते ही नॉच में कार्ड दिखे।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapcsold be egy csatorna csengőjét, és kártyát kapsz a notchban, amint élőben van."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyalakan lonceng kanal untuk mendapat kartu di notch saat kanal itu mulai live."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attiva la campanella di un canale per ricevere una scheda nel notch appena va in diretta."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チャンネルのベルをオンにすると、配信開始と同時にノッチにカードが表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "채널의 종을 켜면 방송을 시작하는 순간 노치에 카드가 표시됩니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå på bjellen for en kanal for å få et kort i notchen når den går live."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet de bel van een kanaal aan voor een kaart in de notch zodra het live gaat."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz dzwonek kanału, aby zobaczyć kartę w notchu, gdy tylko zacznie nadawać."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ative o sino de um canal para receber um cartão no notch assim que ele entrar ao vivo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pornește clopoțelul unui canal ca să primești un card în notch imediat ce intră live."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включите колокольчик канала, чтобы получить карточку в «чёлке», как только начнётся эфир."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slå på klockan för en kanal så visas ett kort i notchen när den går live."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir kanalın zilini aç, yayına başladığı anda çentikte bir kart görünsün."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Увімкніть дзвіночок каналу, щоб отримати картку в «чубчику», щойно почнеться ефір."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bật chuông của kênh để nhận thẻ trong notch ngay khi kênh bắt đầu live."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为频道打开铃铛，开播时刘海中会立刻出现卡片。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "為頻道打開鈴鐺，開播時瀏海中會立刻出現卡片。"
+          }
+        }
+      }
+    },
+    "Twitch": {
+      "shouldTranslate": false
+    },
+    "Twitch account": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch-rekening"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حساب Twitch"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Účet Twitch"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch-konto"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch-Konto"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Λογαριασμός Twitch"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuenta de Twitch"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch-tili"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte Twitch"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch खाता"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch-fiók"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akun Twitch"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account Twitch"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch アカウント"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch 계정"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch-konto"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch-account"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto Twitch"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conta da Twitch"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cont Twitch"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аккаунт Twitch"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch-konto"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch hesabı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обліковий запис Twitch"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tài khoản Twitch"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch 账户"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch 帳號"
+          }
+        }
+      }
+    },
+    "Twitch signed you out. Connect again.": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch het jou afgemeld. Koppel weer."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل Twitch خروجك. اربط مجددًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch vás odhlásil. Připojte se znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch har logget dig ud. Forbind igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch hat dich abgemeldet. Verbinde dich erneut."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Twitch σάς αποσύνδεσε. Συνδεθείτε ξανά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch cerró tu sesión. Conéctate de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch kirjasi sinut ulos. Yhdistä uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch vous a déconnecté. Reconnectez-vous."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch ने आपको साइन आउट कर दिया। फिर से कनेक्ट करें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Twitch kijelentkeztetett. Csatlakozz újra."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch mengeluarkanmu. Hubungkan lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch ti ha disconnesso. Collegati di nuovo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch からサインアウトされました。もう一度接続してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch에서 로그아웃되었습니다. 다시 연결하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch logget deg ut. Koble til igjen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch heeft je afgemeld. Koppel opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch cię wylogował. Połącz ponownie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Twitch desconectou você. Conecte de novo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch te-a deconectat. Conectează-te din nou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch завершил сеанс. Подключитесь снова."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch loggade ut dig. Anslut igen."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch oturumunu kapattı. Yeniden bağlan."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch завершив сеанс. Підключіться знову."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch đã đăng xuất bạn. Hãy kết nối lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch 已将你退出登录，请重新连接。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch 已將你登出，請重新連接。"
+          }
+        }
+      }
+    },
+    "Waiting for you to confirm on Twitch…": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wag dat jy op Twitch bevestig…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بانتظار تأكيدك على Twitch…"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čekám na potvrzení na Twitchi…"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venter på, at du bekræfter på Twitch…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warte auf deine Bestätigung auf Twitch…"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αναμονή για επιβεβαίωση στο Twitch…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando a que confirmes en Twitch…"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odotetaan vahvistustasi Twitchissä…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente de votre confirmation sur Twitch…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch पर आपकी पुष्टि का इंतज़ार…"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Várakozás a megerősítésre a Twitchen…"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menunggu konfirmasimu di Twitch…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In attesa della conferma su Twitch…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch での確認を待っています…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch에서 확인하기를 기다리는 중…"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venter på at du bekrefter på Twitch…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachten op je bevestiging op Twitch…"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czekam na potwierdzenie na Twitchu…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aguardando sua confirmação na Twitch…"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se așteaptă confirmarea pe Twitch…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ожидаем подтверждения в Twitch…"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Väntar på att du bekräftar på Twitch…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twitch'te onaylaman bekleniyor…"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чекаємо на підтвердження в Twitch…"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang chờ bạn xác nhận trên Twitch…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待你在 Twitch 上确认…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待你在 Twitch 上確認…"
           }
         }
       }
@@ -7799,504 +11623,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "觀看"
-          }
-        }
-      }
-    },
-    "Where the channel streams.": {
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waar die kanaal stroom."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المنصة التي تبث عليها القناة."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kde kanál vysílá."
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hvor kanalen streamer."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wo der Kanal streamt."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Πού μεταδίδει το κανάλι."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dónde emite el canal."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Missä kanava striimaa."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Où la chaîne diffuse."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "चैनल कहाँ स्ट्रीम करता है।"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hol közvetít a csatorna."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tempat kanal melakukan siaran."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dove trasmette il canale."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "チャンネルの配信先です。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "채널이 방송하는 곳입니다."
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hvor kanalen strømmer."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waar het kanaal streamt."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gdzie nadaje kanał."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Onde o canal transmite."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unde transmite canalul."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Где вещает канал."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Var kanalen sänder."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kanalın yayın yaptığı yer."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Де транслює канал."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nơi kênh phát trực tiếp."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "频道直播的平台。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "頻道直播的平台。"
-          }
-        }
-      }
-    },
-    "You get a notification when one of them goes live.": {
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jy kry 'n kennisgewing wanneer een van hulle regstreeks gaan."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ستتلقى إشعارًا عندما يبدأ أحدهم البث."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Když některý z nich začne vysílat, dostanete upozornění."
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du får besked, når en af dem går live."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du bekommst eine Mitteilung, sobald einer von ihnen live geht."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Λαμβάνετε ειδοποίηση όταν κάποιος από αυτούς ξεκινά μετάδοση."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recibirás un aviso cuando uno de ellos empiece un directo."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saat ilmoituksen, kun joku heistä aloittaa lähetyksen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous êtes prévenu quand l'un d'eux lance un direct."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "इनमें से कोई लाइव होने पर आपको सूचना मिलेगी।"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Értesítést kapsz, amikor valamelyikük élő adást indít."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kamu mendapat notifikasi saat salah satunya mulai live."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ricevi una notifica quando uno di loro va in diretta."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "誰かがライブ配信を始めると通知されます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "그중 한 명이 라이브를 시작하면 알림을 받습니다."
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du får et varsel når en av dem går live."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je krijgt een melding zodra een van hen live gaat."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otrzymasz powiadomienie, gdy któryś z nich zacznie nadawać."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Você recebe um aviso quando um deles entra ao vivo."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Primești o notificare când unul dintre ei intră live."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вы получите уведомление, когда кто-то из них выйдет в эфир."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du får en avisering när någon av dem börjar sända."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Biri canlı yayına başladığında bildirim alırsın."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ви отримаєте сповіщення, коли хтось із них вийде в ефір."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bạn sẽ nhận thông báo khi một trong số họ phát trực tiếp."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "其中任何人开播时，你都会收到通知。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "其中任何人開播時，你都會收到通知。"
-          }
-        }
-      }
-    },
-    "You get a notification when someone goes live.": {
-      "localizations": {
-        "af": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jy kry 'n kennisgewing wanneer iemand regstreeks gaan."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ستتلقى إشعارًا عندما يبدأ أحدهم البث."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Když někdo začne vysílat, dostanete upozornění."
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du får besked, når nogen går live."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du bekommst eine Mitteilung, sobald jemand live geht."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Λαμβάνετε ειδοποίηση όταν κάποιος ξεκινά μετάδοση."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recibirás un aviso cuando alguien empiece un directo."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saat ilmoituksen, kun joku aloittaa lähetyksen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous êtes prévenu quand quelqu'un lance un direct."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कोई लाइव होने पर आपको सूचना मिलेगी।"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Értesítést kapsz, amikor valaki élő adást indít."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kamu mendapat notifikasi saat seseorang mulai live."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ricevi una notifica quando qualcuno va in diretta."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "誰かがライブ配信を始めると通知されます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "누군가 라이브를 시작하면 알림을 받습니다."
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du får et varsel når noen går live."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je krijgt een melding zodra iemand live gaat."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otrzymasz powiadomienie, gdy ktoś zacznie nadawać."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Você recebe um aviso quando alguém entra ao vivo."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Primești o notificare când cineva intră live."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вы получите уведомление, когда кто-то выйдет в эфир."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du får en avisering när någon börjar sända."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Biri canlı yayına başladığında bildirim alırsın."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ви отримаєте сповіщення, коли хтось вийде в ефір."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bạn sẽ nhận thông báo khi có người phát trực tiếp."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "有人开播时，你会收到通知。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "有人開播時，你會收到通知。"
           }
         }
       }
