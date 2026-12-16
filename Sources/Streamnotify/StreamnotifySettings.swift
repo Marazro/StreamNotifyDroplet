@@ -141,7 +141,7 @@ private struct FollowingRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            ChannelAvatar(channel: row.channel, isLive: row.isLive, size: 26)
+            ChannelAvatar(channel: row.channel, image: row.avatar, isLive: row.isLive, size: 26)
             VStack(alignment: .leading, spacing: 1) {
                 Text(verbatim: row.channel.displayName)
                     .lineLimit(1)
@@ -207,6 +207,14 @@ private struct TwitchAccountSection: View {
                 if let session = droplet.twitchSession {
                     DropletControlRow(title: session.displayName) {
                         HStack(spacing: 8) {
+                            if let me = droplet.avatars["me"] {
+                                Image(nsImage: me)
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 24, height: 24)
+                                    .clipShape(Circle())
+                                    .accessibilityHidden(true)
+                            }
                             DropletValuePill(text: statusText)
                             Button(L("Disconnect"), role: .destructive) { droplet.disconnectTwitch() }
                         }

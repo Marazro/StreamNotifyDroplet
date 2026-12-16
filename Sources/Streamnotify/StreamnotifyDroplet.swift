@@ -64,6 +64,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         var channel: Channel
         var stream: LiveStream?
         var alertsOn: Bool
+        var avatar: NSImage?
 
         var id: String { channel.id }
         var isLive: Bool { stream != nil }
@@ -107,6 +108,10 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     @Published private(set) var kickCredentials: ClientCredentials?
     @Published private(set) var signIn: SignInState?
     @Published private(set) var isChecking = false
+    /// Profile pictures by channel id ("me" for the signed-in account),
+    /// downloaded once and kept in the droplet's cache folder.
+    @Published private(set) var avatars: [String: NSImage] = [:]
+    private var avatarLoads: Set<String> = []
 
     @Published var checkIntervalMinutes: Double = 2 {
         didSet {
@@ -140,7 +145,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         var seen = Set<String>()
         let channels = (twitchFollows + kickChannels).filter { seen.insert($0.id).inserted }
         return channels
-            .map { Row(channel: $0, stream: streams[$0.id], alertsOn: alerts.contains($0.id)) }
+            .map { Row(channel: $0, stream: streams[$0.id], alertsOn: alerts.contains($0.id), avatar: avatars[$0.id]) }
             .sorted { a, b in
                 switch (a.stream, b.stream) {
                 case let (x?, y?): return (x.viewerCount ?? 0) > (y.viewerCount ?? 0)
@@ -175,6 +180,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         kickCredentials = CredentialStore.credentials(for: .kick)
         if twitchSession == nil { twitchFollows = [] }
         refreshStatusPlaceholders()
+        loadAvatars()
 
         eventsSubscription = host.notifications.events.sink { [weak self] event in
             self?.handle(event)
@@ -284,6 +290,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         CredentialStore.saveTwitchSession(session)
         twitchSession = session
         signIn = nil
+        loadAvatars()
         signInTask = nil
         followsFetched = nil
         platformsSeen.remove(.twitch)
@@ -454,10 +461,12 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
             if snapshot.session != session {
                 CredentialStore.saveTwitchSession(snapshot.session)
                 twitchSession = snapshot.session
+                loadAvatars()
             }
             if let follows = snapshot.follows {
                 followsFetched = .now
                 twitchFollows = follows
+                loadAvatars()
                 host?.preferences.setValue(follows, forKey: Keys.twitchFollows)
             }
             apply(snapshot.live, on: .twitch)
@@ -494,6 +503,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
             let updated = kickChannels.map { found[$0.login] ?? $0 }
             if updated != kickChannels {
                 kickChannels = updated
+                loadAvatars()
                 host?.preferences.setValue(updated, forKey: Keys.kickChannels)
             }
             apply(snapshot.live, on: .kick)
@@ -530,11 +540,100 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         live = live.filter { $0.streamer.platform != platform } + streams
     }
 
+    // MARK: Profile pictures
+
+    private static let avatarFolder: URL = {
+        let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+        return caches.appendingPathComponent("droplet.streamnotify/avatars", isDirectory: true)
+    }()
+
+    private func avatarURL(for id: String) -> URL? {
+        if id == "me" { return twitchSession?.avatarURL }
+        return (twitchFollows + kickChannels).first { $0.id == id }?.avatarURL
+    }
+
+    /// Twitch serves 300 px pictures by default; 150 px is plenty here.
+    private static func smaller(_ url: URL) -> URL {
+        let text = url.absoluteString
+        guard text.contains("static-cdn.jtvnw.net"), text.contains("300x300") else { return url }
+        return URL(string: text.replacingOccurrences(of: "300x300", with: "150x150")) ?? url
+    }
+
+    private static func cacheFile(id: String, url: URL) -> URL {
+        let safeID = id.replacingOccurrences(of: ":", with: "-")
+        // The picture's own file name changes when the streamer uploads a
+        // new one, so a new picture never hides behind an old cached file.
+        var hash: UInt64 = 1469598103934665603
+        for byte in url.absoluteString.utf8 { hash = (hash ^ UInt64(byte)) &* 1099511628211 }
+        return avatarFolder.appendingPathComponent("\(safeID)-\(String(hash, radix: 36))")
+    }
+
+    /// Every channel's picture: from the cache folder at once, the rest
+    /// downloaded a few at a time.
+    func loadAvatars() {
+        guard !Self.showsSampleStreams else { return }
+        var wanted: [(id: String, url: URL)] = []
+        if let me = twitchSession?.avatarURL { wanted.append(("me", me)) }
+        for channel in twitchFollows + kickChannels {
+            if let url = channel.avatarURL { wanted.append((channel.id, url)) }
+        }
+        var missing: [(id: String, url: URL)] = []
+        for item in wanted where avatars[item.id] == nil && !avatarLoads.contains(item.id) {
+            let url = Self.smaller(item.url)
+            if let image = NSImage(contentsOf: Self.cacheFile(id: item.id, url: url)) {
+                avatars[item.id] = image
+            } else {
+                missing.append((item.id, item.url))
+            }
+        }
+        guard !missing.isEmpty else { return }
+        Task { [weak self] in
+            for batch in missing.chunked(into: 8) {
+                await withTaskGroup(of: Void.self) { group in
+                    for item in batch {
+                        group.addTask { await self?.loadAvatar(id: item.id, url: item.url) }
+                    }
+                }
+            }
+        }
+    }
+
+    func loadAvatar(id: String, url original: URL) async {
+        guard avatars[id] == nil, !avatarLoads.contains(id) else { return }
+        avatarLoads.insert(id)
+        defer { avatarLoads.remove(id) }
+        let url = Self.smaller(original)
+        let file = Self.cacheFile(id: id, url: url)
+        if let image = NSImage(contentsOf: file) {
+            avatars[id] = image
+            return
+        }
+        guard let (data, response) = try? await URLSession.shared.data(from: url),
+              (response as? HTTPURLResponse)?.statusCode == 200,
+              let image = NSImage(data: data) else { return }
+        try? FileManager.default.createDirectory(at: Self.avatarFolder, withIntermediateDirectories: true)
+        try? data.write(to: file, options: .atomic)
+        avatars[id] = image
+    }
+
     // MARK: Alerts
 
     private func notify(_ stream: LiveStream) {
         let id = notificationID(for: stream.streamer)
         notificationURLs[id] = stream.url
+        // The card shows the streamer's picture: fetch it first when it is
+        // not in the cache yet (a Kick channel added a moment ago).
+        if avatars[stream.id] == nil, let url = avatarURL(for: stream.id) {
+            Task { [weak self] in
+                await self?.loadAvatar(id: stream.id, url: url)
+                self?.deliver(stream, id: id)
+            }
+            return
+        }
+        deliver(stream, id: id)
+    }
+
+    private func deliver(_ stream: LiveStream, id: String) {
 
         // The coloured card first; when Droppy refuses it (the shelf is
         // open, too many HUDs this minute) the banner still gets through.
@@ -557,11 +656,16 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         let title = String(format: String(dropletLocalized: "%@ is live"), stream.displayName)
         let message = cardMessage(for: stream)
         let url = stream.url
+        let avatar = avatars[stream.id]
         let card = DropletHUDCard(
             title: title,
             message: message.isEmpty ? platform.displayName : message,
             art: DropletHUDArt {
-                PlatformTile(platform: platform)
+                if let avatar {
+                    AvatarTile(image: avatar, platform: platform)
+                } else {
+                    PlatformTile(platform: platform)
+                }
             },
             tint: platform.brandColor,
             trailingText: nil,
@@ -773,7 +877,7 @@ private struct ChannelRow: View {
         HStack(spacing: DroppySpacing.xsm) {
             Button(action: open) {
                 HStack(spacing: DroppySpacing.xsm) {
-                    ChannelAvatar(channel: row.channel, isLive: row.isLive, size: 22)
+                    ChannelAvatar(channel: row.channel, image: row.avatar, isLive: row.isLive, size: 22)
                     VStack(alignment: .leading, spacing: 0) {
                         Text(verbatim: row.channel.displayName)
                             .droppyWidgetText(.body)
@@ -817,6 +921,7 @@ private struct ChannelRow: View {
 /// A channel's picture in a circle. Live: a red ring. Offline: grey.
 struct ChannelAvatar: View {
     let channel: Channel
+    let image: NSImage?
     let isLive: Bool
     let size: CGFloat
 
@@ -825,16 +930,17 @@ struct ChannelAvatar: View {
     var body: some View {
         ZStack {
             Circle().fill(channel.platform.brandColor.opacity(0.35))
-            AsyncImage(url: channel.avatarURL) { phase in
-                if let image = phase.image {
-                    image.resizable().scaledToFill()
-                } else {
-                    Text(verbatim: String(channel.displayName.prefix(1)).uppercased())
-                        .font(.system(size: size * 0.45, weight: .bold, design: .rounded))
-                        .foregroundStyle(.white)
-                }
+            if let image {
+                Image(nsImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: size, height: size)
+                    .clipShape(Circle())
+            } else {
+                Text(verbatim: String(channel.displayName.prefix(1)).uppercased())
+                    .font(.system(size: size * 0.45, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white)
             }
-            .clipShape(Circle())
         }
         .frame(width: size, height: size)
         .saturation(isLive ? 1 : 0)
@@ -845,6 +951,34 @@ struct ChannelAvatar: View {
             }
         }
         .accessibilityHidden(true)
+    }
+}
+
+/// The art of a live card with the streamer's picture: the picture on
+/// Droppy's rounded tile, a small badge in the platform's colour.
+struct AvatarTile: View {
+    let image: NSImage
+    let platform: StreamPlatform
+
+    var body: some View {
+        Image(nsImage: image)
+            .resizable()
+            .scaledToFill()
+            .clipShape(RoundedRectangle(cornerRadius: DroppyRadius.small, style: .continuous))
+            .overlay(alignment: .bottomTrailing) {
+                Circle()
+                    .fill(platform.brandColor)
+                    .overlay {
+                        Image(systemName: "dot.radiowaves.left.and.right")
+                            .font(.system(size: 6, weight: .bold))
+                            .foregroundStyle(platform.onBrandColor)
+                    }
+                    .frame(width: 13, height: 13)
+                    .overlay { Circle().strokeBorder(.black, lineWidth: 1.5) }
+                    .offset(x: 3, y: 3)
+            }
+            .aspectRatio(1, contentMode: .fit)
+            .accessibilityHidden(true)
     }
 }
 
