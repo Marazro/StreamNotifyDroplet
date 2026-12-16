@@ -72,6 +72,14 @@ private struct StreamnotifySettings: View {
         }
     }
 
+    /// "30 s", "1 min", "1.5 min".
+    private var intervalText: String {
+        let minutes = droplet.checkIntervalMinutes
+        if minutes < 1 { return String(format: L("%lld s"), Int(minutes * 60)) }
+        if minutes == minutes.rounded() { return String(format: L("%lld min"), Int(minutes)) }
+        return "\(minutes.formatted(.number.precision(.fractionLength(1)))) min"
+    }
+
     // MARK: Alerts
 
     private var alertsSection: some View {
@@ -106,9 +114,10 @@ private struct StreamnotifySettings: View {
                 )
                 DropletSliderRow(
                     title: L("Check every"),
-                    value: String(format: L("%lld min"), Int(droplet.checkIntervalMinutes)),
+                    value: intervalText,
                     binding: $droplet.checkIntervalMinutes,
-                    range: 1...15
+                    range: 0.5...15,
+                    step: 0.5
                 )
             }
         }

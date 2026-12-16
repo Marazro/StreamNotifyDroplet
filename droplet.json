@@ -1,7 +1,7 @@
 {
   "id": "streamnotify",
   "name": "Stream Notify",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "summary": "Twitch live alerts in your notch",
   "description": "Connect your Twitch account once with a short code and Stream Notify shows every channel you follow, in the notch and in Settings. Live channels come first with a red ring, their category, uptime and viewers; offline ones are greyed out. Turn on the bell next to a channel and a card with its picture appears in the notch the moment it goes live. Click Watch to open the stream.\n\nThe notch list scrolls sideways or as a list, can hide offline channels and shows how many are live. Stream Notify checks every few minutes, waits longer in Low Power Mode and pauses while your screens sleep. Your sign-in stays in your Keychain.\n\nStream Notify is not affiliated with or endorsed by Twitch.",
   "category": "Productivity",
@@ -35,12 +35,7 @@
     "repository": "https://github.com/Marazro/StreamNotifyDroplet",
     "license": "MIT"
   },
-  "screenshots": [
-    "screenshot-1.png",
-    "screenshot-2.png",
-    "screenshot-3.png",
-    "screenshot-4.png"
-  ],
+  "screenshots": [],
   "keywords": [
     "alert",
     "follow",

@@ -136,7 +136,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     private var avatarLoads: Set<String> = []
     private var rowsFrozen = false
 
-    @Published var checkIntervalMinutes: Double = 2 {
+    @Published var checkIntervalMinutes: Double = 1 {
         didSet {
             guard oldValue != checkIntervalMinutes, host != nil else { return }
             host?.preferences.setValue(checkIntervalMinutes, forKey: Keys.interval)
@@ -218,7 +218,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         rowsFrozen = true
         defer { rowsFrozen = false; rebuildRows() }
         migrate(host)
-        checkIntervalMinutes = min(max(host.preferences.value(forKey: Keys.interval, default: 2.0), 1), 15)
+        checkIntervalMinutes = min(max(host.preferences.value(forKey: Keys.interval, default: 1.0), 0.5), 15)
         notifyAlreadyLive = host.preferences.value(forKey: Keys.notifyAlreadyLive, default: false)
         alertStyle = AlertStyle(rawValue: host.preferences.value(forKey: Keys.alertStyle, default: AlertStyle.colouredCard.rawValue)) ?? .colouredCard
         scrollDirection = ScrollDirection(rawValue: host.preferences.value(forKey: Keys.scrollDirection, default: ScrollDirection.horizontal.rawValue)) ?? .horizontal
@@ -272,7 +272,15 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     /// Version 1.x watched Kick too and stored ids as "platform:login".
     /// Twitch bells keep their state; everything of Kick goes.
     private func migrate(_ host: DropletHost) {
-        guard host.preferences.value(forKey: Keys.schema, default: 1) < 2 else { return }
+        let schema = host.preferences.value(forKey: Keys.schema, default: 1)
+        // 2.1: checks every minute instead of two; an untouched default moves along.
+        if schema < 3, host.preferences.value(forKey: Keys.interval, default: 1.0) as Double == 2 {
+            host.preferences.setValue(1.0, forKey: Keys.interval)
+        }
+        guard schema < 2 else {
+            host.preferences.setValue(3, forKey: Keys.schema)
+            return
+        }
         let old = host.preferences.value(forKey: Keys.alerts, default: [String]())
         let kept = old.compactMap { id -> String? in
             if id.hasPrefix("twitch:") { return String(id.dropFirst("twitch:".count)) }
@@ -282,7 +290,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         host.preferences.setValue(kept, forKey: Keys.alerts)
         for key in Keys.legacy { host.preferences.setValue(String?.none, forKey: key) }
         CredentialStore.removeLegacyKeys()
-        host.preferences.setValue(2, forKey: Keys.schema)
+        host.preferences.setValue(3, forKey: Keys.schema)
     }
 
     private func screensDidSleep() {
@@ -434,7 +442,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
             // the wake-up into others, which saves battery.
             func pause() async {
                 let interval = ProcessInfo.processInfo.isLowPowerModeEnabled ? base * 2 : base
-                try? await Task.sleep(for: .seconds(interval), tolerance: .seconds(interval * 0.15))
+                try? await Task.sleep(for: .seconds(interval), tolerance: .seconds(min(interval * 0.05, 5)))
             }
             if !checkNow { await pause() }
             while !Task.isCancelled {

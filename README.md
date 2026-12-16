@@ -20,7 +20,7 @@ Stream Notify only asks for `user:read:follows`. The sign-in is kept in your Key
 - **Alert style**: a card in the notch, or a notification in Droppy's banner stack.
 - **Bell on for new follows**: channels you follow later get alerts right away.
 - **Notify about streams already live**: also announce streams that were on before Droppy started.
-- **Check every**: 1 to 15 minutes (2 by default).
+- **Check every**: 30 seconds to 15 minutes (1 minute by default).
 - Drop a `twitch.tv` link on the widget to turn on that channel's bell.
 
 ## Battery
