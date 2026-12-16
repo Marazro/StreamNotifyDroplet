@@ -193,7 +193,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         switch event {
         case .opened(let id), .action(let id, "watch"):
             if let url = notificationURLs[id] { host?.workspace.open(url) }
-        case .shown, .action, .dismissed:
+        default:
             break
         }
     }
@@ -380,8 +380,8 @@ extension StreamnotifyDroplet: ShelfWidgetCompositionProviding {
                 title: "Stream Notify",
                 systemImage: "dot.radiowaves.left.and.right",
                 layoutTraits: ShelfWidgetLayoutTraits(
-                    single: ShelfWidgetModeSize(width: 420, height: .fitting(range: 96...220)),
-                    split: ShelfWidgetModeSize(width: 210, height: .fitting(range: 72...160)),
+                    single: ShelfWidgetModeSize(width: 420, height: .fitting(range: 132...220)),
+                    split: ShelfWidgetModeSize(width: 210, height: .fitting(range: 112...160)),
                     header: .standard
                 )
             )
