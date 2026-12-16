@@ -328,6 +328,11 @@ private struct KickSection: View {
                     ) {
                         if canSave { save() }
                     }
+                    if secretLooksWrong {
+                        Text(verbatim: L("This is the client ID, not the secret. On kick.com, click the eye or copy button next to Client Secret."))
+                            .font(.callout)
+                            .foregroundStyle(.orange)
+                    }
                 }
                 DropletControlRow(title: L("Kick developer app")) {
                     HStack(spacing: 8) {
@@ -360,9 +365,17 @@ private struct KickSection: View {
         return !id.isEmpty && !ClientCredentials.looksLikeKickClientID(id)
     }
 
+    /// The client ID pasted into the secret field (it happened): Kick's
+    /// secrets are long hex strings, never a 26-character ID.
+    private var secretLooksWrong: Bool {
+        let secret = clientSecret.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !secret.isEmpty && (ClientCredentials.looksLikeKickClientID(secret)
+            || secret == clientID.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
     private var canSave: Bool {
         let id = clientID.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !id.isEmpty else { return false }
+        guard !id.isEmpty, !secretLooksWrong else { return false }
         // A new secret, or a new ID for the secret already saved.
         return !clientSecret.isEmpty || (saved != nil && id != saved?.clientID)
     }

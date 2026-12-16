@@ -10628,6 +10628,172 @@
         }
       }
     },
+    "This is the client ID, not the secret. On kick.com, click the eye or copy button next to Client Secret.": {
+      "localizations": {
+        "af": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is die kliënt-ID, nie die geheim nie. Klik op kick.com op die oog- of kopieerknoppie langs Client Secret."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا معرّف العميل وليس السر. في kick.com انقر زر العين أو النسخ بجانب Client Secret."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toto je Client ID, ne tajný klíč. Na kick.com klikněte na oko nebo tlačítko kopírování vedle Client Secret."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det her er klient-ID'et, ikke hemmeligheden. Klik på øjet eller kopiknappen ved Client Secret på kick.com."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist die Client-ID, nicht das Secret. Klick auf kick.com neben „Client Secret“ auf das Auge oder den Kopieren-Knopf."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αυτό είναι το client ID, όχι το secret. Στο kick.com πατήστε το μάτι ή το κουμπί αντιγραφής δίπλα στο Client Secret."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este es el ID de cliente, no el secreto. En kick.com, pulsa el ojo o el botón de copiar junto a Client Secret."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tämä on asiakastunnus, ei salaisuus. Napsauta kick.comissa Client Secretin vieressä olevaa silmää tai kopiointipainiketta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ceci est l’ID client, pas le secret. Sur kick.com, cliquez sur l’œil ou le bouton de copie à côté de Client Secret."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह क्लाइंट ID है, सीक्रेट नहीं। kick.com पर Client Secret के पास आँख या कॉपी बटन पर क्लिक करें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ez a kliensazonosító, nem a titkos kulcs. A kick.com-on kattints a Client Secret melletti szemre vagy másolás gombra."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ini client ID, bukan secret. Di kick.com, klik ikon mata atau tombol salin di samping Client Secret."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questo è l’ID client, non il secret. Su kick.com, fai clic sull’occhio o sul pulsante copia accanto a Client Secret."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これはクライアント ID で、シークレットではありません。kick.com で Client Secret の横の目のアイコンかコピーボタンをクリックしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이것은 시크릿이 아니라 클라이언트 ID입니다. kick.com에서 Client Secret 옆의 눈 또는 복사 버튼을 누르세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dette er klient-ID-en, ikke hemmeligheten. Klikk på øyet eller kopier-knappen ved Client Secret på kick.com."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is de client-ID, niet het secret. Klik op kick.com op het oog of de kopieerknop naast Client Secret."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To jest identyfikator klienta, nie sekret. Na kick.com kliknij oko lub przycisk kopiowania obok Client Secret."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este é o ID do cliente, não o segredo. No kick.com, clique no olho ou no botão de copiar ao lado de Client Secret."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acesta este ID-ul de client, nu secretul. Pe kick.com, apasă pe ochi sau pe butonul de copiere de lângă Client Secret."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это Client ID, а не секрет. На kick.com нажмите на глаз или кнопку копирования рядом с Client Secret."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det här är klient-ID:t, inte hemligheten. Klicka på ögat eller kopieringsknappen vid Client Secret på kick.com."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu gizli anahtar değil, istemci kimliği. kick.com'da Client Secret'ın yanındaki göz veya kopyala düğmesine tıkla."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Це Client ID, а не секрет. На kick.com натисніть око або кнопку копіювання біля Client Secret."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đây là client ID, không phải secret. Trên kick.com, bấm biểu tượng con mắt hoặc nút sao chép cạnh Client Secret."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是客户端 ID，不是密钥。请在 kick.com 上点击 Client Secret 旁边的眼睛或复制按钮。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這是用戶端 ID，不是密鑰。請在 kick.com 上點擊 Client Secret 旁邊的眼睛或拷貝按鈕。"
+          }
+        }
+      }
+    },
     "Try again": {
       "localizations": {
         "af": {
