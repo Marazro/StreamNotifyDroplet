@@ -35,7 +35,18 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         case failed(String)
     }
 
+    /// How a stream going live is announced.
+    enum AlertStyle: String, CaseIterable, Identifiable {
+        /// A card in the notch, in the platform's colour, with a Watch button.
+        case colouredCard
+        /// A row in Droppy's notification banner stack.
+        case banner
+
+        var id: String { rawValue }
+    }
+
     private enum Keys {
+        static let alertStyle = "alertStyle"
         static let streamers = "streamers"
         static let interval = "checkIntervalMinutes"
         static let notifyAlreadyLive = "notifyAlreadyLive"
@@ -68,6 +79,10 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         }
     }
 
+    @Published var alertStyle: AlertStyle = .colouredCard {
+        didSet { host?.preferences.setValue(alertStyle.rawValue, forKey: Keys.alertStyle) }
+    }
+
     @Published var notifyAlreadyLive = false {
         didSet { host?.preferences.setValue(notifyAlreadyLive, forKey: Keys.notifyAlreadyLive) }
     }
@@ -80,6 +95,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         streamers = host.preferences.value(forKey: Keys.streamers, default: [Streamer]())
         checkIntervalMinutes = min(max(host.preferences.value(forKey: Keys.interval, default: 2.0), 1), 15)
         notifyAlreadyLive = host.preferences.value(forKey: Keys.notifyAlreadyLive, default: false)
+        alertStyle = AlertStyle(rawValue: host.preferences.value(forKey: Keys.alertStyle, default: AlertStyle.colouredCard.rawValue)) ?? .colouredCard
         for platform in StreamPlatform.allCases {
             credentials[platform] = CredentialStore.credentials(for: platform)
         }
@@ -98,6 +114,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         pollTask = nil
         eventsSubscription = nil
         host?.notifications.withdrawAll()
+        for id in notificationURLs.keys { host?.hud.dismiss(id: id) }
         notificationURLs = [:]
         platformsSeen = []
         live = []
@@ -255,6 +272,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         for stream in previous where !currentIDs.contains(stream.id) {
             let id = notificationID(for: stream.streamer)
             host?.notifications.withdraw(id: id)
+            host?.hud.dismiss(id: id)
             notificationURLs[id] = nil
         }
 
@@ -268,6 +286,53 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         let id = notificationID(for: stream.streamer)
         notificationURLs[id] = stream.url
 
+        // The coloured card first; when Droppy refuses it (the shelf is
+        // open, too many HUDs this minute) the banner still gets through.
+        if alertStyle == .colouredCard, presentCard(for: stream, id: id) { return }
+        postBanner(for: stream, id: id)
+    }
+
+    /// A HUD card in Twitch purple or Kick green: the platform's colour on
+    /// the leading tile and the symbol, the stream title under the name.
+    private func presentCard(for stream: LiveStream, id: String) -> Bool {
+        guard let host else { return false }
+        let platform = stream.streamer.platform
+        let title = String(format: String(dropletLocalized: "%@ is live"), stream.displayName)
+        let message = [stream.title, stream.category ?? ""]
+            .filter { !$0.isEmpty }
+            .joined(separator: " · ")
+        let url = stream.url
+        let card = DropletHUDCard(
+            title: title,
+            message: message.isEmpty ? platform.displayName : message,
+            art: DropletHUDArt {
+                PlatformTile(platform: platform)
+            },
+            tint: platform.brandColor,
+            trailingText: nil,
+            actions: [
+                DropletHUDAction(id: "watch", title: String(dropletLocalized: "Watch"), isPrimary: true) { [weak self] in
+                    if let url { self?.host?.workspace.open(url) }
+                    self?.host?.hud.dismiss(id: id)
+                }
+            ]
+        )
+        return host.hud.present(DropletHUDRequest(
+            id: id,
+            duration: 10,
+            accessibilityLabel: "\(title). \(message)",
+            card: card,
+            isExpanded: true
+        ) {
+            Image(systemName: "dot.radiowaves.left.and.right")
+                .foregroundStyle(platform.brandColor)
+        } trailing: {
+            Text(verbatim: stream.displayName)
+                .foregroundStyle(.white)
+        })
+    }
+
+    private func postBanner(for stream: LiveStream, id: String) {
         let title = String(
             format: String(dropletLocalized: "%1$@ is live on %2$@"),
             stream.displayName,
@@ -370,12 +435,7 @@ private struct StreamnotifyWidget: View {
                 Button {
                     droplet.open(stream)
                 } label: {
-                    ShelfWidgetValueRow(
-                        stream.displayName,
-                        value: stream.category ?? stream.streamer.platform.displayName,
-                        systemImage: "dot.radiowaves.left.and.right"
-                    )
-                    .contentShape(Rectangle())
+                    LiveRow(stream: stream)
                 }
                 .buttonStyle(.plain)
                 .help(stream.title)
@@ -390,5 +450,48 @@ private struct StreamnotifyWidget: View {
         .labelStyle(.iconOnly)
         .disabled(droplet.isChecking)
         .help(String(dropletLocalized: "Check now"))
+    }
+}
+
+/// One live stream on the shelf: a dot in the platform's colour, the name,
+/// and the category at the trailing edge.
+private struct LiveRow: View {
+    let stream: LiveStream
+
+    var body: some View {
+        HStack(spacing: DroppySpacing.xsm) {
+            Circle()
+                .fill(stream.streamer.platform.brandColor)
+                .frame(width: 8, height: 8)
+                .accessibilityHidden(true)
+            Text(verbatim: stream.displayName)
+                .droppyWidgetText(.body)
+                .lineLimit(1)
+            Spacer(minLength: DroppySpacing.md)
+            Text(verbatim: stream.category ?? stream.streamer.platform.displayName)
+                .droppyWidgetText(.secondary)
+                .lineLimit(1)
+        }
+        .frame(maxWidth: .infinity)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// The art of a live card: the platform's colour on Droppy's rounded tile,
+/// with the droplet's own broadcast glyph (never the platform's logo).
+struct PlatformTile: View {
+    let platform: StreamPlatform
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: DroppyRadius.small, style: .continuous)
+            .fill(platform.brandColor)
+            .overlay {
+                Image(systemName: "dot.radiowaves.left.and.right")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(platform.onBrandColor)
+            }
+            .aspectRatio(1, contentMode: .fit)
+            .accessibilityHidden(true)
     }
 }

@@ -12,11 +12,13 @@
   "minAppVersion": "17.0.0",
   "capabilities": [
     "network-client",
-    "notch-banner"
+    "notch-banner",
+    "hud"
   ],
   "capabilityReasons": {
     "network-client": "Asks the Twitch and Kick APIs whether the streamers you picked are live.",
-    "notch-banner": "Shows a notification when one of your streamers goes live."
+    "notch-banner": "Shows a notification when one of your streamers goes live.",
+    "hud": "Shows a card in Twitch purple or Kick green in the notch when a stream starts."
   },
   "surfaces": [
     "shelf-widget",
@@ -34,5 +36,11 @@
     "license": "MIT"
   },
   "screenshots": [],
-  "keywords": ["twitch", "kick", "stream", "live", "notification"]
+  "keywords": [
+    "twitch",
+    "kick",
+    "stream",
+    "live",
+    "notification"
+  ]
 }

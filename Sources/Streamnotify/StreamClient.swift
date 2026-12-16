@@ -9,6 +9,7 @@
 //
 
 import Foundation
+import SwiftUI
 
 /// The two platforms the droplet watches.
 enum StreamPlatform: String, Codable, CaseIterable, Sendable, Identifiable {
@@ -29,6 +30,22 @@ enum StreamPlatform: String, Codable, CaseIterable, Sendable, Identifiable {
         switch self {
         case .twitch: URL(string: "https://www.twitch.tv/\(login)")
         case .kick: URL(string: "https://kick.com/\(login)")
+        }
+    }
+
+    /// The platform's own colour: Twitch purple, Kick green.
+    var brandColor: Color {
+        switch self {
+        case .twitch: Color(red: 0x91 / 255, green: 0x46 / 255, blue: 0xFF / 255)
+        case .kick: Color(red: 0x53 / 255, green: 0xFC / 255, blue: 0x18 / 255)
+        }
+    }
+
+    /// The colour of a glyph drawn on `brandColor`.
+    var onBrandColor: Color {
+        switch self {
+        case .twitch: .white
+        case .kick: .black
         }
     }
 

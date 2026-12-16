@@ -21,6 +21,16 @@
         }
       }
     },
+    "%@ is live": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist live"
+          }
+        }
+      }
+    },
     "%lld min": {
       "localizations": {
         "de": {
@@ -57,6 +67,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Füge in den Einstellungen deine Streamer und API-Schlüssel hinzu."
+          }
+        }
+      }
+    },
+    "Alert style": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darstellung"
           }
         }
       }
@@ -181,6 +201,16 @@
         }
       }
     },
+    "Coloured card": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farbige Karte"
+          }
+        }
+      }
+    },
     "Create a free app in the %@ developer console and paste its client ID and secret.": {
       "localizations": {
         "de": {
@@ -197,6 +227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Entwicklerkonsole"
+          }
+        }
+      }
+    },
+    "How a stream going live is shown.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie ein Stream-Start angezeigt wird."
           }
         }
       }
@@ -237,6 +277,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nicht eingerichtet"
+          }
+        }
+      }
+    },
+    "Notification": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilung"
           }
         }
       }

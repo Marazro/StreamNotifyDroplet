@@ -132,6 +132,21 @@ private struct StreamnotifySettings: View {
             settingsSectionHeader(LocalizedStringKey(L("Checking")))
         } content: {
             DropletSettingsCard {
+                settingsUnifiedPickerRow(
+                    title: L("Alert style"),
+                    subtitle: L("How a stream going live is shown."),
+                    options: StreamnotifyDroplet.AlertStyle.allCases,
+                    groupPosition: .only,
+                    isSelected: { $0 == droplet.alertStyle },
+                    action: { droplet.alertStyle = $0 }
+                ) { style, selected, enabled in
+                    settingsUnifiedSegmentLabel(
+                        icon: style == .colouredCard ? "paintpalette" : "bell.badge",
+                        title: style == .colouredCard ? L("Coloured card") : L("Notification"),
+                        isSelected: selected,
+                        isEnabled: enabled
+                    )
+                }
                 DropletSliderRow(
                     title: L("Check every"),
                     value: String(format: L("%lld min"), Int(droplet.checkIntervalMinutes)),
