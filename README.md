@@ -1,38 +1,42 @@
 # Stream Notify
 
-A [Droppy](https://getdroppy.app) droplet that lists every **Twitch** channel you follow, plus the **Kick** channels you add, and tells you in the notch the moment one of them goes live. Live channels come first with a red ring, offline ones are greyed out. A bell next to each channel decides which ones get a live card. The card shows the category and the stream title; click it (or **Watch**) and the stream opens in your browser.
+A [Droppy](https://getdroppy.app) droplet for **Twitch** live alerts. It shows every channel you follow in the notch, live ones first with a red ring, their category, uptime and viewers. Turn on the bell next to a channel and a card with its picture appears in the notch the moment it goes live; **Watch** opens the stream.
+
+![Live card](Assets/screenshot-1.png)
 
 ## Setup
 
-### Twitch
-
 1. Droppy › Settings › Stream Notify › **Connect Twitch**.
-2. A code appears. Click **Open Twitch**, sign in if asked and confirm the code.
-3. Every channel you follow shows up. Turn on the bell for the ones you want a card for.
+2. A code appears and twitch.tv/activate opens. Sign in if asked and confirm the code.
+3. Every channel you follow shows up. Turn on the bell for the ones you want a card for, or **All on**.
 
 Stream Notify only asks for `user:read:follows`. The sign-in is kept in your Keychain; **Disconnect** removes it.
 
-### Kick
+## Options
 
-Kick has no API for the channels you follow, and it only answers apps it knows:
+- **Scroll direction**: sideways (a compact row of pictures, the default) or a list. Also in the widget's own options.
+- **Show offline channels**: off shows only who is live right now.
+- **Show**: filter the list in Settings by all, live or bells on, plus a search.
+- **Alert style**: a card in the notch, or a notification in Droppy's banner stack.
+- **Bell on for new follows**: channels you follow later get alerts right away.
+- **Notify about streams already live**: also announce streams that were on before Droppy started.
+- **Check every**: 1 to 15 minutes (2 by default).
+- Drop a `twitch.tv` link on the widget to turn on that channel's bell.
 
-1. Open <https://kick.com/settings/developer> and create an app (any name, redirect URL `http://localhost`).
-2. Copy its **Client ID** (26 capital letters and digits, starting with `01`) and **Client Secret**.
-3. In the droplet's settings under *Kick*, paste both and click **Save**. They are stored in your Keychain.
-4. Add Kick channels by name or link, or drop a `kick.com` link on the shelf widget.
+## Battery
 
-By default you only get a card for streams that start while Droppy is running. Switch on *Notify about streams already live* to also hear about the ones already on air.
+- One request a check for who is live; the follow list only every 30 minutes.
+- Waits twice as long in Low Power Mode, and macOS may shift each check a little to bundle wake-ups.
+- No checks while your screens sleep; one right after they wake.
+- Pictures are downloaded once, shrunk and cached on disk.
 
 ## How it works
 
-- Checks every 2 minutes (1 to 15, adjustable). The list of followed channels is refreshed every 10 minutes.
-- Twitch: device-code sign-in, then Helix [`Get Followed Streams`](https://dev.twitch.tv/docs/api/reference/#get-followed-streams) and [`Get Followed Channels`](https://dev.twitch.tv/docs/api/reference/#get-followed-channels).
-- Kick: [public API `GET /public/v1/channels`](https://docs.kick.com/apis/channels) with an app access token (client credentials).
-- Nothing else leaves your Mac: no account of ours, no analytics.
+Device-code sign-in, then Helix [`Get Followed Streams`](https://dev.twitch.tv/docs/api/reference/#get-followed-streams) and [`Get Followed Channels`](https://dev.twitch.tv/docs/api/reference/#get-followed-channels). Nothing else leaves your Mac: no account of ours, no analytics.
 
 ## Build
 
-Needs Xcode 26 or later and the [DroppyKit](https://gitlab.com/droppyformac1/droppykit) checkout next to this folder:
+Needs Xcode 26 or later and the [DroppyKit](https://gitlab.com/droppyformac1/droppykit) checkout:
 
 ```sh
 export PATH="$HOME/Developer/droppykit/Scripts:$PATH"
@@ -45,4 +49,4 @@ Install: Droppy › Settings › Droplet Store › Local droplets, drop `.build/
 
 ## Credits
 
-Built with DroppyKit. Twitch and Kick are trademarks of their owners; this droplet is not affiliated with either.
+Built with DroppyKit. The icon is an own design. Twitch is a trademark of Twitch Interactive, Inc.; this droplet is not affiliated with or endorsed by Twitch.

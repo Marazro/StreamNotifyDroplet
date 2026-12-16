@@ -1,7 +1,7 @@
 // Builds the Store screenshots in Assets/ from the harness's sample shots.
 //
 //   STREAMNOTIFY_SAMPLES=1 STREAMNOTIFY_SAMPLE_CARD=twitch droppykit run -- --page hud --shots ./shots/sample-twitch
-//   STREAMNOTIFY_SAMPLES=1 STREAMNOTIFY_SAMPLE_CARD=kick   droppykit run -- --page hud --shots ./shots/sample-kick
+//   STREAMNOTIFY_SAMPLES=1 STREAMNOTIFY_SAMPLE_VERTICAL=1 droppykit run -- --page shelf-widget --shots ./shots/sample-vertical
 //   STREAMNOTIFY_SAMPLES=1 droppykit run -- --page shelf-widget  --shots ./shots/sample-widget
 //   STREAMNOTIFY_SAMPLES=1 droppykit run -- --page settings-pane --shots ./shots/sample-settings
 //   swift .droppykit/tools/make_store_screenshots.swift .
@@ -92,9 +92,9 @@ func drawBackdrop(_ ctx: CGContext, accent: NSColor) {
         ctx.drawRadialGradient(g, startCenter: point, startRadius: 0, endCenter: point, endRadius: radius, options: [])
     }
     let purple = NSColor(srgbRed: 0x91 / 255, green: 0x46 / 255, blue: 1, alpha: 1)
-    let green = NSColor(srgbRed: 0x53 / 255, green: 0xFC / 255, blue: 0x18 / 255, alpha: 1)
+    let blush = NSColor(srgbRed: 1, green: 0.3, blue: 0.45, alpha: 1)
     glow(purple, at: CGPoint(x: 260, y: 120), radius: 820, alpha: 0.55)
-    glow(green, at: CGPoint(x: 1420, y: 60), radius: 620, alpha: 0.22)
+    glow(blush, at: CGPoint(x: 1420, y: 60), radius: 620, alpha: 0.22)
     glow(accent, at: CGPoint(x: canvas.width / 2, y: canvas.height - 120), radius: 700, alpha: 0.30)
 
     // Broadcast rings radiating from the bottom centre, very faint.
@@ -176,25 +176,27 @@ func panel(_ image: CGImage, width: CGFloat, top: CGFloat, in ctx: CGContext) {
 }
 
 let purple = NSColor(srgbRed: 0x91 / 255, green: 0x46 / 255, blue: 1, alpha: 1)
-let green = NSColor(srgbRed: 0x53 / 255, green: 0xFC / 255, blue: 0x18 / 255, alpha: 1)
 
 // Stage rectangles in the harness shots (2360 x 1652, top-left origin).
+
+let deep = NSColor(srgbRed: 0.42, green: 0.18, blue: 0.9, alpha: 1)
 let cardStage = CGRect(x: 1010, y: 1378, width: 790, height: 250)
-let widgetStage = CGRect(x: 900, y: 545, width: 1005, height: 631)
+let rowStage = CGRect(x: 900, y: 545, width: 1005, height: 330)
+let listStage = CGRect(x: 900, y: 545, width: 1005, height: 631)
 
 render("screenshot-1.png", accent: purple) { ctx in
     hang(cutOut(load("shots/sample-twitch/hud.png"), cardStage), width: 1180, in: ctx)
-    caption("Know the moment they go live", "A card in the notch with the category and stream title.", centerY: 180)
+    caption("Know the moment they go live", "A card in the notch with their picture, category and title.", centerY: 180)
 }
-render("screenshot-2.png", accent: green) { ctx in
-    hang(cutOut(load("shots/sample-kick/hud.png"), cardStage), width: 1180, in: ctx)
-    caption("Twitch purple, Kick green", "Each platform in its own colour. Click Watch to open the stream.", centerY: 180)
+render("screenshot-2.png", accent: deep) { ctx in
+    hang(cutOut(load("shots/sample-widget/shelf-widget.png"), rowStage), width: 1100, in: ctx)
+    caption("Everyone you follow", "Live first with a red ring. A bell decides who gets a card.", centerY: 150)
 }
 render("screenshot-3.png", accent: purple) { ctx in
-    hang(cutOut(load("shots/sample-widget/shelf-widget.png"), widgetStage), width: 820, in: ctx)
-    caption("Everyone you follow", "Live first with a red ring. Ring the bell to get a card.", centerY: 110)
+    hang(cutOut(load("shots/sample-vertical/shelf-widget.png"), listStage), width: 820, in: ctx)
+    caption("Or as a list", "Category, uptime and viewers at a glance.", centerY: 110)
 }
-render("screenshot-4.png", accent: green) { ctx in
+render("screenshot-4.png", accent: deep) { ctx in
     let shot = load("shots/sample-settings/settings-pane.png")
     panel(shot.cropping(to: CGRect(x: 690, y: 400, width: 1440, height: 1252))!, width: 1100, top: 60, in: ctx)
 }

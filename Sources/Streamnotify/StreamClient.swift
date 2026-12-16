@@ -2,142 +2,61 @@
 //  StreamClient.swift
 //  Streamnotify
 //
-//  Twitch: the user signs in with a device code (no secret, the droplet's
+//  The user signs in to Twitch with a device code (no secret, the droplet's
 //  own public client ID), then Helix lists every channel they follow and
-//  which of them are live. Kick has no public list of followed channels, so
-//  the user adds Kick channels by name or link; those need an app token
-//  from the user's own Kick developer app.
+//  which of them are live.
 //
 
 import Foundation
 import SwiftUI
 
-/// The two platforms the droplet watches.
-enum StreamPlatform: String, Codable, CaseIterable, Sendable, Identifiable {
-    case twitch
-    case kick
+/// Twitch's look and links.
+enum Twitch {
+    /// Twitch purple.
+    static let purple = Color(red: 0x91 / 255, green: 0x46 / 255, blue: 0xFF / 255)
 
-    var id: String { rawValue }
-
-    var displayName: String {
-        switch self {
-        case .twitch: "Twitch"
-        case .kick: "Kick"
-        }
+    static func channelURL(for login: String) -> URL? {
+        URL(string: "https://www.twitch.tv/\(login)")
     }
 
-    /// The page a click on a notification opens.
-    func channelURL(for login: String) -> URL? {
-        switch self {
-        case .twitch: URL(string: "https://www.twitch.tv/\(login)")
-        case .kick: URL(string: "https://kick.com/\(login)")
-        }
-    }
-
-    /// The platform's own colour: Twitch purple, Kick green.
-    var brandColor: Color {
-        switch self {
-        case .twitch: Color(red: 0x91 / 255, green: 0x46 / 255, blue: 0xFF / 255)
-        case .kick: Color(red: 0x53 / 255, green: 0xFC / 255, blue: 0x18 / 255)
-        }
-    }
-
-    /// The colour of a glyph drawn on `brandColor`.
-    var onBrandColor: Color {
-        switch self {
-        case .twitch: .white
-        case .kick: .black
-        }
-    }
-
-    /// Where the user creates a Kick developer app.
-    static let kickDeveloperConsoleURL = URL(string: "https://kick.com/settings/developer")!
-
-    /// Login names on both platforms are lowercase letters, digits, `_` and `-`.
-    static func normalize(_ input: String) -> String? {
+    /// A login name, or the channel of a pasted or dropped twitch.tv link.
+    /// Logins are lowercase letters, digits and `_`.
+    static func login(from input: String) -> String? {
         var text = input.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        // Accept a pasted channel link too.
-        for prefix in ["https://", "http://", "www.", "m.", "twitch.tv/", "kick.com/", "@"] where text.hasPrefix(prefix) {
+        for prefix in ["https://", "http://", "www.", "m.", "twitch.tv/", "@"] where text.hasPrefix(prefix) {
             text.removeFirst(prefix.count)
         }
-        for prefix in ["twitch.tv/", "kick.com/"] where text.hasPrefix(prefix) {
-            text.removeFirst(prefix.count)
+        if text.hasPrefix("twitch.tv/") { text.removeFirst("twitch.tv/".count) }
+        if let end = text.firstIndex(where: { $0 == "/" || $0 == "?" || $0 == "#" }) {
+            text = String(text[..<end])
         }
-        if let slash = text.firstIndex(where: { $0 == "/" || $0 == "?" || $0 == "#" }) {
-            text = String(text[..<slash])
-        }
-        let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyz0123456789_-")
-        guard !text.isEmpty, text.count <= 25,
-              text.unicodeScalars.allSatisfy(allowed.contains) else { return nil }
+        let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyz0123456789_")
+        guard !text.isEmpty, text.count <= 25, text.unicodeScalars.allSatisfy(allowed.contains) else { return nil }
         return text
     }
-
-    /// The platform and channel of a dropped or pasted link, if it is one.
-    static func channel(fromLink text: String) -> (StreamPlatform, String)? {
-        let lower = text.lowercased()
-        let platform: StreamPlatform
-        if lower.contains("kick.com/") {
-            platform = .kick
-        } else if lower.contains("twitch.tv/") {
-            platform = .twitch
-        } else {
-            return nil
-        }
-        guard let login = normalize(text) else { return nil }
-        return (platform, login)
-    }
-}
-
-/// One channel, identified by platform and login.
-struct Streamer: Codable, Hashable, Identifiable, Sendable {
-    var platform: StreamPlatform
-    var login: String
-
-    var id: String { "\(platform.rawValue):\(login)" }
 }
 
 /// A channel the user follows, with what the list draws.
 struct Channel: Codable, Hashable, Identifiable, Sendable {
-    var platform: StreamPlatform
     var login: String
     var displayName: String
     var avatarURL: URL?
 
-    var streamer: Streamer { Streamer(platform: platform, login: login) }
-    var id: String { streamer.id }
-    var url: URL? { platform.channelURL(for: login) }
+    var id: String { login }
+    var url: URL? { Twitch.channelURL(for: login) }
 }
 
 /// A stream that is on air right now.
 struct LiveStream: Equatable, Identifiable, Sendable {
-    var streamer: Streamer
+    var login: String
     var displayName: String
     var title: String
     var category: String?
     var startedAt: Date?
     var viewerCount: Int?
 
-    var id: String { streamer.id }
-    var url: URL? { streamer.platform.channelURL(for: streamer.login) }
-}
-
-/// A developer app's client ID and secret (Kick).
-struct ClientCredentials: Equatable, Sendable {
-    var clientID: String
-    var clientSecret: String
-
-    var isComplete: Bool {
-        !clientID.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            && !clientSecret.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-    }
-
-    /// Kick client IDs are 26 capital letters and digits (a ULID). A value
-    /// of another shape was pasted into the wrong field.
-    static func looksLikeKickClientID(_ text: String) -> Bool {
-        let id = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        let allowed = CharacterSet(charactersIn: "0123456789ABCDEFGHJKMNPQRSTVWXYZ")
-        return id.count == 26 && id.unicodeScalars.allSatisfy(allowed.contains)
-    }
+    var id: String { login }
+    var url: URL? { Twitch.channelURL(for: login) }
 }
 
 /// The signed-in Twitch account and its tokens. Kept in the Keychain.
@@ -167,15 +86,7 @@ struct TwitchSnapshot: Sendable {
     var live: [LiveStream]
 }
 
-/// One Kick check over the channels the user added.
-struct KickSnapshot: Sendable {
-    var channels: [Channel]
-    var live: [LiveStream]
-}
-
 enum StreamClientError: LocalizedError, Equatable {
-    case missingCredentials
-    case badCredentials
     case signedOut
     case signInExpired
     case signInDenied
@@ -184,8 +95,6 @@ enum StreamClientError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .missingCredentials: String(dropletLocalized: "Client ID and secret are missing.")
-        case .badCredentials: String(dropletLocalized: "Client ID or secret was rejected.")
         case .signedOut: String(dropletLocalized: "Twitch signed you out. Connect again.")
         case .signInExpired: String(dropletLocalized: "The code expired. Start again.")
         case .signInDenied: String(dropletLocalized: "The sign-in was declined on Twitch.")
@@ -195,20 +104,13 @@ enum StreamClientError: LocalizedError, Equatable {
     }
 }
 
-/// Talks to both APIs off the main actor.
+/// Talks to Twitch off the main actor.
 actor StreamClient {
     /// The droplet's own public Twitch app. A public client has no secret,
     /// so this ID is not one either.
     static let twitchClientID = "c0dm057frejyu7tnlo98t27qyd2odt"
     private static let twitchScopes = "user:read:follows"
 
-    private struct AppToken {
-        var value: String
-        var expires: Date
-        var credentials: ClientCredentials
-    }
-
-    private var kickToken: AppToken?
     private let session: URLSession
 
     init() {
@@ -307,7 +209,6 @@ actor StreamClient {
             follows = found.map { follow in
                 let user = users[follow.broadcaster_id]
                 return Channel(
-                    platform: .twitch,
                     login: follow.broadcaster_login.lowercased(),
                     displayName: user?.display_name.nonEmpty ?? follow.broadcaster_name,
                     avatarURL: user.flatMap { URL(string: $0.profile_image_url) }
@@ -413,7 +314,7 @@ actor StreamClient {
 
         var liveStream: LiveStream {
             LiveStream(
-                streamer: Streamer(platform: .twitch, login: user_login.lowercased()),
+                login: user_login.lowercased(),
                 displayName: user_name?.nonEmpty ?? user_login,
                 title: title?.nonEmpty ?? "",
                 category: game_name?.nonEmpty,
@@ -421,124 +322,6 @@ actor StreamClient {
                 viewerCount: viewer_count
             )
         }
-    }
-
-    // MARK: Kick
-
-    func forgetKickToken() {
-        kickToken = nil
-    }
-
-    /// Fetches an app token, which proves the client ID and secret work.
-    func verifyKick(_ credentials: ClientCredentials) async throws {
-        _ = try await kickAppToken(credentials)
-    }
-
-    /// The channels the user added, with avatars, and which of them are live.
-    func kickSnapshot(slugs: [String], credentials: ClientCredentials) async throws -> KickSnapshot {
-        guard credentials.isComplete else { throw StreamClientError.missingCredentials }
-        do {
-            return try await kickFetch(slugs, credentials)
-        } catch StreamClientError.http(401) {
-            kickToken = nil
-            do {
-                return try await kickFetch(slugs, credentials)
-            } catch StreamClientError.http(401) {
-                throw StreamClientError.badCredentials
-            }
-        }
-    }
-
-    private func kickFetch(_ slugs: [String], _ credentials: ClientCredentials) async throws -> KickSnapshot {
-        let token = try await kickAppToken(credentials)
-        var channels: [KickChannel] = []
-        for chunk in slugs.chunked(into: 50) where !chunk.isEmpty {
-            var components = URLComponents(string: "https://api.kick.com/public/v1/channels")!
-            components.queryItems = chunk.map { URLQueryItem(name: "slug", value: $0) }
-            var request = URLRequest(url: components.url!)
-            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-            request.setValue("application/json", forHTTPHeaderField: "Accept")
-            let response: KickPage<KickChannel> = try await get(request)
-            channels += response.data
-        }
-        // Names and pictures; a failure here only costs the avatars.
-        let users = (try? await kickUsers(channels.compactMap(\.broadcaster_user_id), token: token)) ?? [:]
-        let list = channels.map { channel in
-            let user = channel.broadcaster_user_id.flatMap { users[$0] }
-            return Channel(
-                platform: .kick,
-                login: channel.slug.lowercased(),
-                displayName: user?.name?.nonEmpty ?? channel.slug,
-                avatarURL: user?.profile_picture.flatMap(URL.init(string:))
-            )
-        }
-        let live = channels
-            .filter { $0.stream?.is_live == true }
-            .map { channel in
-                let user = channel.broadcaster_user_id.flatMap { users[$0] }
-                return LiveStream(
-                    streamer: Streamer(platform: .kick, login: channel.slug.lowercased()),
-                    displayName: user?.name?.nonEmpty ?? channel.slug,
-                    title: channel.stream_title?.nonEmpty ?? "",
-                    category: channel.category?.name?.nonEmpty,
-                    startedAt: channel.stream?.start_time.flatMap(Self.parseDate),
-                    viewerCount: channel.stream?.viewer_count
-                )
-            }
-        return KickSnapshot(channels: list, live: live)
-    }
-
-    private func kickUsers(_ ids: [Int], token: String) async throws -> [Int: KickUser] {
-        var result: [Int: KickUser] = [:]
-        for chunk in ids.chunked(into: 50) where !chunk.isEmpty {
-            var components = URLComponents(string: "https://api.kick.com/public/v1/users")!
-            components.queryItems = chunk.map { URLQueryItem(name: "id", value: String($0)) }
-            var request = URLRequest(url: components.url!)
-            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-            request.setValue("application/json", forHTTPHeaderField: "Accept")
-            let response: KickPage<KickUser> = try await get(request)
-            for user in response.data { result[user.user_id] = user }
-        }
-        return result
-    }
-
-    private struct KickPage<Item: Decodable>: Decodable { let data: [Item] }
-
-    private struct KickChannel: Decodable {
-        struct Category: Decodable { let name: String? }
-        struct Stream: Decodable {
-            let is_live: Bool?
-            let start_time: String?
-            let viewer_count: Int?
-        }
-        let slug: String
-        let broadcaster_user_id: Int?
-        let stream_title: String?
-        let category: Category?
-        let stream: Stream?
-    }
-
-    private struct KickUser: Decodable {
-        let user_id: Int
-        let name: String?
-        let profile_picture: String?
-    }
-
-    private func kickAppToken(_ credentials: ClientCredentials) async throws -> String {
-        if let token = kickToken, token.credentials == credentials, token.expires > .now.addingTimeInterval(60) {
-            return token.value
-        }
-        let data = try await postForm("https://id.kick.com/oauth/token", [
-            "grant_type": "client_credentials",
-            "client_id": credentials.clientID.trimmingCharacters(in: .whitespacesAndNewlines),
-            "client_secret": credentials.clientSecret.trimmingCharacters(in: .whitespacesAndNewlines),
-        ])
-        if (400..<500).contains(data.status) { throw StreamClientError.badCredentials }
-        guard data.status == 200 else { throw StreamClientError.http(data.status) }
-        let tokens = try decodeTokens(data.body)
-        // Kick does not always say how long; assume an hour.
-        kickToken = AppToken(value: tokens.access_token, expires: .now.addingTimeInterval(tokens.expires_in ?? 3600), credentials: credentials)
-        return tokens.access_token
     }
 
     // MARK: Plumbing

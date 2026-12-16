@@ -2,7 +2,7 @@
 //  CredentialStore.swift
 //  Streamnotify
 //
-//  Client IDs and secrets live in the Keychain, never in preferences
+//  The Twitch sign-in lives in the Keychain, never in preferences
 //  (GoodCitizen, "Secrets go in the Keychain").
 //
 
@@ -13,24 +13,12 @@ enum CredentialStore {
     /// Named after the droplet id so it never meets another droplet's item.
     static let service = "droplet.streamnotify"
 
-    static func credentials(for platform: StreamPlatform) -> ClientCredentials? {
-        guard let id = read("\(platform.rawValue).clientID"),
-              let secret = read("\(platform.rawValue).clientSecret") else { return nil }
-        let credentials = ClientCredentials(clientID: id, clientSecret: secret)
-        return credentials.isComplete ? credentials : nil
-    }
-
-    @discardableResult
-    static func save(_ credentials: ClientCredentials, for platform: StreamPlatform) -> Bool {
-        let id = credentials.clientID.trimmingCharacters(in: .whitespacesAndNewlines)
-        let secret = credentials.clientSecret.trimmingCharacters(in: .whitespacesAndNewlines)
-        return save(id, for: "\(platform.rawValue).clientID")
-            && save(secret, for: "\(platform.rawValue).clientSecret")
-    }
-
-    static func remove(for platform: StreamPlatform) {
-        delete("\(platform.rawValue).clientID")
-        delete("\(platform.rawValue).clientSecret")
+    /// Version 1.x kept app keys here (Twitch and Kick). The droplet no
+    /// longer uses them, so they leave the Keychain.
+    static func removeLegacyKeys() {
+        for account in ["twitch.clientID", "twitch.clientSecret", "kick.clientID", "kick.clientSecret"] {
+            delete(account)
+        }
     }
 
     // MARK: Twitch account
