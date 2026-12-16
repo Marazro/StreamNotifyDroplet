@@ -22,7 +22,7 @@ extension StreamnotifyDroplet: SettingsPaneProviding {
             SettingsSearchEntry(title: "Twitch account", keywords: ["twitch", "login", "sign in", "connect", "follow"]),
             SettingsSearchEntry(title: "Following", keywords: ["streamer", "channel", "bell", "live", "alert"]),
             SettingsSearchEntry(title: "In the notch", keywords: ["scroll", "horizontal", "vertical", "offline", "widget"]),
-            SettingsSearchEntry(title: "Alerts", keywords: ["card", "notification", "interval", "check"]),
+            SettingsSearchEntry(title: "Alerts", keywords: ["card", "notification", "interval", "check", "quiet", "game", "category", "watch"]),
         ]
     }
 }
@@ -67,6 +67,11 @@ private struct StreamnotifySettings: View {
                     title: L("Show offline channels"),
                     subtitle: L("Off: only channels that are live right now."),
                     isOn: $droplet.showsOffline
+                )
+                DropletToggleRow(
+                    title: L("Live count in the Command Center"),
+                    subtitle: L("A tile under Droppy's menu bar icon shows how many are live and opens the list."),
+                    isOn: $droplet.menuBarCount
                 )
             }
         }
@@ -118,6 +123,61 @@ private struct StreamnotifySettings: View {
                     binding: $droplet.checkIntervalMinutes,
                     range: 0.5...15,
                     step: 0.5
+                )
+                watchPicker
+                DropletToggleRow(
+                    title: L("Only certain games"),
+                    subtitle: L("Only get a card when the stream is in one of these categories."),
+                    isOn: $droplet.categoryFilterOn
+                )
+                if droplet.categoryFilterOn {
+                    DropletStackedRow(title: L("Games or categories")) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            TextField("", text: $droplet.categories, prompt: Text(verbatim: L("Fortnite, Just Chatting, Minecraft")))
+                                .labelsHidden()
+                                .textFieldStyle(.plain)
+                                .autocorrectionDisabled()
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .dropletGlassTextField()
+                            Text(verbatim: L("Separate with commas. A part of the name is enough."))
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                DropletToggleRow(
+                    title: L("Quiet hours"),
+                    subtitle: L("No cards during these hours. The notch still shows who is live."),
+                    isOn: $droplet.quietHoursOn
+                )
+                if droplet.quietHoursOn {
+                    DropletControlRow(title: L("From")) {
+                        TimePicker(minutes: $droplet.quietFrom)
+                    }
+                    DropletControlRow(title: L("Until")) {
+                        TimePicker(minutes: $droplet.quietTo)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var watchPicker: some View {
+        if droplet.hasTwitchApp {
+            settingsUnifiedPickerRow(
+                title: L("Watch opens"),
+                subtitle: L("Where a stream opens from a card or the list."),
+                options: StreamnotifyDroplet.WatchTarget.allCases,
+                groupPosition: .only,
+                isSelected: { $0 == droplet.watchTarget },
+                action: { droplet.watchTarget = $0 }
+            ) { target, selected, enabled in
+                settingsUnifiedSegmentLabel(
+                    icon: target == .browser ? "safari" : "app",
+                    title: target == .browser ? L("Browser") : L("Twitch app"),
+                    isSelected: selected,
+                    isEnabled: enabled
                 )
             }
         }
@@ -386,5 +446,23 @@ private struct FollowingRow: View {
             parts.append(String(format: L("%@ watching"), viewers.formatted(.number.notation(.compactName))))
         }
         return parts.joined(separator: " · ")
+    }
+}
+
+/// A time of day as minutes after midnight, edited with the system picker.
+private struct TimePicker: View {
+    @Binding var minutes: Int
+
+    var body: some View {
+        DatePicker("", selection: Binding(
+            get: { Calendar.current.startOfDay(for: .now).addingTimeInterval(TimeInterval(minutes * 60)) },
+            set: { date in
+                let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+                minutes = (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+            }
+        ), displayedComponents: .hourAndMinute)
+        .labelsHidden()
+        .datePickerStyle(.field)
+        .fixedSize()
     }
 }

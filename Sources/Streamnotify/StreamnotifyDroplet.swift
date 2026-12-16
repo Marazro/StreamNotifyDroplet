@@ -69,6 +69,14 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         var id: String { rawValue }
     }
 
+    /// Where Watch opens a stream.
+    enum WatchTarget: String, CaseIterable, Identifiable {
+        case browser
+        case app
+
+        var id: String { rawValue }
+    }
+
     /// Which channels the settings list shows.
     enum ListFilter: String, CaseIterable, Identifiable {
         case all, live, bells
@@ -96,6 +104,13 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         static let scrollDirection = "scrollDirection2"
         static let showsOffline = "showsOffline"
         static let newFollowsRing = "newFollowsRing"
+        static let categoryFilterOn = "categoryFilterOn"
+        static let categories = "categories"
+        static let quietHoursOn = "quietHoursOn"
+        static let quietFrom = "quietFromMinutes"
+        static let quietTo = "quietToMinutes"
+        static let watchTarget = "watchTarget"
+        static let menuBarCount = "menuBarCount"
         static let schema = "schema"
         // Version 1.x, cleaned up on the first start of 2.0.
         static let legacy = ["streamers", "kickChannels", "scrollDirection"]
@@ -115,6 +130,8 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
 
     /// Notification id to the page it opens.
     private var notificationURLs: [String: URL] = [:]
+    /// Notification id to the channel it opens.
+    private var notificationLogins: [String: String] = [:]
     /// Whether the first answer since activation came in. That one only
     /// learns who is already live, unless the user asked otherwise.
     private var seenFirstAnswer = false
@@ -169,6 +186,51 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         didSet { host?.preferences.setValue(newFollowsRing, forKey: Keys.newFollowsRing) }
     }
 
+    /// Only announce streams in one of `categories`.
+    @Published var categoryFilterOn = false {
+        didSet { host?.preferences.setValue(categoryFilterOn, forKey: Keys.categoryFilterOn) }
+    }
+
+    /// Games or categories, comma separated, as the user typed them.
+    @Published var categories = "" {
+        didSet { host?.preferences.setValue(categories, forKey: Keys.categories) }
+    }
+
+    /// No cards between `quietFrom` and `quietTo` (minutes after midnight).
+    @Published var quietHoursOn = true {
+        didSet { host?.preferences.setValue(quietHoursOn, forKey: Keys.quietHoursOn) }
+    }
+
+    @Published var quietFrom = 23 * 60 {
+        didSet { host?.preferences.setValue(quietFrom, forKey: Keys.quietFrom) }
+    }
+
+    @Published var quietTo = 8 * 60 {
+        didSet { host?.preferences.setValue(quietTo, forKey: Keys.quietTo) }
+    }
+
+    @Published var watchTarget: WatchTarget = .browser {
+        didSet { host?.preferences.setValue(watchTarget.rawValue, forKey: Keys.watchTarget) }
+    }
+
+    /// The live count on a tile in Droppy's Command Center.
+    @Published var menuBarCount = true {
+        didSet {
+            guard oldValue != menuBarCount else { return }
+            host?.preferences.setValue(menuBarCount, forKey: Keys.menuBarCount)
+            updatePolling()
+        }
+    }
+
+    /// Whether a Twitch app that opens twitch:// links is installed.
+    var hasTwitchApp: Bool {
+        guard let url = URL(string: "twitch://stream/twitch") else { return false }
+        return NSWorkspace.shared.urlForApplication(toOpen: url) != nil
+    }
+
+    /// How many widgets of this droplet are on screen right now.
+    private var visibleWidgets = 0
+
     @Published var notifyAlreadyLive = false {
         didSet {
             guard oldValue != notifyAlreadyLive, host != nil else { return }
@@ -176,9 +238,10 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
             // Turned on: announce the belled streams that are live right now
             // and were only noted quietly so far.
             if notifyAlreadyLive, !Self.showsSampleStreams {
-                for stream in live where alerts.contains(stream.id) && notificationURLs[notificationID(for: stream.login)] == nil {
-                    notify(stream)
-                }
+                announce(live.filter { alerts.contains($0.id) && notificationURLs[notificationID(for: $0.login)] == nil })
+            } else if !notifyAlreadyLive {
+                // Turned off again: the cards still waiting are not wanted.
+                cancelPendingCards()
             }
         }
     }
@@ -224,6 +287,13 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         scrollDirection = ScrollDirection(rawValue: host.preferences.value(forKey: Keys.scrollDirection, default: ScrollDirection.horizontal.rawValue)) ?? .horizontal
         showsOffline = host.preferences.value(forKey: Keys.showsOffline, default: true)
         newFollowsRing = host.preferences.value(forKey: Keys.newFollowsRing, default: false)
+        categoryFilterOn = host.preferences.value(forKey: Keys.categoryFilterOn, default: false)
+        categories = host.preferences.value(forKey: Keys.categories, default: "")
+        quietHoursOn = host.preferences.value(forKey: Keys.quietHoursOn, default: true)
+        quietFrom = host.preferences.value(forKey: Keys.quietFrom, default: 23 * 60)
+        quietTo = host.preferences.value(forKey: Keys.quietTo, default: 8 * 60)
+        watchTarget = WatchTarget(rawValue: host.preferences.value(forKey: Keys.watchTarget, default: WatchTarget.browser.rawValue)) ?? .browser
+        menuBarCount = host.preferences.value(forKey: Keys.menuBarCount, default: true)
         follows = host.preferences.value(forKey: Keys.follows, default: [Channel]())
         alerts = Set(host.preferences.value(forKey: Keys.alerts, default: [String]()))
         self.host = host
@@ -259,9 +329,9 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         signInTask?.cancel()
         signInTask = nil
         signIn = nil
-        pendingCardsTask?.cancel()
-        pendingCardsTask = nil
-        pendingCards = [:]
+        cancelPendingCards()
+        visibleWidgets = 0
+        notificationLogins = [:]
         subscriptions = []
         host?.notifications.withdrawAll()
         for id in notificationURLs.keys { host?.hud.dismiss(id: id) }
@@ -313,6 +383,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     func setAlerts(_ on: Bool, for channel: Channel) {
         if on { alerts.insert(channel.id) } else { alerts.remove(channel.id) }
         host?.preferences.setValue(Array(alerts), forKey: Keys.alerts)
+        updatePolling()
         if !on {
             let id = notificationID(for: channel.login)
             host?.notifications.withdraw(id: id)
@@ -323,6 +394,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     func setAllAlerts(_ on: Bool) {
         if on { alerts = Set(follows.map(\.id)) } else { alerts = [] }
         host?.preferences.setValue(Array(alerts), forKey: Keys.alerts)
+        updatePolling()
     }
 
     /// A twitch.tv link dropped on the widget rings that channel's bell.
@@ -415,8 +487,17 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     // MARK: Opening streams
 
     func open(_ channel: Channel) {
-        guard let url = channel.url else { return }
-        host?.workspace.open(url)
+        openStream(login: channel.login)
+    }
+
+    /// Opens a channel in the browser, or in the Twitch app when the user
+    /// picked it and one is installed.
+    func openStream(login: String) {
+        if watchTarget == .app, hasTwitchApp, let app = URL(string: "twitch://stream/\(login)") {
+            NSWorkspace.shared.open(app)
+            return
+        }
+        if let url = Twitch.channelURL(for: login) { host?.workspace.open(url) }
     }
 
     func openSettings() {
@@ -426,7 +507,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     private func handle(_ event: DropletNotificationEvent) {
         switch event {
         case .opened(let id), .action(let id, "watch"):
-            if let url = notificationURLs[id] { host?.workspace.open(url) }
+            if let login = notificationLogins[id] { openStream(login: login) }
             host?.notifications.withdraw(id: id)
         default:
             break
@@ -438,7 +519,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     func restartPolling(checkNow: Bool) {
         pollTask?.cancel()
         pollTask = nil
-        guard host != nil, !Self.showsSampleStreams, session != nil, !screensAsleep else { return }
+        guard host != nil, !Self.showsSampleStreams, session != nil, !screensAsleep, needsPolling else { return }
         let base = checkIntervalMinutes * 60
         pollTask = Task { [weak self] in
             // Low Power Mode doubles the wait; the tolerance lets macOS fold
@@ -453,6 +534,33 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
                 await pause()
             }
         }
+    }
+
+    /// Nothing to check for: no bell on, no live count in the Command
+    /// Center and no widget on screen. Then Stream Notify stays asleep.
+    private var needsPolling: Bool {
+        !alerts.isEmpty || menuBarCount || visibleWidgets > 0
+    }
+
+    /// Starts or stops the checks when `needsPolling` changed.
+    func updatePolling() {
+        if needsPolling, pollTask == nil {
+            restartPolling(checkNow: true)
+        } else if !needsPolling, pollTask != nil {
+            pollTask?.cancel()
+            pollTask = nil
+        }
+    }
+
+    func widgetAppeared() {
+        visibleWidgets += 1
+        // Fresh numbers when the list comes into view after a quiet spell.
+        if visibleWidgets == 1 { updatePolling() }
+    }
+
+    func widgetDisappeared() {
+        visibleWidgets = max(0, visibleWidgets - 1)
+        if visibleWidgets == 0 { updatePolling() }
     }
 
     func checkNow() {
@@ -523,9 +631,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         seenFirstAnswer = true
 
         if !firstAnswer || notifyAlreadyLive {
-            for stream in streams where !previousIDs.contains(stream.id) && alerts.contains(stream.id) {
-                notify(stream)
-            }
+            announce(streams.filter { !previousIDs.contains($0.id) && alerts.contains($0.id) })
         }
         for stream in live where !currentIDs.contains(stream.id) {
             let id = notificationID(for: stream.login)
@@ -635,9 +741,53 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
 
     // MARK: Alerts
 
+    /// Streams that just went live, after the quiet hours and the category
+    /// filter: one card each, or one card for all when three or more start
+    /// together (Droppy shows only a few cards a minute).
+    private func announce(_ streams: [LiveStream]) {
+        guard !streams.isEmpty, !isQuietNow() else { return }
+        let wanted = streams.filter(matchesCategories)
+        guard !wanted.isEmpty else { return }
+        if wanted.count >= 3, alertStyle == .colouredCard {
+            let sorted = wanted.sorted { ($0.viewerCount ?? 0) > ($1.viewerCount ?? 0) }
+            for stream in sorted {
+                notificationURLs[notificationID(for: stream.login)] = stream.url
+            }
+            Task { [weak self] in
+                for stream in sorted.prefix(3) { await self?.loadAvatar(id: stream.id) }
+                self?.deliverSummary(sorted)
+            }
+            return
+        }
+        for stream in wanted { notify(stream) }
+    }
+
+    /// Within the quiet hours, which may run past midnight.
+    func isQuietNow(_ now: Date = .now) -> Bool {
+        guard quietHoursOn, quietFrom != quietTo else { return false }
+        let parts = Calendar.current.dateComponents([.hour, .minute], from: now)
+        let minute = (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+        return quietFrom < quietTo
+            ? (minute >= quietFrom && minute < quietTo)
+            : (minute >= quietFrom || minute < quietTo)
+    }
+
+    /// The category filter's words, lowercased.
+    private var categoryWords: [String] {
+        categories.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces).lowercased() }.filter { !$0.isEmpty }
+    }
+
+    private func matchesCategories(_ stream: LiveStream) -> Bool {
+        let words = categoryWords
+        guard categoryFilterOn, !words.isEmpty else { return true }
+        let category = (stream.category ?? "").lowercased()
+        return words.contains { category.contains($0) }
+    }
+
     private func notify(_ stream: LiveStream) {
         let id = notificationID(for: stream.login)
         notificationURLs[id] = stream.url
+        notificationLogins[id] = stream.login
         // The card shows the streamer's picture: fetch it first when it is
         // not in the cache yet (a channel followed a moment ago).
         if avatars[stream.id] == nil, avatarURL(for: stream.id) != nil {
@@ -664,6 +814,67 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         retryPendingCards()
     }
 
+    private static let summaryID = "live-twitch-summary"
+
+    /// One card for several streams: their pictures side by side, the names
+    /// under the title, Watch opens the one with the most viewers.
+    private func deliverSummary(_ streams: [LiveStream]) {
+        let still = streams.filter { stream in live.contains { $0.id == stream.id } || !seenFirstAnswer }
+        guard let top = still.first ?? streams.first else { return }
+        notificationLogins[Self.summaryID] = top.login
+        if presentSummary(streams) { return }
+        // Refused: the single cards queue up instead, each with its picture.
+        for stream in streams { notify(stream) }
+    }
+
+    private func presentSummary(_ streams: [LiveStream]) -> Bool {
+        guard let host, let top = streams.first else { return false }
+        let title = String(format: String(dropletLocalized: "%lld channels are live"), streams.count)
+        let names = streams.map(\.displayName)
+        let message = names.count > 3
+            ? String(format: String(dropletLocalized: "%@ and %lld more"), names.prefix(3).joined(separator: ", "), names.count - 3)
+            : names.joined(separator: ", ")
+        let pictures = streams.prefix(3).compactMap { avatars[$0.id] }
+        let card = DropletHUDCard(
+            title: title,
+            message: message,
+            art: DropletHUDArt {
+                if pictures.isEmpty {
+                    PlatformTile()
+                } else {
+                    AvatarStack(images: pictures)
+                }
+            },
+            tint: Twitch.purple,
+            trailingText: nil,
+            actions: [
+                DropletHUDAction(id: "watch", title: String(format: String(dropletLocalized: "Watch %@"), top.displayName), isPrimary: true) { [weak self] in
+                    self?.openStream(login: top.login)
+                    self?.host?.hud.dismiss(id: Self.summaryID)
+                }
+            ]
+        )
+        return host.hud.present(DropletHUDRequest(
+            id: Self.summaryID,
+            duration: 12,
+            accessibilityLabel: "\(title). \(message)",
+            card: card,
+            isExpanded: true
+        ) {
+            Image(systemName: "dot.radiowaves.left.and.right")
+                .foregroundStyle(Twitch.purple)
+        } trailing: {
+            Text(verbatim: "\(streams.count)")
+                .foregroundStyle(.white)
+        })
+    }
+
+    private func cancelPendingCards() {
+        pendingCardsTask?.cancel()
+        pendingCardsTask = nil
+        pendingCards = [:]
+    }
+
     /// Cards Droppy refused, by notification id, tried again every few seconds.
     private var pendingCards: [String: LiveStream] = [:]
     private var pendingCardsTask: Task<Void, Never>?
@@ -678,7 +889,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
                 let giveUp = Date.now.timeIntervalSince(started) > 120
                 for (id, stream) in pendingCards.sorted(by: { $0.key < $1.key }) {
                     // Gone offline or the bell turned off meanwhile.
-                    guard live.contains(where: { $0.id == stream.id }), alerts.contains(stream.id) else {
+                    guard live.contains(where: { $0.id == stream.id }), alerts.contains(stream.id), !isQuietNow() else {
                         pendingCards[id] = nil
                         continue
                     }
@@ -710,7 +921,6 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         guard let host else { return false }
         let title = String(format: String(dropletLocalized: "%@ is live"), stream.displayName)
         let message = cardMessage(for: stream)
-        let url = stream.url
         let avatar = avatars[stream.id]
         let card = DropletHUDCard(
             title: title,
@@ -726,7 +936,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
             trailingText: stream.viewerCount.map { $0.formatted(.number.notation(.compactName)) },
             actions: [
                 DropletHUDAction(id: "watch", title: String(dropletLocalized: "Watch"), isPrimary: true) { [weak self] in
-                    if let url { self?.host?.workspace.open(url) }
+                    self?.openStream(login: stream.login)
                     self?.host?.hud.dismiss(id: id)
                 }
             ]
@@ -808,6 +1018,51 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     }
 }
 
+// MARK: - Command Center tile
+
+extension StreamnotifyDroplet: MenuBarExtraProviding {
+    public func makeMenuBarExtra() -> MenuBarExtraDescriptor? {
+        guard menuBarCount, session != nil else { return nil }
+        let count = liveCount
+        return MenuBarExtraDescriptor(
+            title: count > 0 ? String(format: L("%lld live"), count) : "Stream Notify",
+            systemImage: count > 0 ? "dot.radiowaves.left.and.right" : "antenna.radiowaves.left.and.right.slash"
+        ) { [weak self] in
+            guard let self else { return AnyView(EmptyView()) }
+            return AnyView(LiveList(droplet: self))
+        }
+    }
+}
+
+/// Who is live, opened from the Command Center tile.
+private struct LiveList: View {
+    @ObservedObject var droplet: StreamnotifyDroplet
+
+    var body: some View {
+        let rows = droplet.rows.filter(\.isLive)
+        if rows.isEmpty {
+            Text(verbatim: L("Nobody is live"))
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 24)
+        } else {
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 4) {
+                    ForEach(rows) { row in
+                        ChannelRow(row: row) {
+                            droplet.open(row.channel)
+                        } toggleBell: {
+                            droplet.setAlerts(!row.alertsOn, for: row.channel)
+                        }
+                    }
+                }
+                .padding(DroppySpacing.sm)
+            }
+            .frame(height: min(CGFloat(rows.count) * 40 + 16, 320))
+        }
+    }
+}
+
 // MARK: - Shelf widget
 
 extension StreamnotifyDroplet: ShelfWidgetCompositionProviding {
@@ -848,10 +1103,12 @@ private struct StreamnotifyWidget: View {
 
     var body: some View {
         DropletWidgetComposition {
-            scaffold
+            scaffold(compact: false)
         } split: {
-            scaffold
+            scaffold(compact: true)
         }
+        .onAppear { droplet.widgetAppeared() }
+        .onDisappear { droplet.widgetDisappeared() }
         .onDrop(of: [.url, .plainText], isTargeted: $isDropTargeted) { providers in
             accept(providers)
         }
@@ -866,13 +1123,15 @@ private struct StreamnotifyWidget: View {
         }
     }
 
-    private var scaffold: some View {
-        ShelfWidgetScaffold("Stream Notify", systemImage: "dot.radiowaves.left.and.right") {
+    /// Half width, beside another widget: the header keeps a short title
+    /// and the live count only, so nothing gets cut off.
+    private func scaffold(compact: Bool) -> some View {
+        ShelfWidgetScaffold(compact ? "Live" : "Stream Notify", systemImage: "dot.radiowaves.left.and.right") {
             HStack(spacing: DroppySpacing.xsm) {
                 if droplet.liveCount > 0 {
-                    LiveBadge(count: droplet.liveCount)
+                    LiveBadge(count: droplet.liveCount, compact: compact)
                 }
-                checkButton
+                if !compact { checkButton }
             }
         } content: {
             content
@@ -970,19 +1229,22 @@ private struct StreamnotifyWidget: View {
 /// "3 live" in the widget's header: a red dot and the count.
 private struct LiveBadge: View {
     let count: Int
+    var compact = false
 
     var body: some View {
         HStack(spacing: 4) {
             Circle().fill(ChannelAvatar.liveRed).frame(width: 6, height: 6)
-            Text(verbatim: String(format: L("%lld live"), count))
+            Text(verbatim: compact ? "\(count)" : String(format: L("%lld live"), count))
                 .font(.system(size: 11, weight: .semibold))
                 .monospacedDigit()
                 .foregroundStyle(.white.opacity(0.85))
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, compact ? 6 : 8)
         .padding(.vertical, 3)
         .background(Capsule().fill(.white.opacity(0.1)))
+        .fixedSize()
         .accessibilityElement(children: .combine)
+        .accessibilityLabel(String(format: L("%lld live"), count))
     }
 }
 
@@ -1054,8 +1316,8 @@ private struct ChannelTile: View {
             }
             .buttonStyle(.plain)
             .overlay(alignment: .topTrailing) {
-                BellButton(isOn: row.alertsOn, size: 8, badge: true, action: toggleBell)
-                    .offset(x: 5, y: -4)
+                BellButton(isOn: row.alertsOn, size: 10, badge: true, action: toggleBell)
+                    .offset(x: 7, y: -6)
             }
             Text(verbatim: row.channel.displayName)
                 .font(.system(size: 10, weight: row.isLive ? .semibold : .regular))
@@ -1081,10 +1343,12 @@ private struct BellButton: View {
             Image(systemName: isOn ? "bell.fill" : "bell.slash")
                 .font(.system(size: size, weight: .semibold))
                 .foregroundStyle(isOn ? ChannelAvatar.bellYellow : Color.white.opacity(badge ? 0.55 : 0.3))
-                .frame(width: badge ? 18 : 24, height: badge ? 18 : 24)
+                .frame(width: badge ? 21 : 24, height: badge ? 21 : 24)
                 .background {
                     if badge { Circle().fill(.black) }
                 }
+                // A larger target than the drawn badge, easy to hit.
+                .padding(badge ? 4 : 0)
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
@@ -1168,6 +1432,34 @@ struct AvatarTile: View {
             }
             .aspectRatio(1, contentMode: .fit)
             .accessibilityHidden(true)
+    }
+}
+
+/// The art of a card for several streams: up to three pictures overlapping.
+struct AvatarStack: View {
+    let images: [NSImage]
+
+    var body: some View {
+        GeometryReader { proxy in
+            let side = proxy.size.height * (images.count > 1 ? 0.72 : 1)
+            ZStack(alignment: .topLeading) {
+                ForEach(Array(images.enumerated()), id: \.offset) { index, image in
+                    Image(nsImage: image)
+                        .resizable()
+                        .interpolation(.high)
+                        .scaledToFill()
+                        .frame(width: side, height: side)
+                        .clipShape(Circle())
+                        .overlay { Circle().strokeBorder(.black, lineWidth: 2) }
+                        .offset(
+                            x: CGFloat(index) * (proxy.size.width - side) / CGFloat(max(images.count - 1, 1)),
+                            y: CGFloat(index) * (proxy.size.height - side) / CGFloat(max(images.count - 1, 1))
+                        )
+                }
+            }
+        }
+        .aspectRatio(1, contentMode: .fit)
+        .accessibilityHidden(true)
     }
 }
 

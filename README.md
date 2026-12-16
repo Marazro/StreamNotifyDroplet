@@ -1,52 +1,108 @@
-# Stream Notify
+<p align="center">
+  <img src="docs/images/icon.png" width="128" alt="Stream Notify icon">
+</p>
 
-A [Droppy](https://getdroppy.app) droplet for **Twitch** live alerts. It shows every channel you follow in the notch, live ones first with a red ring, their category, uptime and viewers. Turn on the bell next to a channel and a card with its picture appears in the notch the moment it goes live; **Watch** opens the stream.
+<h1 align="center">Stream Notify</h1>
 
-![Live card](Assets/screenshot-1.png)
+<p align="center">
+  <b>Twitch live alerts in your notch.</b><br>
+  A <a href="https://getdroppy.app">Droppy</a> droplet: sign in with Twitch once and everyone you follow shows up in the notch. When a channel with its bell on goes live, a card with the streamer's picture drops down. Click <b>Watch</b> to open the stream.
+</p>
 
-## Setup
+<p align="center">
+  Droppy for macOS · 27 languages · free and open source
+</p>
 
-1. Droppy › Settings › Stream Notify › **Connect Twitch**.
-2. A code appears and twitch.tv/activate opens. Sign in if asked and confirm the code.
-3. Every channel you follow shows up. Turn on the bell for the ones you want a card for, or **All on**.
+<p align="center">
+  <img src="docs/images/screenshot-1.jpg" width="720" alt="A live card in the notch with the streamer's picture, category, title and a Watch button">
+</p>
 
-Stream Notify only asks for `user:read:follows`. The sign-in is kept in your Keychain; **Disconnect** removes it.
+## Features
 
-## Options
+- **Everyone you follow**: no names to type. Stream Notify reads your Twitch follows. Live channels come first with a red ring, offline ones are greyed out.
+- **A bell per channel**: turn it on and you get a card the moment that channel goes live, or use **All on**.
+- **Cards with pictures**: name, category, stream title, viewers and a **Watch** button. If Droppy is busy, the card waits and comes a moment later, still with the picture.
+- **Many at once**: when three or more go live together you get one card with their pictures side by side.
+- **In the notch**: a row of pictures you scroll sideways, or a list with category, uptime and viewers. Next to another widget, such as the music player, the header stays short so nothing gets cut off.
+- **Command Center tile**: the live count under Droppy's menu bar icon, with the list one click away.
+- **Quiet hours**: no cards at night (11 PM to 8 AM by default, shown in your Mac's time format). The notch still shows who is live.
+- **Only certain games**: get a card only when a stream is in a game you list.
+- **Light on battery**: one request per check. No checks while your screens sleep or when nothing needs them, and longer waits in Low Power Mode.
 
-- **Scroll direction**: sideways (a compact row of pictures, the default) or a list. Also in the widget's own options.
-- **Show offline channels**: off shows only who is live right now.
-- **Show**: filter the list in Settings by all, live or bells on, plus a search.
-- **Alert style**: a card in the notch, or a notification in Droppy's banner stack.
-- **Bell on for new follows**: channels you follow later get alerts right away.
-- **Notify about streams already live**: also announce streams that were on before Droppy started.
-- **Check every**: 30 seconds to 15 minutes (1 minute by default).
-- Drop a `twitch.tv` link on the widget to turn on that channel's bell.
+<p align="center">
+  <img src="docs/images/screenshot-2.jpg" width="720" alt="Everyone you follow as a row of pictures in the notch, live ones with a red ring">
+</p>
 
-## Battery
+<p align="center">
+  <img src="docs/images/screenshot-3.jpg" width="720" alt="The notch list with category, uptime and viewers">
+</p>
 
-- One request a check for who is live; the follow list only every 30 minutes.
-- Waits twice as long in Low Power Mode, and macOS may shift each check a little to bundle wake-ups.
-- No checks while your screens sleep; one right after they wake.
-- Pictures are downloaded once, shrunk and cached on disk.
+## Install
 
-## How it works
+1. Install [Droppy](https://getdroppy.app).
+2. Open **Droppy › Settings › Droplet Store** and search for **Stream Notify**.
+3. In **Settings › Stream Notify**, click **Connect Twitch**. A code appears and twitch.tv/activate opens. Sign in if asked and confirm the code.
+4. Turn on the bells for the channels you want cards for.
 
-Device-code sign-in, then Helix [`Get Followed Streams`](https://dev.twitch.tv/docs/api/reference/#get-followed-streams) and [`Get Followed Channels`](https://dev.twitch.tv/docs/api/reference/#get-followed-channels). Nothing else leaves your Mac: no account of ours, no analytics.
+Stream Notify only asks for `user:read:follows`. Your sign-in is kept in your Mac's Keychain, and **Disconnect** removes it.
 
-## Build
+## Settings
 
-Needs Xcode 26 or later and the [DroppyKit](https://gitlab.com/droppyformac1/droppykit) checkout:
+<p align="center">
+  <img src="docs/images/screenshot-4.jpg" width="720" alt="Stream Notify settings with the account, the follow list and the bells">
+</p>
+
+| | |
+|---|---|
+| **Show** | the follow list filtered by all, live or bells on, plus a search |
+| **Scroll direction** | a sideways row of pictures (default) or a list |
+| **Show offline channels** | off shows only who is live right now |
+| **Live count in the Command Center** | a tile under Droppy's menu bar icon (on by default) |
+| **Alert style** | a card in the notch, or a notification in Droppy's banner stack |
+| **Bell on for new follows** | channels you follow later get alerts right away |
+| **Notify about streams already live** | also announce streams that were on before Droppy started |
+| **Check every** | 30 seconds to 15 minutes (1 minute by default) |
+| **Watch opens** | the browser (default) or the Twitch app, shown only when the app is installed |
+| **Only certain games** | a comma-separated list, part of a name is enough (off by default) |
+| **Quiet hours** | from and until, in your Mac's time format (on by default) |
+
+You can also drop a `twitch.tv` link on the widget to turn on that channel's bell.
+
+## Privacy
+
+Stream Notify talks to Twitch only: [`Get Followed Streams`](https://dev.twitch.tv/docs/api/reference/#get-followed-streams), [`Get Followed Channels`](https://dev.twitch.tv/docs/api/reference/#get-followed-channels) and the users' pictures. There is no account of ours, no server and no analytics. Pictures are cached on your Mac.
+
+## Build from source
+
+You need Xcode 26 or later and a [DroppyKit](https://gitlab.com/droppyformac1/droppykit) checkout:
 
 ```sh
+git clone https://github.com/Marazro/StreamNotifyDroplet.git
+cd StreamNotifyDroplet
 export PATH="$HOME/Developer/droppykit/Scripts:$PATH"
 droppykit build      # .build/Streamnotify.droplet
 droppykit validate
 droppykit run        # harness window
 ```
 
-Install: Droppy › Settings › Droplet Store › Local droplets, drop `.build/Streamnotify.droplet` there.
+`STREAMNOTIFY_SAMPLES=1 droppykit run` shows sample channels, so you don't need to sign in. To install your build, open **Droppy › Settings › Droplet Store › Local droplets** and drop `.build/Streamnotify.droplet` there.
 
-## Credits
+## License
 
-Built with DroppyKit. The icon is an own design. Twitch is a trademark of Twitch Interactive, Inc.; this droplet is not affiliated with or endorsed by Twitch.
+MIT, see [LICENSE](LICENSE). Twitch is a trademark of Twitch Interactive, Inc. Stream Notify is not affiliated with or endorsed by Twitch.
+
+---
+
+<details>
+<summary><b>🇩🇪 Deutsch</b></summary>
+
+**Stream Notify** bringt Twitch-Live-Meldungen in die Notch deines Macs. Es ist ein Droplet für [Droppy](https://getdroppy.app). Du meldest dich einmal mit Twitch an, und alle Kanäle, denen du folgst, erscheinen in der Notch. Geht ein Kanal mit eingeschalteter Glocke live, kommt eine Karte mit seinem Profilbild. **Watch** öffnet den Stream.
+
+**Installieren:** In Droppy unter **Einstellungen › Droplet Store** nach „Stream Notify“ suchen. Danach unter **Einstellungen › Stream Notify** auf **Connect Twitch** klicken und den Code auf twitch.tv/activate bestätigen.
+
+**Extras:** eine Sammelkarte, wenn viele gleichzeitig live gehen, Ruhezeiten in der Nacht, ein Filter für bestimmte Spiele und eine Live-Kachel im Kontrollzentrum von Droppy.
+
+**Datenschutz:** Stream Notify spricht nur mit Twitch. Die Anmeldung liegt im Schlüsselbund deines Macs, und es gibt keine Analyse.
+
+Das Droplet folgt der Sprache von Droppy, 27 Sprachen.
+</details>
