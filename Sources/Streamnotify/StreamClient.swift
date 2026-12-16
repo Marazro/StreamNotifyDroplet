@@ -148,6 +148,12 @@ actor StreamClient {
         tokens[platform] = nil
     }
 
+    /// Fetches an app token, which proves the client ID and secret work.
+    func verify(_ platform: StreamPlatform, credentials: ClientCredentials) async throws {
+        guard credentials.isComplete else { throw StreamClientError.missingCredentials }
+        _ = try await token(for: platform, credentials: credentials)
+    }
+
     /// The live streams among `logins` on `platform`.
     func liveStreams(on platform: StreamPlatform, logins: [String], credentials: ClientCredentials?) async throws -> [LiveStream] {
         guard !logins.isEmpty else { return [] }
@@ -199,8 +205,8 @@ actor StreamClient {
         var form = URLComponents()
         form.queryItems = [
             URLQueryItem(name: "grant_type", value: "client_credentials"),
-            URLQueryItem(name: "client_id", value: credentials.clientID.trimmingCharacters(in: .whitespaces)),
-            URLQueryItem(name: "client_secret", value: credentials.clientSecret.trimmingCharacters(in: .whitespaces)),
+            URLQueryItem(name: "client_id", value: credentials.clientID.trimmingCharacters(in: .whitespacesAndNewlines)),
+            URLQueryItem(name: "client_secret", value: credentials.clientSecret.trimmingCharacters(in: .whitespacesAndNewlines)),
         ]
         request.httpBody = Data((form.percentEncodedQuery ?? "").utf8)
 

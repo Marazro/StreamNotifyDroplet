@@ -35,6 +35,9 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     enum PlatformStatus: Equatable {
         case notConfigured
         case idle
+        /// The client ID and secret work, but no channel of this platform
+        /// is on the list yet.
+        case connected
         case ok(Date)
         case failed(String)
     }
@@ -88,7 +91,17 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     }
 
     @Published var notifyAlreadyLive = false {
-        didSet { host?.preferences.setValue(notifyAlreadyLive, forKey: Keys.notifyAlreadyLive) }
+        didSet {
+            guard oldValue != notifyAlreadyLive, host != nil else { return }
+            host?.preferences.setValue(notifyAlreadyLive, forKey: Keys.notifyAlreadyLive)
+            // Turned on: announce the streams that are live right now and
+            // were only noted quietly so far.
+            if notifyAlreadyLive, !Self.showsSampleStreams {
+                for stream in live where notificationURLs[notificationID(for: stream.streamer)] == nil {
+                    notify(stream)
+                }
+            }
+        }
     }
 
     // MARK: Lifecycle
@@ -149,6 +162,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         live.removeAll { $0.streamer == streamer }
         let id = notificationID(for: streamer)
         host?.notifications.withdraw(id: id)
+        host?.hud.dismiss(id: id)
         notificationURLs[id] = nil
         saveStreamers()
         restartPolling(checkNow: false)
@@ -165,6 +179,10 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     // MARK: Credentials
 
     func saveCredentials(_ new: ClientCredentials, for platform: StreamPlatform) -> Bool {
+        let new = ClientCredentials(
+            clientID: new.clientID.trimmingCharacters(in: .whitespacesAndNewlines),
+            clientSecret: new.clientSecret.trimmingCharacters(in: .whitespacesAndNewlines)
+        )
         guard new.isComplete, CredentialStore.save(new, for: platform) else { return false }
         credentials[platform] = new
         status[platform] = .idle
@@ -178,7 +196,15 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         CredentialStore.remove(for: platform)
         credentials[platform] = nil
         Task { await client.forgetToken(for: platform) }
+        for stream in live where stream.streamer.platform == platform {
+            let id = notificationID(for: stream.streamer)
+            host?.notifications.withdraw(id: id)
+            host?.hud.dismiss(id: id)
+            notificationURLs[id] = nil
+        }
         live.removeAll { $0.streamer.platform == platform }
+        platformsSeen.remove(platform)
+        refreshStatusPlaceholders()
         restartPolling(checkNow: false)
     }
 
@@ -231,10 +257,10 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         restartPolling(checkNow: true)
     }
 
+    /// Something to check: a platform with credentials. One without any
+    /// channel on the list only has its credentials tested.
     private var hasWorkToDo: Bool {
-        StreamPlatform.allCases.contains { platform in
-            credentials[platform] != nil && streamers.contains { $0.platform == platform }
-        }
+        StreamPlatform.allCases.contains { credentials[$0] != nil }
     }
 
     private func checkOnce() async {
@@ -243,8 +269,14 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
 
         for platform in StreamPlatform.allCases {
             let logins = streamers.filter { $0.platform == platform }.map(\.login)
-            guard !logins.isEmpty, let credentials = credentials[platform] else { continue }
+            guard let credentials = credentials[platform] else { continue }
             do {
+                if logins.isEmpty {
+                    try await client.verify(platform, credentials: credentials)
+                    guard !Task.isCancelled, host != nil else { return }
+                    status[platform] = .connected
+                    continue
+                }
                 let streams = try await client.liveStreams(on: platform, logins: logins, credentials: credentials)
                 guard !Task.isCancelled, host != nil else { return }
                 apply(streams, on: platform)

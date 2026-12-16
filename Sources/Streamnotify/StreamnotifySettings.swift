@@ -176,6 +176,7 @@ private struct CredentialsSection: View {
     @State private var clientSecret = ""
     @State private var saveFailed = false
     @State private var loaded = false
+    @FocusState private var focus: CredentialField.Field?
 
     private var saved: ClientCredentials? { droplet.credentials[platform] }
 
@@ -193,14 +194,19 @@ private struct CredentialsSection: View {
                     DropletValuePill(text: statusText)
                 }
                 DropletStackedRow(title: L("Client ID")) {
-                    TextField(L("Client ID"), text: $clientID)
-                        .textFieldStyle(.plain)
-                        .dropletGlassTextField()
+                    CredentialField(placeholder: L("Client ID"), text: $clientID, focus: $focus, field: .clientID) {
+                        if canSave { save() }
+                    }
                 }
                 DropletStackedRow(title: L("Client secret")) {
-                    SecureField(saved == nil ? L("Client secret") : L("Saved in the Keychain"), text: $clientSecret)
-                        .textFieldStyle(.plain)
-                        .dropletGlassTextField()
+                    CredentialField(
+                        placeholder: saved == nil ? L("Client secret") : L("Saved in the Keychain"),
+                        text: $clientSecret,
+                        focus: $focus,
+                        field: .clientSecret
+                    ) {
+                        if canSave { save() }
+                    }
                 }
                 DropletControlRow(title: L("Developer console")) {
                     HStack(spacing: 8) {
@@ -238,7 +244,11 @@ private struct CredentialsSection: View {
     private func save() {
         let secret = clientSecret.isEmpty ? (saved?.clientSecret ?? "") : clientSecret
         saveFailed = !droplet.saveCredentials(ClientCredentials(clientID: clientID, clientSecret: secret), for: platform)
-        if !saveFailed { clientSecret = "" }
+        if !saveFailed {
+            clientSecret = ""
+            clientID = saved?.clientID ?? clientID
+            focus = nil
+        }
     }
 
     private var statusText: String {
@@ -247,10 +257,42 @@ private struct CredentialsSection: View {
             return L("Not set up")
         case .idle:
             return L("Waiting for the first check")
+        case .connected:
+            return L("Connected. Add a channel to start checking.")
         case .ok(let date):
             return String(format: L("Checked at %@"), date.formatted(date: .omitted, time: .shortened))
         case .failed(let message):
             return message
         }
+    }
+}
+
+/// A plain one-line field in Droppy's glass capsule. The caret starts at the
+/// leading edge and a click anywhere on the capsule focuses it. The secret
+/// is a plain field on purpose: a secure field makes macOS offer its
+/// password manager, and the secret is not a password. It is cleared as
+/// soon as it is saved.
+private struct CredentialField: View {
+    enum Field: Hashable { case clientID, clientSecret }
+
+    let placeholder: String
+    @Binding var text: String
+    var focus: FocusState<Field?>.Binding
+    let field: Field
+    let onSubmit: () -> Void
+
+    var body: some View {
+        TextField("", text: $text, prompt: Text(verbatim: placeholder))
+            .labelsHidden()
+            .textFieldStyle(.plain)
+            .multilineTextAlignment(.leading)
+            .autocorrectionDisabled()
+            .textContentType(nil)
+            .focused(focus, equals: field)
+            .onSubmit(onSubmit)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .dropletGlassTextField()
+            .contentShape(Capsule(style: .continuous))
+            .onTapGesture { focus.wrappedValue = field }
     }
 }
