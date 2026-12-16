@@ -27,6 +27,10 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     /// droplet.json. The loader refuses the bundle if the three disagree.
     public nonisolated static let id: DropletID = "streamnotify"
 
+    /// Sample streams instead of real ones, for the harness's screenshots.
+    /// Only the harness target sets it; inside Droppy it stays false.
+    public static var showsSampleStreams = false
+
     /// What one platform's last check said.
     enum PlatformStatus: Equatable {
         case notConfigured
@@ -100,6 +104,10 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
             credentials[platform] = CredentialStore.credentials(for: platform)
         }
         self.host = host
+        if Self.showsSampleStreams {
+            loadSampleStreams()
+            return
+        }
         refreshStatusPlaceholders()
 
         eventsSubscription = host.notifications.events.sink { [weak self] event in
@@ -353,6 +361,27 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         if !posted {
             host?.log.info("Notification for \(stream.streamer.id) was not shown (refused by Droppy)")
         }
+    }
+
+    /// Fills the widget and presents one card with made-up channels, so the
+    /// harness can draw every surface the way a user sees it.
+    private func loadSampleStreams() {
+        let samples = [
+            LiveStream(streamer: Streamer(platform: .twitch, login: "pixelharbor"), displayName: "PixelHarbor",
+                       title: "Speedrun practice, any% route", category: "Celeste", startedAt: .now, viewerCount: 1840),
+            LiveStream(streamer: Streamer(platform: .kick, login: "nightowlcooks"), displayName: "nightowlcooks",
+                       title: "Late night ramen from scratch", category: "Food & Drink", startedAt: .now, viewerCount: 512),
+            LiveStream(streamer: Streamer(platform: .twitch, login: "lunadraws"), displayName: "LunaDraws",
+                       title: "Painting commissions, come say hi", category: "Art", startedAt: .now, viewerCount: 233),
+        ]
+        streamers = samples.map(\.streamer) + [Streamer(platform: .kick, login: "trailrunner")]
+        for platform in StreamPlatform.allCases {
+            credentials[platform] = ClientCredentials(clientID: "sample", clientSecret: "sample")
+            status[platform] = .ok(.now)
+        }
+        live = samples
+        let card = ProcessInfo.processInfo.environment["STREAMNOTIFY_SAMPLE_CARD"] == "kick" ? samples[1] : samples[0]
+        _ = presentCard(for: card, id: notificationID(for: card.streamer))
     }
 
     private func notificationID(for streamer: Streamer) -> String {

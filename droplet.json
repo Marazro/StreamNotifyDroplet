@@ -35,7 +35,12 @@
     "repository": "https://github.com/Marazro/StreamNotifyDroplet",
     "license": "MIT"
   },
-  "screenshots": [],
+  "screenshots": [
+    "screenshot-1.png",
+    "screenshot-2.png",
+    "screenshot-3.png",
+    "screenshot-4.png"
+  ],
   "keywords": [
     "twitch",
     "kick",

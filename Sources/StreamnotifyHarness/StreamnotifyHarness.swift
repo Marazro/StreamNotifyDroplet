@@ -8,10 +8,15 @@
 //
 
 import DroppyKit
+import Foundation
 import DroppyKitHarness
 import Streamnotify
 
 @main
 struct StreamnotifyHarness: DropletHarnessApp {
-    static func makeDroplet() -> any Droplet { StreamnotifyDroplet() }
+    static func makeDroplet() -> any Droplet {
+        // STREAMNOTIFY_SAMPLES=1 droppykit run -- --shots ./shots  draws sample streams.
+        StreamnotifyDroplet.showsSampleStreams = ProcessInfo.processInfo.environment["STREAMNOTIFY_SAMPLES"] != nil
+        return StreamnotifyDroplet()
+    }
 }
