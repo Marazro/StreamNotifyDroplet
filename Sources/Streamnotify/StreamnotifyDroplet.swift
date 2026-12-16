@@ -59,6 +59,14 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         var id: String { rawValue }
     }
 
+    /// Which way the notch list scrolls.
+    enum ScrollDirection: String, CaseIterable, Identifiable {
+        case vertical
+        case horizontal
+
+        var id: String { rawValue }
+    }
+
     /// One line of the list: a channel, its stream when live, its bell.
     struct Row: Identifiable, Equatable {
         var channel: Channel
@@ -78,11 +86,12 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         static let alerts = "alerts"
         static let interval = "checkIntervalMinutes"
         static let notifyAlreadyLive = "notifyAlreadyLive"
+        static let scrollDirection = "scrollDirection"
     }
 
     /// How often the full follow list is fetched again (live state is
     /// fetched every check).
-    private static let followsRefresh: TimeInterval = 10 * 60
+    private static let followsRefresh: TimeInterval = 30 * 60
 
     private var host: DropletHost?
     private let client = StreamClient()
@@ -100,17 +109,20 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     // MARK: State the settings pane and the widget show
 
     @Published private(set) var twitchSession: TwitchSession?
-    @Published private(set) var twitchFollows: [Channel] = []
-    @Published private(set) var kickChannels: [Channel] = []
-    @Published private(set) var alerts: Set<String> = []
-    @Published private(set) var live: [LiveStream] = []
+    @Published private(set) var twitchFollows: [Channel] = [] { didSet { rebuildRows() } }
+    @Published private(set) var kickChannels: [Channel] = [] { didSet { rebuildRows() } }
+    @Published private(set) var alerts: Set<String> = [] { didSet { rebuildRows() } }
+    @Published private(set) var live: [LiveStream] = [] { didSet { rebuildRows() } }
     @Published private(set) var status: [StreamPlatform: PlatformStatus] = [:]
     @Published private(set) var kickCredentials: ClientCredentials?
     @Published private(set) var signIn: SignInState?
     @Published private(set) var isChecking = false
     /// Profile pictures by channel id ("me" for the signed-in account),
     /// downloaded once and kept in the droplet's cache folder.
-    @Published private(set) var avatars: [String: NSImage] = [:]
+    @Published private(set) var avatars: [String: NSImage] = [:] { didSet { rebuildRows() } }
+    /// The list, sorted once per change instead of on every redraw.
+    @Published private(set) var rows: [Row] = []
+    private var rowsFrozen = false
     private var avatarLoads: Set<String> = []
 
     @Published var checkIntervalMinutes: Double = 2 {
@@ -119,6 +131,10 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
             host?.preferences.setValue(checkIntervalMinutes, forKey: Keys.interval)
             restartPolling(checkNow: false)
         }
+    }
+
+    @Published var scrollDirection: ScrollDirection = .vertical {
+        didSet { host?.preferences.setValue(scrollDirection.rawValue, forKey: Keys.scrollDirection) }
     }
 
     @Published var alertStyle: AlertStyle = .colouredCard {
@@ -140,7 +156,13 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     }
 
     /// Every channel, live first (most viewers first), then the rest by name.
-    var rows: [Row] {
+    private func rebuildRows() {
+        guard !rowsFrozen else { return }
+        let next = makeRows()
+        if next != rows { rows = next }
+    }
+
+    private func makeRows() -> [Row] {
         let streams = Dictionary(live.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         var seen = Set<String>()
         let channels = (twitchFollows + kickChannels).filter { seen.insert($0.id).inserted }
@@ -164,6 +186,9 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     public func activate(host: DropletHost) throws {
         // Read everything before storing the host, so the didSets above do
         // not write the values straight back.
+        rowsFrozen = true
+        defer { rowsFrozen = false; rebuildRows() }
+        scrollDirection = ScrollDirection(rawValue: host.preferences.value(forKey: Keys.scrollDirection, default: ScrollDirection.vertical.rawValue)) ?? .vertical
         checkIntervalMinutes = min(max(host.preferences.value(forKey: Keys.interval, default: 2.0), 1), 15)
         notifyAlreadyLive = host.preferences.value(forKey: Keys.notifyAlreadyLive, default: false)
         alertStyle = AlertStyle(rawValue: host.preferences.value(forKey: Keys.alertStyle, default: AlertStyle.colouredCard.rawValue)) ?? .colouredCard
@@ -424,14 +449,18 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         pollTask = nil
         refreshStatusPlaceholders()
         guard host != nil, !Self.showsSampleStreams, hasWorkToDo else { return }
-        let interval = checkIntervalMinutes * 60
+        let base = checkIntervalMinutes * 60
         pollTask = Task { [weak self] in
-            if !checkNow {
-                try? await Task.sleep(for: .seconds(interval))
+            // Low Power Mode doubles the wait; the tolerance lets macOS fold
+            // the wake-up into others, which saves battery.
+            func pause() async {
+                let interval = ProcessInfo.processInfo.isLowPowerModeEnabled ? base * 2 : base
+                try? await Task.sleep(for: .seconds(interval), tolerance: .seconds(interval * 0.15))
             }
+            if !checkNow { await pause() }
             while !Task.isCancelled {
                 await self?.checkOnce()
-                try? await Task.sleep(for: .seconds(interval))
+                await pause()
             }
         }
     }
@@ -465,7 +494,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
             }
             if let follows = snapshot.follows {
                 followsFetched = .now
-                twitchFollows = follows
+                if follows != twitchFollows { twitchFollows = follows }
                 loadAvatars()
                 host?.preferences.setValue(follows, forKey: Keys.twitchFollows)
             }
@@ -537,12 +566,13 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
             host?.hud.dismiss(id: id)
             notificationURLs[id] = nil
         }
-        live = live.filter { $0.streamer.platform != platform } + streams
+        let next = live.filter { $0.streamer.platform != platform } + streams
+        if next != live { live = next }
     }
 
     // MARK: Profile pictures
 
-    private static let avatarFolder: URL = {
+    nonisolated private static let avatarFolder: URL = {
         let caches = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
         return caches.appendingPathComponent("droplet.streamnotify/avatars", isDirectory: true)
     }()
@@ -553,13 +583,13 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     }
 
     /// Twitch serves 300 px pictures by default; 150 px is plenty here.
-    private static func smaller(_ url: URL) -> URL {
+    nonisolated private static func smaller(_ url: URL) -> URL {
         let text = url.absoluteString
         guard text.contains("static-cdn.jtvnw.net"), text.contains("300x300") else { return url }
         return URL(string: text.replacingOccurrences(of: "300x300", with: "150x150")) ?? url
     }
 
-    private static func cacheFile(id: String, url: URL) -> URL {
+    nonisolated private static func cacheFile(id: String, url: URL) -> URL {
         let safeID = id.replacingOccurrences(of: ":", with: "-")
         // The picture's own file name changes when the streamer uploads a
         // new one, so a new picture never hides behind an old cached file.
@@ -578,42 +608,66 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
             if let url = channel.avatarURL { wanted.append((channel.id, url)) }
         }
         var missing: [(id: String, url: URL)] = []
+        var fromDisk: [String: NSImage] = [:]
         for item in wanted where avatars[item.id] == nil && !avatarLoads.contains(item.id) {
             let url = Self.smaller(item.url)
-            if let image = NSImage(contentsOf: Self.cacheFile(id: item.id, url: url)) {
-                avatars[item.id] = image
+            if let data = try? Data(contentsOf: Self.cacheFile(id: item.id, url: url)), let image = Self.thumbnail(data) {
+                fromDisk[item.id] = image
             } else {
                 missing.append((item.id, item.url))
             }
         }
+        // One update for all of them, not one redraw per picture.
+        if !fromDisk.isEmpty { avatars.merge(fromDisk) { _, new in new } }
         guard !missing.isEmpty else { return }
+        for item in missing { avatarLoads.insert(item.id) }
         Task { [weak self] in
-            for batch in missing.chunked(into: 8) {
-                await withTaskGroup(of: Void.self) { group in
+            for batch in missing.chunked(into: 12) {
+                let loaded = await withTaskGroup(of: (String, NSImage?).self) { group in
                     for item in batch {
-                        group.addTask { await self?.loadAvatar(id: item.id, url: item.url) }
+                        group.addTask { (item.id, await Self.download(id: item.id, url: item.url)) }
                     }
+                    var found: [String: NSImage] = [:]
+                    for await (id, image) in group { if let image { found[id] = image } }
+                    return found
                 }
+                guard let self else { return }
+                for item in batch { avatarLoads.remove(item.id) }
+                if !loaded.isEmpty { avatars.merge(loaded) { _, new in new } }
             }
         }
+    }
+
+    /// Pictures are drawn at most 44 pt wide; keeping them at 96 px saves
+    /// memory and drawing time.
+    nonisolated private static func thumbnail(_ data: Data) -> NSImage? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let cg = CGImageSourceCreateThumbnailAtIndex(source, 0, [
+                  kCGImageSourceCreateThumbnailFromImageAlways: true,
+                  kCGImageSourceThumbnailMaxPixelSize: 96,
+                  kCGImageSourceCreateThumbnailWithTransform: true,
+              ] as CFDictionary) else { return nil }
+        return NSImage(cgImage: cg, size: NSSize(width: 48, height: 48))
+    }
+
+    /// Downloads one picture into the cache folder, off the main thread.
+    nonisolated private static func download(id: String, url original: URL) async -> NSImage? {
+        let url = smaller(original)
+        let file = cacheFile(id: id, url: url)
+        if let data = try? Data(contentsOf: file), let image = thumbnail(data) { return image }
+        guard let (data, response) = try? await URLSession.shared.data(from: url),
+              (response as? HTTPURLResponse)?.statusCode == 200,
+              let image = thumbnail(data) else { return nil }
+        try? FileManager.default.createDirectory(at: avatarFolder, withIntermediateDirectories: true)
+        try? data.write(to: file, options: .atomic)
+        return image
     }
 
     func loadAvatar(id: String, url original: URL) async {
         guard avatars[id] == nil, !avatarLoads.contains(id) else { return }
         avatarLoads.insert(id)
         defer { avatarLoads.remove(id) }
-        let url = Self.smaller(original)
-        let file = Self.cacheFile(id: id, url: url)
-        if let image = NSImage(contentsOf: file) {
-            avatars[id] = image
-            return
-        }
-        guard let (data, response) = try? await URLSession.shared.data(from: url),
-              (response as? HTTPURLResponse)?.statusCode == 200,
-              let image = NSImage(data: data) else { return }
-        try? FileManager.default.createDirectory(at: Self.avatarFolder, withIntermediateDirectories: true)
-        try? data.write(to: file, options: .atomic)
-        avatars[id] = image
+        if let image = await Self.download(id: id, url: original) { avatars[id] = image }
     }
 
     // MARK: Alerts
@@ -780,7 +834,9 @@ extension StreamnotifyDroplet: ShelfWidgetCompositionProviding {
         AnyView(StreamnotifyWidget(droplet: self))
     }
 
-    public func makeWidgetSettingsPopover(_ id: ShelfWidgetID) -> AnyView? { nil }
+    public func makeWidgetSettingsPopover(_ id: ShelfWidgetID) -> AnyView? {
+        AnyView(ScrollDirectionPicker(droplet: self).padding(DroppySpacing.md))
+    }
 }
 
 /// Everyone the user follows, live first with a red ring, the rest greyed.
@@ -795,13 +851,13 @@ private struct StreamnotifyWidget: View {
             ShelfWidgetScaffold("Stream Notify", systemImage: "dot.radiowaves.left.and.right") {
                 checkButton
             } content: {
-                content(maximumRows: 40, scrolls: true)
+                content()
             }
         } split: {
             ShelfWidgetScaffold("Stream Notify", systemImage: "dot.radiowaves.left.and.right") {
                 checkButton
             } content: {
-                content(maximumRows: 4, scrolls: false)
+                content()
             }
         }
         .onDrop(of: [.url, .plainText], isTargeted: $isDropTargeted) { providers in
@@ -811,7 +867,7 @@ private struct StreamnotifyWidget: View {
     }
 
     @ViewBuilder
-    private func content(maximumRows: Int, scrolls: Bool) -> some View {
+    private func content() -> some View {
         let rows = droplet.rows
         if !droplet.hasAnySource {
             ShelfWidgetEmptyState(
@@ -826,14 +882,39 @@ private struct StreamnotifyWidget: View {
                 systemImage: "person.2",
                 message: "Follow channels on Twitch, or drop a Kick link here."
             )
-        } else {
-            ShelfWidgetRows(rows, id: \.id, maximumRows: maximumRows, scrollsWhenSingle: scrolls) { row in
-                ChannelRow(row: row) {
-                    droplet.open(row.channel)
-                } toggleBell: {
-                    droplet.setAlerts(!row.alertsOn, for: row.channel)
+        } else if droplet.scrollDirection == .horizontal {
+            ScrollView(.horizontal) {
+                LazyHStack(alignment: .top, spacing: DroppySpacing.sm) {
+                    ForEach(rows) { row in
+                        ChannelTile(row: row) {
+                            droplet.open(row.channel)
+                        } toggleBell: {
+                            droplet.setAlerts(!row.alertsOn, for: row.channel)
+                        }
+                    }
                 }
+                .padding(.vertical, 2)
             }
+            .scrollIndicators(.never)
+            .droppyScrollEdgeFade(.horizontal)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        } else {
+            ScrollView(.vertical) {
+                LazyVStack(alignment: .leading, spacing: 6) {
+                    ForEach(rows) { row in
+                        ChannelRow(row: row) {
+                            droplet.open(row.channel)
+                        } toggleBell: {
+                            droplet.setAlerts(!row.alertsOn, for: row.channel)
+                        }
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+            .scrollIndicators(.never)
+            .defaultScrollAnchor(.top)
+            .droppyScrollEdgeFade(.vertical)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
     }
 
@@ -915,6 +996,58 @@ private struct ChannelRow: View {
         .opacity(row.isLive ? 1 : 0.5)
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .contain)
+    }
+}
+
+/// One channel in the sideways list: the picture with the bell on its
+/// corner, the name under it.
+private struct ChannelTile: View {
+    let row: StreamnotifyDroplet.Row
+    let open: () -> Void
+    let toggleBell: () -> Void
+
+    var body: some View {
+        VStack(spacing: 3) {
+            Button(action: open) {
+                ChannelAvatar(channel: row.channel, image: row.avatar, isLive: row.isLive, size: 38)
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .overlay(alignment: .topTrailing) {
+                Button(action: toggleBell) {
+                    Image(systemName: row.alertsOn ? "bell.fill" : "bell")
+                        .font(.system(size: 8, weight: .bold))
+                        .foregroundStyle(row.alertsOn ? Color.white : Color.secondary)
+                        .frame(width: 17, height: 17)
+                        .background(Circle().fill(.black))
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .offset(x: 4, y: -3)
+                .help(row.alertsOn ? L("Alerts on") : L("Alerts off"))
+                .accessibilityLabel(row.alertsOn ? L("Alerts on") : L("Alerts off"))
+            }
+            Text(verbatim: row.channel.displayName)
+                .droppyWidgetText(.caption)
+                .lineLimit(1)
+                .truncationMode(.tail)
+                .frame(width: 54)
+        }
+        .opacity(row.isLive ? 1 : 0.55)
+        .help(row.stream.map { "\(row.channel.displayName): \($0.title)" } ?? row.channel.displayName)
+    }
+}
+
+/// Vertical or sideways, from the widget's own settings and the pane.
+struct ScrollDirectionPicker: View {
+    @ObservedObject var droplet: StreamnotifyDroplet
+
+    var body: some View {
+        Picker(L("Scroll direction"), selection: $droplet.scrollDirection) {
+            Text(verbatim: L("Vertical")).tag(StreamnotifyDroplet.ScrollDirection.vertical)
+            Text(verbatim: L("Horizontal")).tag(StreamnotifyDroplet.ScrollDirection.horizontal)
+        }
+        .pickerStyle(.segmented)
     }
 }
 

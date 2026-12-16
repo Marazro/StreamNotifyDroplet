@@ -113,6 +113,21 @@ private struct StreamnotifySettings: View {
                         isEnabled: enabled
                     )
                 }
+                settingsUnifiedPickerRow(
+                    title: L("Scroll direction"),
+                    subtitle: L("How the list in the notch scrolls."),
+                    options: StreamnotifyDroplet.ScrollDirection.allCases,
+                    groupPosition: .only,
+                    isSelected: { $0 == droplet.scrollDirection },
+                    action: { droplet.scrollDirection = $0 }
+                ) { direction, selected, enabled in
+                    settingsUnifiedSegmentLabel(
+                        icon: direction == .vertical ? "arrow.up.arrow.down" : "arrow.left.arrow.right",
+                        title: direction == .vertical ? L("Vertical") : L("Horizontal"),
+                        isSelected: selected,
+                        isEnabled: enabled
+                    )
+                }
                 DropletSliderRow(
                     title: L("Check every"),
                     value: String(format: L("%lld min"), Int(droplet.checkIntervalMinutes)),
