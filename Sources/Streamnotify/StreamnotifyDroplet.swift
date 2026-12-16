@@ -152,6 +152,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     /// Profile pictures by login ("me" for the signed-in account), kept in
     /// the droplet's cache folder.
     @Published private(set) var avatars: [String: NSImage] = [:] { didSet { rebuildRows() } }
+    private var avatarsLoadedAt = Date()
     /// The list, sorted once per change instead of on every redraw.
     @Published private(set) var rows: [Row] = []
     private var avatarLoads: Set<String> = []
@@ -331,6 +332,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
 
         restartPolling(checkNow: true)
         host.log.info("Stream Notify activated: \(follows.count) follows, \(alerts.count) bells")
+        Task.detached(priority: .utility) { Self.pruneAvatarCache() }
     }
 
     public func deactivate() {
@@ -489,6 +491,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         live = []
         follows = []
         avatars = [:]
+        Task.detached(priority: .utility) { Self.pruneAvatarCache(all: true) }
         seenFirstAnswer = false
         host?.preferences.setValue([Channel](), forKey: Keys.follows)
         status = .signedOut
@@ -695,6 +698,11 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     /// downloaded a dozen at a time, published once per batch.
     func loadAvatars() {
         guard !Self.showsSampleStreams else { return }
+        // Pictures held in memory follow the same 24-hour rule as the disk.
+        if Date().timeIntervalSince(avatarsLoadedAt) >= Self.cacheLifetime {
+            avatarsLoadedAt = Date()
+            if !avatars.isEmpty { avatars = [:] }
+        }
         var wanted: [(id: String, url: URL)] = []
         if let me = session?.avatarURL { wanted.append(("me", me)) }
         for channel in follows {
@@ -704,7 +712,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         var fromDisk: [String: NSImage] = [:]
         for item in wanted where avatars[item.id] == nil && !avatarLoads.contains(item.id) {
             let file = Self.cacheFile(id: item.id, url: Self.smaller(item.url))
-            if let data = try? Data(contentsOf: file), let image = Self.thumbnail(data) {
+            if let data = Self.freshCache(file), let image = Self.thumbnail(data) {
                 fromDisk[item.id] = image
             } else {
                 missing.append(item)
@@ -737,6 +745,28 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         if let image = await Self.download(id: id, url: url) { avatars[id] = image }
     }
 
+    /// Twitch allows keeping its content for 24 hours: an older picture is
+    /// downloaded again.
+    nonisolated private static let cacheLifetime: TimeInterval = 24 * 60 * 60
+
+    nonisolated private static func freshCache(_ file: URL) -> Data? {
+        guard let modified = (try? file.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate,
+              Date().timeIntervalSince(modified) < cacheLifetime else { return nil }
+        return try? Data(contentsOf: file)
+    }
+
+    /// Deletes pictures older than 24 hours, or all of them.
+    nonisolated static func pruneAvatarCache(all: Bool = false) {
+        let manager = FileManager.default
+        guard let files = try? manager.contentsOfDirectory(at: avatarFolder, includingPropertiesForKeys: [.contentModificationDateKey]) else { return }
+        for file in files {
+            let modified = (try? file.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast
+            if all || Date().timeIntervalSince(modified) >= cacheLifetime {
+                try? manager.removeItem(at: file)
+            }
+        }
+    }
+
     /// Pictures are drawn at most 44 pt wide; 96 px saves memory and time.
     nonisolated private static func thumbnail(_ data: Data) -> NSImage? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
@@ -752,7 +782,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     nonisolated private static func download(id: String, url original: URL) async -> NSImage? {
         let url = smaller(original)
         let file = cacheFile(id: id, url: url)
-        if let data = try? Data(contentsOf: file), let image = thumbnail(data) { return image }
+        if let data = freshCache(file), let image = thumbnail(data) { return image }
         guard let (data, response) = try? await URLSession.shared.data(from: url),
               (response as? HTTPURLResponse)?.statusCode == 200,
               let image = thumbnail(data) else { return nil }

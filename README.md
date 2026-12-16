@@ -71,7 +71,18 @@ You can also drop a `twitch.tv` link on the widget to turn on that channel's bel
 
 ## Privacy
 
-Stream Notify talks to Twitch only: [`Get Followed Streams`](https://dev.twitch.tv/docs/api/reference/#get-followed-streams), [`Get Followed Channels`](https://dev.twitch.tv/docs/api/reference/#get-followed-channels) and the users' pictures. There is no account of ours, no server and no analytics. Pictures are cached on your Mac.
+Stream Notify runs on your Mac and talks only to Twitch. There is no server of ours, no account and no analytics.
+
+- **What it reads from Twitch:** your user name and picture, the channels you follow and which of them are live, with category, title, viewers and their pictures. It uses [`Get Followed Streams`](https://dev.twitch.tv/docs/api/reference/#get-followed-streams), [`Get Followed Channels`](https://dev.twitch.tv/docs/api/reference/#get-followed-channels) and [`Get Users`](https://dev.twitch.tv/docs/api/reference/#get-users), with the `user:read:follows` permission only.
+- **What it keeps, and where:** your Twitch sign-in in your Mac's Keychain; your follow list, bells and settings in Droppy's preferences; profile pictures in your Mac's cache folder for at most 24 hours.
+- **What it shares:** nothing. No data leaves your Mac except the requests to Twitch.
+- **How to remove it:** **Disconnect** in Settings deletes the sign-in, the follow list and the cached pictures. Removing the droplet removes the rest.
+
+Questions: open an issue on [GitHub](https://github.com/Marazro/StreamNotifyDroplet/issues).
+
+## Source and support
+
+The source code, releases and issue tracker are on GitHub: **[github.com/Marazro/StreamNotifyDroplet](https://github.com/Marazro/StreamNotifyDroplet)**.
 
 ## Build from source
 
