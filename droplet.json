@@ -1,9 +1,9 @@
 {
   "id": "streamnotify",
   "name": "Stream Notify",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "summary": "Know when your favourite streamers go live",
-  "description": "Stream Notify watches the Twitch and Kick channels you pick and shows a notification in the notch the moment one of them goes live, with the stream's title and category. Click the notification to open the stream in your browser. The shelf widget lists who is live right now.\n\nTwitch and Kick only answer apps they know, so you create a free developer app on each platform you use and paste its client ID and secret into the droplet's settings. They are kept in your Keychain.",
+  "description": "Connect your Twitch account once with a short code and Stream Notify lists every channel you follow, in the notch and in Settings. Live channels come first with a red ring, offline ones are greyed out. Turn on the bell next to a channel and a card appears in the notch the moment it goes live, with its category and stream title. Click it to open the stream in your browser.\n\nKick does not share who you follow, so you add Kick channels by name or link, or drop a kick.com link on the widget. Kick also needs a free developer app: paste its client ID and secret into the droplet's settings. They are kept in your Keychain.",
   "category": "Productivity",
   "kit": {
     "abi": 1,
@@ -42,10 +42,12 @@
     "screenshot-4.png"
   ],
   "keywords": [
-    "twitch",
+    "alert",
+    "follow",
     "kick",
-    "stream",
     "live",
-    "notification"
+    "notification",
+    "stream",
+    "twitch"
   ]
 }

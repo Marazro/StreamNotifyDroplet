@@ -180,19 +180,19 @@ let green = NSColor(srgbRed: 0x53 / 255, green: 0xFC / 255, blue: 0x18 / 255, al
 
 // Stage rectangles in the harness shots (2360 x 1652, top-left origin).
 let cardStage = CGRect(x: 1010, y: 1378, width: 790, height: 250)
-let widgetStage = CGRect(x: 935, y: 545, width: 940, height: 420)
+let widgetStage = CGRect(x: 900, y: 545, width: 1005, height: 631)
 
 render("screenshot-1.png", accent: purple) { ctx in
     hang(cutOut(load("shots/sample-twitch/hud.png"), cardStage), width: 1180, in: ctx)
-    caption("Know the moment they go live", "A card in the notch with the stream title and category.", centerY: 180)
+    caption("Know the moment they go live", "A card in the notch with the category and stream title.", centerY: 180)
 }
 render("screenshot-2.png", accent: green) { ctx in
     hang(cutOut(load("shots/sample-kick/hud.png"), cardStage), width: 1180, in: ctx)
     caption("Twitch purple, Kick green", "Each platform in its own colour. Click Watch to open the stream.", centerY: 180)
 }
 render("screenshot-3.png", accent: purple) { ctx in
-    hang(cutOut(load("shots/sample-widget/shelf-widget.png"), widgetStage), width: 1100, in: ctx)
-    caption("Who is live right now", "The shelf widget lists every live streamer. Click one to watch.", centerY: 110)
+    hang(cutOut(load("shots/sample-widget/shelf-widget.png"), widgetStage), width: 820, in: ctx)
+    caption("Everyone you follow", "Live first with a red ring. Ring the bell to get a card.", centerY: 110)
 }
 render("screenshot-4.png", accent: green) { ctx in
     let shot = load("shots/sample-settings/settings-pane.png")
