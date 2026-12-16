@@ -32,7 +32,8 @@
     "name": "Marazro",
     "kind": "community",
     "url": "https://github.com/Marazro",
-    "avatar": "Creator.png"
+    "avatar": "Creator.png",
+    "gitlab": "Marazro"
   },
   "source": {
     "repository": "https://github.com/Marazro/StreamNotifyDroplet",
