@@ -3,8 +3,8 @@
     {
       "value" : {
         "linear-gradient" : [
-          "srgb:0.66000,0.42000,1.00000,1.00000",
-          "srgb:0.40000,0.16000,0.86000,1.00000"
+          "srgb:0.38000,0.21000,0.76000,1.00000",
+          "srgb:0.11000,0.04000,0.28000,1.00000"
         ]
       }
     },
@@ -12,8 +12,8 @@
       "appearance" : "dark",
       "value" : {
         "linear-gradient" : [
-          "srgb:0.22000,0.09000,0.42000,1.00000",
-          "srgb:0.07000,0.03000,0.16000,1.00000"
+          "srgb:0.22000,0.10000,0.46000,1.00000",
+          "srgb:0.05000,0.02000,0.13000,1.00000"
         ]
       }
     }
@@ -22,18 +22,18 @@
     {
       "layers" : [
         {
-          "image-name" : "spark.png",
-          "name" : "spark",
-          "fill" : { "solid" : "srgb:1.00000,0.84000,0.04000,1.00000" },
+          "image-name" : "dot.png",
+          "name" : "dot",
+          "fill" : { "solid" : "srgb:1.00000,0.23000,0.30000,1.00000" },
           "glass" : true,
-          "position" : { "scale" : 0.86, "translation-in-points" : [ 0, 0 ] }
+          "position" : { "scale" : 1, "translation-in-points" : [ 0, 0 ] }
         },
         {
-          "image-name" : "live.png",
-          "name" : "live",
-          "fill" : { "solid" : "srgb:1.00000,0.23000,0.27000,1.00000" },
+          "image-name" : "play.png",
+          "name" : "play",
+          "fill" : { "solid" : "srgb:0.50000,0.24000,0.96000,1.00000" },
           "glass" : true,
-          "position" : { "scale" : 0.86, "translation-in-points" : [ 0, 0 ] }
+          "position" : { "scale" : 1, "translation-in-points" : [ 0, 0 ] }
         }
       ],
       "shadow" : { "kind" : "layer-color", "opacity" : 0.5 },
@@ -42,14 +42,32 @@
     {
       "layers" : [
         {
-          "image-name" : "tv.png",
-          "name" : "tv",
+          "image-name" : "pill.png",
+          "name" : "pill",
           "glass" : true,
-          "position" : { "scale" : 0.86, "translation-in-points" : [ 0, 0 ] }
+          "position" : { "scale" : 1, "translation-in-points" : [ 0, 0 ] }
         }
       ],
       "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
-      "translucency" : { "enabled" : true, "value" : 0.35 }
+      "translucency" : { "enabled" : true, "value" : 0.3 }
+    },
+    {
+      "layers" : [
+        {
+          "image-name" : "notch.png",
+          "name" : "notch",
+          "glass" : false,
+          "position" : { "scale" : 1, "translation-in-points" : [ 0, 0 ] }
+        },
+        {
+          "image-name" : "glow.png",
+          "name" : "glow",
+          "glass" : false,
+          "position" : { "scale" : 1, "translation-in-points" : [ 0, 0 ] }
+        }
+      ],
+      "shadow" : { "kind" : "none", "opacity" : 0.5 },
+      "translucency" : { "enabled" : false, "value" : 0.5 }
     }
   ],
   "supported-platforms" : {

@@ -1,5 +1,5 @@
-// Draws the icon layers for Stream Notify: a little retro TV with bunny-ear
-// antennas, a live dot on its screen and a spark on one antenna tip.
+// Draws the icon layers for Stream Notify: a notch with a purple glow, and a
+// glass "live" pill dropping out of it with a red live dot and a play mark.
 // Run: swift .droppykit/tools/make_icon_layers.swift <output-folder>
 import AppKit
 
@@ -20,57 +20,54 @@ func png(_ name: String, draw: (CGContext) -> Void) {
 }
 
 // CoreGraphics' origin is bottom-left.
-let body = CGRect(x: 182, y: 250, width: 660, height: 470)
-let screen = body.insetBy(dx: 58, dy: 58)
-let leftTip = CGPoint(x: 330, y: 930)
-let rightTip = CGPoint(x: 728, y: 900)
-let antennaBase = CGPoint(x: 512, y: body.maxY + 6)
+let notch = CGRect(x: 212, y: 690, width: 600, height: 230)
+let pill = CGRect(x: 212, y: 290, width: 600, height: 270)
+let dotCenter = CGPoint(x: 362, y: pill.midY)
+let playCenter = CGPoint(x: 600, y: pill.midY)
 
-// The TV: a thick rounded frame, two antennas, a ball tip, two stubby feet.
-png("tv.png") { ctx in
-    ctx.setFillColor(NSColor.white.cgColor)
-    let frame = CGMutablePath()
-    frame.addRoundedRect(in: body, cornerWidth: 150, cornerHeight: 150)
-    frame.addRoundedRect(in: screen, cornerWidth: 96, cornerHeight: 96)
-    ctx.addPath(frame)
-    ctx.fillPath(using: .evenOdd)
-
-    ctx.setStrokeColor(NSColor.white.cgColor)
-    ctx.setLineCap(.round)
-    ctx.setLineWidth(42)
-    for tip in [leftTip, rightTip] {
-        ctx.move(to: antennaBase)
-        ctx.addLine(to: tip)
-        ctx.strokePath()
-    }
-    ctx.fillEllipse(in: CGRect(x: leftTip.x - 44, y: leftTip.y - 44, width: 88, height: 88))
-    // A knob where the antennas meet.
-    ctx.fillEllipse(in: CGRect(x: antennaBase.x - 52, y: antennaBase.y - 30, width: 104, height: 70))
-
-    ctx.setLineWidth(46)
-    ctx.move(to: CGPoint(x: 330, y: body.minY + 4)); ctx.addLine(to: CGPoint(x: 290, y: 150)); ctx.strokePath()
-    ctx.move(to: CGPoint(x: 694, y: body.minY + 4)); ctx.addLine(to: CGPoint(x: 734, y: 150)); ctx.strokePath()
+// The glow the notch throws on the background, Twitch-ish purple.
+png("glow.png") { ctx in
+    let space = CGColorSpace(name: CGColorSpace.sRGB)!
+    let gradient = CGGradient(colorsSpace: space, colors: [
+        CGColor(srgbRed: 0.78, green: 0.55, blue: 1, alpha: 0.95),
+        CGColor(srgbRed: 0.6, green: 0.3, blue: 1, alpha: 0),
+    ] as CFArray, locations: [0, 1])!
+    let center = CGPoint(x: 512, y: notch.midY - 20)
+    ctx.drawRadialGradient(gradient, startCenter: center, startRadius: 0, endCenter: center, endRadius: 560, options: [])
 }
 
-// The live dot, in the middle of the screen.
-png("live.png") { ctx in
-    ctx.setFillColor(NSColor.white.cgColor)
-    let r: CGFloat = 92
-    ctx.fillEllipse(in: CGRect(x: screen.midX - r, y: screen.midY - r, width: 2 * r, height: 2 * r))
-}
-
-// A four-point spark sitting on the right antenna's tip.
-png("spark.png") { ctx in
-    ctx.setFillColor(NSColor.white.cgColor)
-    let c = rightTip, outer: CGFloat = 112, inner: CGFloat = 30
-    let path = CGMutablePath()
-    for i in 0..<8 {
-        let angle = CGFloat(i) * .pi / 4 + .pi / 2
-        let radius = i.isMultiple(of: 2) ? outer : inner
-        let p = CGPoint(x: c.x + cos(angle) * radius, y: c.y + sin(angle) * radius)
-        if i == 0 { path.move(to: p) } else { path.addLine(to: p) }
-    }
-    path.closeSubpath()
-    ctx.addPath(path)
+// The notch: a black pill hanging from the top edge.
+png("notch.png") { ctx in
+    ctx.setFillColor(CGColor(srgbRed: 0.02, green: 0.01, blue: 0.05, alpha: 1))
+    ctx.addPath(CGPath(roundedRect: notch, cornerWidth: 115, cornerHeight: 115, transform: nil))
     ctx.fillPath()
+}
+
+// The live pill the notch drops: white, drawn as glass.
+png("pill.png") { ctx in
+    ctx.setFillColor(NSColor.white.cgColor)
+    ctx.addPath(CGPath(roundedRect: pill, cornerWidth: 135, cornerHeight: 135, transform: nil))
+    ctx.fillPath()
+}
+
+// The red live dot.
+png("dot.png") { ctx in
+    ctx.setFillColor(NSColor.white.cgColor)
+    ctx.fillEllipse(in: CGRect(x: dotCenter.x - 62, y: dotCenter.y - 62, width: 124, height: 124))
+}
+
+// The play mark, rounded at its corners.
+png("play.png") { ctx in
+    let s: CGFloat = 170
+    let path = CGMutablePath()
+    path.move(to: CGPoint(x: playCenter.x - s * 0.38, y: playCenter.y + s * 0.5))
+    path.addLine(to: CGPoint(x: playCenter.x + s * 0.55, y: playCenter.y))
+    path.addLine(to: CGPoint(x: playCenter.x - s * 0.38, y: playCenter.y - s * 0.5))
+    path.closeSubpath()
+    ctx.setFillColor(NSColor.white.cgColor)
+    ctx.setStrokeColor(NSColor.white.cgColor)
+    ctx.setLineJoin(.round)
+    ctx.setLineWidth(34)
+    ctx.addPath(path)
+    ctx.drawPath(using: .fillStroke)
 }

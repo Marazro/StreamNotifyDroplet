@@ -259,6 +259,9 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         signInTask?.cancel()
         signInTask = nil
         signIn = nil
+        pendingCardsTask?.cancel()
+        pendingCardsTask = nil
+        pendingCards = [:]
         subscriptions = []
         host?.notifications.withdrawAll()
         for id in notificationURLs.keys { host?.hud.dismiss(id: id) }
@@ -463,8 +466,15 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         defer { isChecking = false }
         let includeFollows = followsFetched.map { Date.now.timeIntervalSince($0) > Self.followsRefresh } ?? true
         do {
-            let snapshot = try await client.twitchSnapshot(current, includeFollows: includeFollows)
+            var snapshot = try await client.twitchSnapshot(current, includeFollows: includeFollows)
             guard !Task.isCancelled, host != nil, session != nil else { return }
+            // Someone live who is not on the list yet (followed a moment
+            // ago): fetch the list now, so the card has their picture.
+            let known = Set(follows.map(\.id))
+            if snapshot.follows == nil, snapshot.live.contains(where: { !known.contains($0.id) }) {
+                snapshot = try await client.twitchSnapshot(snapshot.session, includeFollows: true)
+                guard !Task.isCancelled, host != nil, session != nil else { return }
+            }
             if snapshot.session != current {
                 CredentialStore.saveTwitchSession(snapshot.session)
                 session = snapshot.session
@@ -641,10 +651,50 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
     }
 
     private func deliver(_ stream: LiveStream, id: String) {
-        // The card first; when Droppy refuses it (the shelf is open, too many
-        // HUDs this minute) the banner still gets through.
-        if alertStyle == .colouredCard, presentCard(for: stream, id: id) { return }
-        postBanner(for: stream, id: id)
+        guard alertStyle == .colouredCard else {
+            postBanner(for: stream, id: id)
+            return
+        }
+        if presentCard(for: stream, id: id) { return }
+        // Droppy refuses a card while the shelf is open or after a handful
+        // of cards in a minute. The banner has no room for a picture, so the
+        // card waits and tries again until Droppy takes it; only a stream
+        // that waited two minutes falls back to the banner.
+        pendingCards[id] = stream
+        retryPendingCards()
+    }
+
+    /// Cards Droppy refused, by notification id, tried again every few seconds.
+    private var pendingCards: [String: LiveStream] = [:]
+    private var pendingCardsTask: Task<Void, Never>?
+
+    private func retryPendingCards() {
+        guard pendingCardsTask == nil else { return }
+        pendingCardsTask = Task { [weak self] in
+            let started = Date.now
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(3))
+                guard let self, !Task.isCancelled else { return }
+                let giveUp = Date.now.timeIntervalSince(started) > 120
+                for (id, stream) in pendingCards.sorted(by: { $0.key < $1.key }) {
+                    // Gone offline or the bell turned off meanwhile.
+                    guard live.contains(where: { $0.id == stream.id }), alerts.contains(stream.id) else {
+                        pendingCards[id] = nil
+                        continue
+                    }
+                    if presentCard(for: stream, id: id) {
+                        pendingCards[id] = nil
+                    } else if giveUp {
+                        pendingCards[id] = nil
+                        postBanner(for: stream, id: id)
+                    }
+                }
+                if pendingCards.isEmpty {
+                    pendingCardsTask = nil
+                    return
+                }
+            }
+        }
     }
 
     /// The category first, so a long title never pushes it out of the card.
