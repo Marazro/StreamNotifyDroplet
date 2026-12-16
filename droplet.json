@@ -1,0 +1,38 @@
+{
+  "id": "streamnotify",
+  "name": "Stream Notify",
+  "version": "1.0.0",
+  "summary": "Know when your favourite streamers go live",
+  "description": "Stream Notify watches the Twitch and Kick channels you pick and shows a notification in the notch the moment one of them goes live, with the stream's title and category. Click the notification to open the stream in your browser. The shelf widget lists who is live right now.\n\nTwitch and Kick only answer apps they know, so you create a free developer app on each platform you use and paste its client ID and secret into the droplet's settings. They are kept in your Keychain.",
+  "category": "Productivity",
+  "kit": {
+    "abi": 1,
+    "minAPI": "1.36.0"
+  },
+  "minAppVersion": "17.0.0",
+  "capabilities": [
+    "network-client",
+    "notch-banner"
+  ],
+  "capabilityReasons": {
+    "network-client": "Asks the Twitch and Kick APIs whether the streamers you picked are live.",
+    "notch-banner": "Shows a notification when one of your streamers goes live."
+  },
+  "surfaces": [
+    "shelf-widget",
+    "settings-pane"
+  ],
+  "icon": "Streamnotify.icon",
+  "creator": {
+    "name": "Marazro",
+    "kind": "community",
+    "url": "https://github.com/Marazro",
+    "avatar": "Creator.png"
+  },
+  "source": {
+    "repository": "https://github.com/Marazro/StreamNotifyDroplet",
+    "license": "MIT"
+  },
+  "screenshots": [],
+  "keywords": ["twitch", "kick", "stream", "live", "notification"]
+}
