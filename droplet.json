@@ -36,7 +36,7 @@
     "gitlab": "Marazro"
   },
   "source": {
-    "repository": "https://github.com/Marazro/StreamNotifyDroplet",
+    "repository": "https://gitlab.com/droppyformac1/droplets/-/tree/main/droplets/streamnotify",
     "license": "MIT"
   },
   "screenshots": [],

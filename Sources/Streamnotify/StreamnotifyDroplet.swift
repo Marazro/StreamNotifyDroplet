@@ -348,6 +348,7 @@ public final class StreamnotifyDroplet: NSObject, ObservableObject, Droplet {
         subscriptions = []
         host?.notifications.withdrawAll()
         for id in notificationURLs.keys { host?.hud.dismiss(id: id) }
+        host?.hud.dismiss(id: Self.summaryID)
         notificationURLs = [:]
         seenFirstAnswer = false
         followsFetched = nil
