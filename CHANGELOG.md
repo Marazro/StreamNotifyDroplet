@@ -11,6 +11,7 @@
 - Kept the header short when the widget sits next to another one, so the title and live count are never cut off.
 - Made the bells on the pictures in the notch bigger and easier to hit.
 - Stopped cards that were still waiting when "Notify about streams already live" is turned off.
+- Store screenshots are back in the manifest (Droppy fixed the decode loop).
 - Kept profile pictures for at most 24 hours and deleted them on Disconnect.
 - Stopped checking Twitch when no bell is on, the Command Center tile is off and the widget is not on screen.
 

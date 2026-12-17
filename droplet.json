@@ -39,7 +39,12 @@
     "repository": "https://gitlab.com/droppyformac1/droplets/-/tree/main/droplets/streamnotify",
     "license": "MIT"
   },
-  "screenshots": [],
+  "screenshots": [
+    "screenshot-1.png",
+    "screenshot-2.png",
+    "screenshot-3.png",
+    "screenshot-4.png"
+  ],
   "keywords": [
     "alert",
     "follow",
